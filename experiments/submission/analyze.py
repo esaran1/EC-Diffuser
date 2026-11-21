@@ -11,7 +11,7 @@ from math import comb
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-U = os.path.join(HERE, "results/units")
+U = os.path.join(HERE, os.environ.get("SUB_UNITS", "results/units_v3"))
 SETS = ["E0", "E1s", "E2s", "E3s", "E4s"]
 
 

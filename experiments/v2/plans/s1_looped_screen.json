@@ -1,0 +1,50 @@
+[
+ {
+  "tag": "loop",
+  "ckpt": "loopL2_10k",
+  "loadpath": "looped_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42",
+  "epoch": "final",
+  "train_seed": 42,
+  "num_entity": 3,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "R": "1,2",
+  "sets": "E0,E1s,E2s,E3s,E4s"
+ },
+ {
+  "tag": "loop",
+  "ckpt": "loopL4_10k",
+  "loadpath": "looped4_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42",
+  "epoch": "final",
+  "train_seed": 42,
+  "num_entity": 3,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "R": "1,2",
+  "sets": "E0,E1s,E2s,E3s,E4s"
+ },
+ {
+  "tag": "loop4c",
+  "ckpt": "loopL2_10k",
+  "loadpath": "looped_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42",
+  "epoch": "final",
+  "train_seed": 42,
+  "num_entity": 4,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "R": "1",
+  "sets": "E0,E1s,E2s,E3s,E4s"
+ },
+ {
+  "tag": "loop4c",
+  "ckpt": "loopL4_10k",
+  "loadpath": "looped4_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42",
+  "epoch": "final",
+  "train_seed": 42,
+  "num_entity": 4,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "R": "1",
+  "sets": "E0,E1s,E2s,E3s,E4s"
+ }
+]

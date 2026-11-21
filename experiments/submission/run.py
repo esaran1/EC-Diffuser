@@ -27,8 +27,9 @@ def units(g):
     for s in g["sets"].split(","):
         for R in str(g["R"]).split(","):
             for c in g["configs"].split(","):
-                n, sol, p = c.split(":")
-                out.append(unit_name(g["ckpt"], g["num_entity"], g["num_envs"], n, sol, p, R, s) + sfx)
+                n, sol, p, *hd = c.split(":")
+                out.append(unit_name(g["ckpt"], g["num_entity"], g["num_envs"], n, sol, p, R, s,
+                                     hd[0] if hd else "joint") + sfx)
     return out
 
 
@@ -47,7 +48,7 @@ def remaining_cost(groups):
         cfgs = g["configs"].split(",")
         for u in units(g):
             if not is_valid(u):
-                cfg = next(c for c in cfgs if "_{}{}_{}_".format(c.split(":")[1], c.split(":")[0], c.split(":")[2]) in u)
+                cfg = next(c for c in cfgs if "_{}{}_{}".format(c.split(":")[1], c.split(":")[0], c.split(":")[2]) in u)
                 tot += unit_cost_h(g, cfg)
         tot += 0.02 * (not all(is_valid(u) for u in units(g)))      # process start-up
     return tot

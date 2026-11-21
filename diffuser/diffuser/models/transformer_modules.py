@@ -142,6 +142,16 @@ class SimpleRelativePositionalBias(nn.Module):
 # Particle-Based Attention Modules
 # ------------------------------------------------------------------------------
 
+def _exclusive_self_attention(out, v):
+    """Looped-DiT XSA (arXiv:2609.40305; official looped_dit/model.py): remove each
+    token's attention-output component along its own value vector,
+    z_i = (I - vh_i vh_i^T) o_i. Self-attention only (v aligned with queries).
+    Off by default; only set on looped blocks."""
+    vh = F.normalize(v.float(), dim=-1)
+    o = out.float()
+    return (o - (o * vh).sum(dim=-1, keepdim=True) * vh).to(out.dtype)
+
+
 class CausalParticleAttention(nn.Module):
     """
     Particle-based multi-head masked self-attention layer with relative positional bias.
@@ -229,9 +239,11 @@ class CausalParticleAttention(nn.Module):
         # rounding). Only for plain self-attention without bias/mask/XSA.
         if (getattr(self, "use_sdpa", False) and not return_attention
                 and not self.positional_bias and not self.causal_att
-                and self.att_type == 'self' and not getattr(self, "xsa", False)):
+                and self.att_type == 'self'):
             y = F.scaled_dot_product_attention(
                 q, k, v, dropout_p=self.attn_drop.p if self.training else 0.0)
+            if getattr(self, "xsa", False):
+                y = _exclusive_self_attention(y, v)
             y = y.transpose(1, 2).contiguous().view(B, N * T, C)
             return self.resid_drop(self.proj(y)).view(B, N, T, -1)
 
@@ -263,11 +275,7 @@ class CausalParticleAttention(nn.Module):
         att = self.attn_drop(att)
         y = att @ v  # (B, nh, N*T, key_value_N*key_value_T) x (B, nh, key_value_N*key_value_T, hs) -> (B, nh, N*T, hs)
         if getattr(self, "xsa", False):
-            # Looped-DiT XSA (arXiv:2609.40305): z_i = sum_{j!=i} a_ij (I - vh_i vh_i^T) v_j.
-            # Off by default; only set on looped blocks.
-            y = y - att.diagonal(dim1=-2, dim2=-1).unsqueeze(-1) * v
-            vh = v / v.norm(dim=-1, keepdim=True).clamp_min(1e-6)
-            y = y - (y * vh).sum(-1, keepdim=True) * vh
+            y = _exclusive_self_attention(y, v)
         y = y.transpose(1, 2).contiguous().view(B, N * T, C)  # re-assemble all head outputs side by side
 
         # output projection

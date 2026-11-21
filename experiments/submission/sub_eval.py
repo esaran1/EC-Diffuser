@@ -58,12 +58,17 @@ def install_precision(model):
     model._prec, model._prec_wrapped = "fp32", True
 
 
-def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm):
-    nE = env.num_envs; keys = ep["keys"]; n_ep = len(ep["init"])
+def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None):
+    """Success is scored against the RENDERED goal (env.goal_pos, the state the goal
+    image shows; official EC-Diffuser semantics). Goal construction moves the arm two
+    steps and can knock a cube several cm (3/16 E0 episodes, 4-6 cm), so the intended
+    scenario goal is also kept (success_intended) but is not the primary metric."""
+    nE = env.num_envs; keys = ep["keys"]; n_ep = len(ep["init"]); n_obj = env.env.num_objects
     H, T = args.horizon, env.horizon
-    succ, final_d = np.zeros(n_ep), np.zeros(n_ep)
     acts = np.zeros((n_ep, T, diff.action_dim), np.float32)
     dtr = np.zeros((n_ep, T), np.float32); lat = []
+    g_rend = np.zeros((n_ep, n_obj, 2), np.float32); g_int = np.zeros((n_ep, n_obj, 2), np.float32)
+    fxy = np.zeros((n_ep, n_obj, 2), np.float32)
     for bs in range(0, n_ep, nE):
         idx = list(range(bs, min(bs + nE, n_ep))); na = len(idx)
         idx += [idx[-1]] * (nE - na)
@@ -80,7 +85,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm):
                             set_goal_states=array_to_state_dict(ep["goal"][idx], keys, dev))
         finally:
             inner.random_obj_colors = rc
-        gp = np.asarray(ep["goal"][idx])
+        gp = np.asarray(env.goal_pos, dtype=np.float32)[:, :n_obj, :2]
+        g_rend[bs:bs + na] = gp[:na]; g_int[bs:bs + na] = np.asarray(ep["goal"][idx])[:na]
         for t in range(T):
             o = np.asarray(obs["achieved_goal"]).reshape(nE, -1)
             g = np.asarray(obs["desired_goal"]).reshape(nE, -1)
@@ -91,14 +97,23 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm):
             with torch.no_grad():
                 s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False)
             torch.cuda.synchronize(); lat.append((time.perf_counter() - t0) * 1e3)
-            a = norm.unnormalize(s.trajectories[:, 0, :diff.action_dim].cpu().numpy(), "actions")
+            if head is None:
+                a_n = s.trajectories[:, 0, :diff.action_dim]
+            else:          # state-first: action from (current obs, PLANNED next state) via inverse dynamics
+                with torch.no_grad():
+                    a_n = head(torch.stack([c[0], s.trajectories[:, 1, diff.action_dim:]], 1).float())
+            a = norm.unnormalize(a_n.cpu().numpy(), "actions")
             acts[bs:bs + na, t] = a[:na]
             obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
             st = entity_positions(env)
             dtr[bs:bs + na, t] = np.linalg.norm(st[:, 1:, :2] - gp, axis=-1).max(axis=1)[:na]
-        final_d[bs:bs + na] = dtr[bs:bs + na, -1]
-    succ = (final_d <= SUCCESS_THRESH).astype(np.int8)
-    return succ, final_d, acts, dtr, np.asarray(lat)
+        fxy[bs:bs + na] = entity_positions(env)[:na, 1:, :2]
+    fd = np.linalg.norm(fxy - g_rend, axis=-1).max(1); fdi = np.linalg.norm(fxy - g_int, axis=-1).max(1)
+    return dict(success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd,
+                success_intended=(fdi <= SUCCESS_THRESH).astype(np.int8), final_d_intended=fdi,
+                goal_shift=np.linalg.norm(g_rend - g_int, axis=-1).max(1), final_xy=fxy,
+                goal_rendered=g_rend, goal_intended=g_int, actions=acts, d=dtr.astype(np.float16),
+                lat_ms=np.asarray(lat, np.float32))
 
 
 def monitored(fn):
@@ -149,11 +164,11 @@ def main():
     ap.add_argument("--max_episodes", type=int, default=None, help="first K episodes of each set")
     cli = ap.parse_args()
     os.makedirs(UNITS, exist_ok=True)
-    cfgs = [(int(n), s, p) for n, s, p in (c.split(":") for c in cli.configs.split(","))]
+    cfgs = [(int(c[0]), c[1], c[2], c[3] if len(c) > 3 else "joint") for c in (x.split(":") for x in cli.configs.split(","))]
     Rs = [int(r) for r in cli.R.split(",")]; sets = cli.sets.split(",")
     sfx = "" if cli.max_episodes is None else "_k{}".format(cli.max_episodes)
     todo = [(s, R, c) for s in sets for R in Rs for c in cfgs
-            if not is_valid(unit_name(cli.ckpt, cli.num_entity, cli.num_envs, c[0], c[1], c[2], R, s) + sfx)]
+            if not is_valid(unit_name(cli.ckpt, cli.num_entity, cli.num_envs, c[0], c[1], c[2], R, s, c[3]) + sfx)]
     if not todo:
         print("nothing to do"); return 0
 
@@ -169,7 +184,7 @@ def main():
     meta = dict(ckpt=cli.ckpt, train_seed=cli.train_seed, loadpath=cli.loadpath, epoch=cli.epoch,
                 ckpt_path=ck_path, ckpt_sha256=sha256(ck_path), internal_step=int(exp.trainer.step),
                 weights="ema", num_entity=cli.num_entity, batch=cli.num_envs,
-                episode_length=int(env.horizon), noise="per_episode_v2", colors="per_episode_v1", sdpa=True,
+                episode_length=int(env.horizon), noise="per_episode_v2", colors="per_episode_v1", sdpa=True, metric="rendered_goal_v3",
                 env_spacing=float(env.env.cfg["env"]["envSpacing"]),
                 layout="canonical_16" if cli.num_envs == 16 and env.env.cfg["env"]["envSpacing"] == 1.5
                 else "noncanonical")
@@ -178,8 +193,14 @@ def main():
         assert b.attn.use_sdpa, "SDPA expected to be the default"
 
     cache = {}
-    for s, R, (nfe, solver, prec) in todo:
-        name = unit_name(cli.ckpt, cli.num_entity, cli.num_envs, nfe, solver, prec, R, s) + sfx
+    heads = {}
+    for s, R, (nfe, solver, prec, hd) in todo:
+        name = unit_name(cli.ckpt, cli.num_entity, cli.num_envs, nfe, solver, prec, R, s, hd) + sfx
+        if hd != "joint" and hd not in heads:
+            sys.path.insert(0, os.path.join(ROOT, "experiments/inverse"))
+            from inverse_dynamics import SetTransformer
+            hm = SetTransformer(10, 2, 48).to(dev); hm.load_state_dict(torch.load(
+                os.path.join(ROOT, "experiments/inverse/results/%s.pt" % hd), map_location=dev)); heads[hd] = hm.eval()
         if s not in cache:
             fn = SETS[s] if cli.num_entity == 3 else "c{}_{}".format(cli.num_entity, SETS[s])
             ep = pickle.load(open(os.path.join(ROOT, "experiments/isaacgym_episode_sets", fn), "rb"))
@@ -190,17 +211,18 @@ def main():
         diff.model._prec = prec
         t0 = time.time()
         out, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), R,
-                                             nfe, solver, dev, norm))
+                                             nfe, solver, dev, norm, heads.get(hd)))
         rec = dict(meta, unit=name, set=s, set_file=fn, set_sha256=ep["sha256"], realization=R,
-                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec,
+                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head=hd,
                    wall_s=time.time() - t0, **val)
         if out is not None:
-            succ, fd, acts, dtr, lat = out
+            succ, lat = out["success"], out["lat_ms"]
             rec.update(n=int(len(succ)), successes=int(succ.sum()), success=float(succ.mean()),
+                       success_intended=float(out["success_intended"].mean()),
+                       frac_goal_shift_gt_1cm=float((out["goal_shift"] > 0.01).mean()),
                        lat_ms_mean=float(lat.mean()), lat_ms_p50=float(np.median(lat)),
                        lat_ms_p95=float(np.percentile(lat, 95)), n_calls_timed=int(len(lat)))
-            np.savez_compressed(os.path.join(UNITS, name + ".npz"), success=succ, final_d=fd,
-                                actions=acts, d=dtr.astype(np.float16), lat_ms=lat.astype(np.float32))
+            np.savez_compressed(os.path.join(UNITS, name + ".npz"), **out)
         json.dump(rec, open(os.path.join(UNITS, name + ".json"), "w"), indent=1)
         print("{} {} success={} lat={:.1f}ms wall={:.0f}s".format(
             name, rec["status"], rec.get("success"), rec.get("lat_ms_mean", float("nan")), rec["wall_s"]),
