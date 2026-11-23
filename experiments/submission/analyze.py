@@ -35,11 +35,11 @@ def write_csv():
 
 
 def vec(ckpt, ne, cfg, Rs=("1", "2"), sets=SETS, k=""):
-    nfe, sol, prec = cfg.split(":")
+    nfe, sol, prec, *hd = cfg.split(":"); h = "_" + hd[0] if hd and hd[0] != "joint" else ""
     v = []
     for s in sets:
         for R in Rs:
-            p = os.path.join(U, "{}_c{}_b16_{}{}_{}_R{}_{}{}".format(ckpt, ne, sol, nfe, prec, R, s, k))
+            p = os.path.join(U, "{}_c{}_b16_{}{}_{}{}_R{}_{}{}".format(ckpt, ne, sol, nfe, prec, h, R, s, k))
             if not os.path.exists(p + ".json") or json.load(open(p + ".json"))["status"] != "VALID":
                 return None
             v.append(np.load(p + ".npz")["success"].astype(bool))

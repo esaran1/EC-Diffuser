@@ -1,0 +1,49 @@
+"""Compact machine-readable ledger for the looped EC-Diffuser v2 program -> results/ledger_v2.json."""
+import glob, json, os, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); EXP = os.path.dirname(HERE)
+os.environ.setdefault("SUB_UNITS", "results/units_v3")
+sys.path[:0] = [os.path.join(EXP, "submission"), HERE]
+import analyze as A  # noqa: E402
+import spend  # noqa: E402
+
+E4 = "4:euler:fp16"
+L = dict(program="looped_ecdiffuser_v2", metric="rendered_goal_v3", stats="paired McNemar + 90% bootstrap CI",
+         gpu_h_spent=round(spend.spent(), 3), gpu_h_cap=spend.CAP)
+# A. state-first
+cj = json.load(open(os.path.join(EXP, "inverse/results/compare_joint.json")))
+L["A_state_first"] = dict(
+    offline_act0_l1_heldout=dict(joint_nfe1=cj["joint_nfe1"]["val_l1"], joint_nfe4=cj["joint_nfe4"]["val_l1"],
+                                 id1=cj["id1"]["val_l1"], id3=cj["id3"]["val_l1"], bc=cj["bc"]["val_l1"],
+                                 predict_mean=cj["predict_mean"], caveat=cj["note"]),
+    closed_loop_c3_R1=A.pair(A.vec("s42_400k", "3", E4 + ":id1", ("1",)), A.vec("s42_400k", "3", E4, ("1",))))
+# baselines
+off = {os.path.basename(f)[:-5]: json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "results/official/*.json")))}
+L["baseline"] = dict(
+    official_protocol={k: dict(pooled=v["success_pooled"], n=v["n_pooled"], per_eval_seed={s: r["success"] for s, r in v["runs"].items()})
+                       for k, v in off.items()},
+    corrected_v3_c3={s: float(A.vec(s, "3", E4).mean()) for s in ("s42_400k", "s43_400k", "s44_400k")},
+    ctl10k_vs_s42_400k_c3=A.pair(A.vec("ctl10k", "3", E4), A.vec("s42_400k", "3", E4)),
+    note="old v2 evaluator scored the intended goal; goal construction displaces a cube in ~19% of episodes")
+# C/D/E closed loop + compute
+cl = {}
+for c in ("loopL2_10k", "loopL4_10k"):
+    cl[c] = dict(c3={r: A.pair(A.vec(c, "3", E4), A.vec("ctl10k", "3", r)) for r in (E4, "6:euler:fp16", "8:euler:fp16")},
+                 c3_per_set_d_pp={s: 100 * float(A.vec(c, "3", E4, sets=[s]).mean() - A.vec("ctl10k", "3", E4, sets=[s]).mean()) for s in A.SETS},
+                 c4_R1=A.pair(A.vec(c, "4", E4, ("1",)), A.vec("ctl10k", "4", E4, ("1",))))
+cl["ctl10k_c3"] = {r: float(A.vec("ctl10k", "3", r).mean()) for r in (E4, "6:euler:fp16", "8:euler:fp16")}
+cl["ctl10k_c3_nfe_vs_4"] = {r: A.pair(A.vec("ctl10k", "3", r), A.vec("ctl10k", "3", E4)) for r in ("6:euler:fp16", "8:euler:fp16")}
+L["C_closed_loop_vs_ctl10k"] = cl
+L["E_compute"] = json.load(open(os.path.join(HERE, "results/latency_looped.json")))
+ld = json.load(open(glob.glob(os.path.join(HERE, "results/loop_diag_*.json"))[0]))
+L["loop_diag_final_ckpts"] = {k: {R: [dict(exit=r["exit"], flow_loss=round(r["flow_loss"], 4), action_l1=round(r["action_l1"], 4)) for r in rows]
+                                  for R, rows in v["by_infer_loops"].items()} for k, v in ld.items() if "@" not in k}
+# failure structure
+cfgs = [("s42_400k", E4), ("ctl10k", E4), ("ctl10k", "6:euler:fp16"), ("ctl10k", "8:euler:fp16"), ("loopL2_10k", E4), ("loopL4_10k", E4)]
+M = np.stack([A.vec(c, "3", f) for c, f in cfgs])
+a, b = A.vec("s42_400k", "3", E4, ("1",)), A.vec("s42_400k", "3", E4, ("2",))
+L["failure_structure_c3"] = dict(fail_count_hist_over_6_configs=np.bincount((~M).sum(0), minlength=7).tolist(),
+                                 s42_R1_fail=float((~a).mean()), s42_R2_fail=float((~b).mean()),
+                                 s42_both_fail=float((~a & ~b).mean()), s42_both_fail_if_independent=float((~a).mean() * (~b).mean()))
+json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
+print("wrote results/ledger_v2.json")

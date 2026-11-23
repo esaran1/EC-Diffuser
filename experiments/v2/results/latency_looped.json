@@ -1,0 +1,127 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4080",
+ "torch": "2.1.2+cu121",
+ "precision": "fp16_autocast",
+ "rows": [
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 48,
+   "batch": 1,
+   "nfe": 4,
+   "ms_p50": 14.975152015686035,
+   "ms_p95": 16.322359561920166,
+   "peak_mem_mib": 1052.8701171875
+  },
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 72,
+   "batch": 1,
+   "nfe": 6,
+   "ms_p50": 21.820655822753906,
+   "ms_p95": 23.09847354888916,
+   "peak_mem_mib": 1052.8701171875
+  },
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 96,
+   "batch": 1,
+   "nfe": 8,
+   "ms_p50": 29.405808448791504,
+   "ms_p95": 30.945866870880128,
+   "peak_mem_mib": 1052.8701171875
+  },
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 48,
+   "batch": 16,
+   "nfe": 4,
+   "ms_p50": 33.88844871520996,
+   "ms_p95": 34.089095497131346,
+   "peak_mem_mib": 1139.3994140625
+  },
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 72,
+   "batch": 16,
+   "nfe": 6,
+   "ms_p50": 50.858049392700195,
+   "ms_p95": 51.11436710357666,
+   "peak_mem_mib": 1139.3994140625
+  },
+  {
+   "model": "ctl10k",
+   "n_loops": 1,
+   "params": 60646925,
+   "block_evals_per_call": 12,
+   "block_evals_per_plan": 96,
+   "batch": 16,
+   "nfe": 8,
+   "ms_p50": 67.73273468017578,
+   "ms_p95": 68.036909866333,
+   "peak_mem_mib": 1139.3994140625
+  },
+  {
+   "model": "loopL2_10k",
+   "n_loops": 2,
+   "params": 60646925,
+   "block_evals_per_call": 16,
+   "block_evals_per_plan": 64,
+   "batch": 1,
+   "nfe": 4,
+   "ms_p50": 19.921072006225586,
+   "ms_p95": 20.8993540763855,
+   "peak_mem_mib": 1283.533203125
+  },
+  {
+   "model": "loopL2_10k",
+   "n_loops": 2,
+   "params": 60646925,
+   "block_evals_per_call": 16,
+   "block_evals_per_plan": 64,
+   "batch": 16,
+   "nfe": 4,
+   "ms_p50": 45.61635208129883,
+   "ms_p95": 45.792922782897946,
+   "peak_mem_mib": 1350.974609375
+  },
+  {
+   "model": "loopL4_10k",
+   "n_loops": 4,
+   "params": 60646925,
+   "block_evals_per_call": 24,
+   "block_evals_per_plan": 96,
+   "batch": 1,
+   "nfe": 4,
+   "ms_p50": 28.55345630645752,
+   "ms_p95": 29.126004791259767,
+   "peak_mem_mib": 1514.8896484375
+  },
+  {
+   "model": "loopL4_10k",
+   "n_loops": 4,
+   "params": 60646925,
+   "block_evals_per_call": 24,
+   "block_evals_per_plan": 96,
+   "batch": 16,
+   "nfe": 4,
+   "ms_p50": 66.85366439819336,
+   "ms_p95": 67.06664810180663,
+   "peak_mem_mib": 1582.3310546875
+  }
+ ]
+}

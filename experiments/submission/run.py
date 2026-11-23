@@ -35,7 +35,7 @@ def units(g):
 
 def unit_cost_h(g, cfg):
     """Projected GPU-h for one unit (conservative, from measured phase-2 timings)."""
-    n, sol, p = cfg.split(":"); calls = int(n) * CALLS[sol]
+    n, sol, p = cfg.split(":")[:3]; calls = int(n) * CALLS[sol]
     neps = g.get("max_episodes") or 96; b = g["num_envs"]; nb = -(-neps // b)
     ms_call = {96: 55.0, 16: 9.5, 4: 7.0, 1: 6.0}.get(b, 55.0) * (2.0 if p == "fp32" else 1.0)
     sim_s_step = {96: 0.36, 16: 0.14, 4: 0.08, 1: 0.12}.get(b, 0.36)       # measured b16: 83 s / 600 steps
@@ -48,7 +48,8 @@ def remaining_cost(groups):
         cfgs = g["configs"].split(",")
         for u in units(g):
             if not is_valid(u):
-                cfg = next(c for c in cfgs if "_{}{}_{}".format(c.split(":")[1], c.split(":")[0], c.split(":")[2]) in u)
+                cfg = next(c for c in cfgs if "_{}{}_{}{}_R".format(c.split(":")[1], c.split(":")[0], c.split(":")[2],
+                                                                   "_" + c.split(":")[3] if len(c.split(":")) > 3 else "") in u)
                 tot += unit_cost_h(g, cfg)
         tot += 0.02 * (not all(is_valid(u) for u in units(g)))      # process start-up
     return tot
