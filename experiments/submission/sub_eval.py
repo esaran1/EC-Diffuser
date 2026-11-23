@@ -58,7 +58,7 @@ def install_precision(model):
     model._prec, model._prec_wrapped = "fp32", True
 
 
-def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None):
+def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, tau=1.0):
     """Success is scored against the RENDERED goal (env.goal_pos, the state the goal
     image shows; official EC-Diffuser semantics). Goal construction moves the arm two
     steps and can knock a cube several cm (3/16 E0 episodes, 4-6 cm), so the intended
@@ -93,6 +93,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None):
             c = {0: torch.as_tensor(norm.normalize(o, "observations"), device=dev, dtype=torch.float32),
                  H - 1: torch.as_tensor(norm.normalize(g, "observations"), device=dev, dtype=torch.float32)}
             x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
+            if tau != 1.0:           # source-noise scale diagnostic: same draw, scaled (tau=0 -> zeros)
+                x0 = x0 * tau
             torch.cuda.synchronize(); t0 = time.perf_counter()
             with torch.no_grad():
                 s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False)
@@ -196,7 +198,8 @@ def main():
     heads = {}
     for s, R, (nfe, solver, prec, hd) in todo:
         name = unit_name(cli.ckpt, cli.num_entity, cli.num_envs, nfe, solver, prec, R, s, hd) + sfx
-        if hd != "joint" and hd not in heads:
+        tau = float(hd[3:]) if hd.startswith("tau") else 1.0
+        if hd != "joint" and not hd.startswith("tau") and hd not in heads:
             sys.path.insert(0, os.path.join(ROOT, "experiments/inverse"))
             from inverse_dynamics import SetTransformer
             hm = SetTransformer(10, 2, 48).to(dev); hm.load_state_dict(torch.load(
@@ -211,9 +214,9 @@ def main():
         diff.model._prec = prec
         t0 = time.time()
         out, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), R,
-                                             nfe, solver, dev, norm, heads.get(hd)))
+                                             nfe, solver, dev, norm, heads.get(hd), tau))
         rec = dict(meta, unit=name, set=s, set_file=fn, set_sha256=ep["sha256"], realization=R,
-                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head=hd,
+                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head="joint" if hd.startswith("tau") else hd, noise_scale=tau,
                    wall_s=time.time() - t0, **val)
         if out is not None:
             succ, lat = out["success"], out["lat_ms"]

@@ -1,0 +1,68 @@
+{
+ "n_episodes": 2880,
+ "n_fail": 339,
+ "fail_rate": 0.11770833333333333,
+ "category_share": {
+  "reached_then_lost": 0.058997050147492625,
+  "near_miss": 0.10324483775811209,
+  "stalled": 0.7846607669616519,
+  "slow_progress": 0.05309734513274336
+ },
+ "n_cubes_failed_share": {
+  "1": 0.6253687315634219,
+  "2": 0.30678466076696165,
+  "3": 0.06784660766961652
+ },
+ "scenario_fail_count_hist_over_6_runs": [
+  270,
+  122,
+  61,
+  16,
+  8,
+  3,
+  0
+ ],
+ "binomial_expected_hist_if_iid": [
+  226.4,
+  181.2,
+  60.4,
+  10.8,
+  1.1,
+  0.1,
+  0.0
+ ],
+ "share_of_failures_in_scenarios_failing_>=3of6": 0.28023598820059,
+ "corr_scenario_failrate_vs": {
+  "init_max_d": 0.19940747891296629,
+  "init_sum_d": 0.24791300690154439,
+  "goal_shift": 0.18777997051816608
+ },
+ "fail_rate_by_init_sum_d_quartile": [
+  0.056944444444444436,
+  0.11388888888888889,
+  0.1361111111111111,
+  0.16388888888888886
+ ],
+ "final_d_fail_quantiles_cm": [
+  5.2,
+  16.0,
+  28.2,
+  40.7,
+  51.5
+ ],
+ "act_norm_last20_fail_vs_success": [
+  0.2830537945721683,
+  0.023665841347041302
+ ],
+ "ejection": {
+  "share_fail_far_gt15cm": 0.7610619469026548,
+  "share_far_ending_beyond_initial_dist": 0.5930232558139535,
+  "far_max_step_jump_m_median": 0.0511474609375,
+  "far_jump_step_quartiles": [
+   7.0,
+   13.0,
+   22.0
+  ],
+  "near_fail_final_d_median_m": 0.059706512838602066
+ }
+}

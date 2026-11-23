@@ -76,7 +76,8 @@ model_config = utils.Config(
     multiview=args.multiview,
     device=args.device,
     # looped-transformer knobs, forwarded ONLY when configured
-    **{k: getattr(args, k) for k in ('loop_start', 'loop_end', 'n_loops', 'loop_xsa')
+    **{k: getattr(args, k) for k in ('loop_start', 'loop_end', 'n_loops', 'loop_xsa',
+                                     'rope_mode', 'rope_base', 'qk_norm')
        if getattr(args, k, None) is not None},
 )
 

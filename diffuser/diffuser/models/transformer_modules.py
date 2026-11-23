@@ -152,6 +152,16 @@ def _exclusive_self_attention(out, v):
     return (o - (o * vh).sum(dim=-1, keepdim=True) * vh).to(out.dtype)
 
 
+def apply_rotary(x, ang):
+    """Rotate consecutive feature pairs (2j, 2j+1) of x [B, H, L, D] by angles
+    ang [B|1, H|1, L, D/2] (RoFormer, arXiv:2104.09864, eq. 34). Computed in fp32.
+    A zero angle is the identity (used for tokens without a position)."""
+    xf = x.float().unflatten(-1, (-1, 2))
+    c, s = ang.cos(), ang.sin()
+    x0, x1 = xf[..., 0], xf[..., 1]
+    return torch.stack([x0 * c - x1 * s, x0 * s + x1 * c], dim=-1).flatten(-2).to(x.dtype)
+
+
 class CausalParticleAttention(nn.Module):
     """
     Particle-based multi-head masked self-attention layer with relative positional bias.
@@ -235,20 +245,32 @@ class CausalParticleAttention(nn.Module):
         q = self.query(query_input).view(B, N * T, self.n_head, C // self.n_head).transpose(1, 2)
         v = self.value(key_value_input).view(B, key_value_N * key_value_T, self.n_head, C // self.n_head).transpose(1, 2)
 
+        # Attention variants (v2 attention program; all off by default -> canonical path unchanged).
+        #   QKNorm (Henry et al. 2020): unit-normalise q,k per head along the head dim, logits = g_h * q^.k^
+        #   RoPE: rotate q,k by a per-token angle tensor set by the denoiser (self._rope_angles)
+        scale = None
+        if getattr(self, "qk_norm", False):
+            q = F.normalize(q, dim=-1) * self.qk_log_g.exp().view(1, -1, 1, 1).to(q.dtype)
+            k = F.normalize(k, dim=-1)
+            scale = 1.0
+        ang = getattr(self, "_rope_angles", None)
+        if ang is not None:
+            q, k = apply_rotary(q, ang), apply_rotary(k, ang)
+
         # Fused SDPA fast path (self.use_sdpa, default True; exact up to float
         # rounding). Only for plain self-attention without bias/mask/XSA.
         if (getattr(self, "use_sdpa", False) and not return_attention
                 and not self.positional_bias and not self.causal_att
                 and self.att_type == 'self'):
             y = F.scaled_dot_product_attention(
-                q, k, v, dropout_p=self.attn_drop.p if self.training else 0.0)
+                q, k, v, dropout_p=self.attn_drop.p if self.training else 0.0, scale=scale)
             if getattr(self, "xsa", False):
                 y = _exclusive_self_attention(y, v)
             y = y.transpose(1, 2).contiguous().view(B, N * T, C)
             return self.resid_drop(self.proj(y)).view(B, N, T, -1)
 
         # Scaled dot-product attention.
-        att = (q @ k.transpose(-2, -1)) * (1.0 / math.sqrt(k.size(-1)))
+        att = (q @ k.transpose(-2, -1)) * (scale if scale is not None else 1.0 / math.sqrt(k.size(-1)))
         if self.positional_bias:
             assert self.att_type == 'self'
             att = att.view(B, -1, N, T, N, T)  # reshape to separate particles and time
