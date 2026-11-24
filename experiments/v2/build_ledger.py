@@ -5,7 +5,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); EXP = os.path.dirname(HERE)
 os.environ.setdefault("SUB_UNITS", "results/units_v3")
 sys.path[:0] = [os.path.join(EXP, "submission"), HERE]
 import analyze as A  # noqa: E402
-import spend  # noqa: E402
+import importlib.util as _iu  # noqa: E402
+_sp = _iu.spec_from_file_location("v2_spend", os.path.join(HERE, "spend.py")); spend = _iu.module_from_spec(_sp); _sp.loader.exec_module(spend)
+# (a plain `import spend` resolves to experiments/submission/spend.py, the closed program's counter)
 
 E4 = "4:euler:fp16"
 L = dict(program="looped_ecdiffuser_v2", metric="rendered_goal_v3", stats="paired McNemar + 90% bootstrap CI",

@@ -2,7 +2,7 @@
  "program": "looped_ecdiffuser_v2",
  "metric": "rendered_goal_v3",
  "stats": "paired McNemar + 90% bootstrap CI",
- "gpu_h_spent": 18.486,
+ "gpu_h_spent": 14.823,
  "gpu_h_cap": 20.0,
  "A_state_first": {
   "offline_act0_l1_heldout": {
@@ -1603,7 +1603,7 @@
  },
  "attention_program_gpu_h": {
   "spent_at_start": 6.3081,
-  "spent_now": 18.486,
+  "spent_now": 14.823,
   "split_from_lease_logs": {
    "train": 4.33,
    "eval": 4.17,
