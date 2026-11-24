@@ -1,0 +1,8 @@
+"""QKNorm arm, seed 43, 5k->10k (mirrors pandapush_attn_qknorm_seed42_ext)."""
+from config.pandapush_attn_qknorm_seed43 import base as _base
+from config.pandapush_attn_qknorm_seed43 import mode_to_args as _modes
+mode_to_args = {n: dict(v) for n, v in _modes.items()}
+base = {n: dict(v) for n, v in _base.items()}
+base["diffusion"].update(prefix="attn_qknorm_ext/",
+    warm_start_checkpoint="data/panda_push/attn_qknorm/3C_dlp_adalnpint_randcolor_H5_T4_seed43/state_final.pt",
+    n_train_steps=5000, dataloader_seed=20260917)

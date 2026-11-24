@@ -36,7 +36,9 @@ def main():
     ap.add_argument("--reserve", type=float, default=0.0,
                     help="GPU-h to keep free for higher-priority work")
     ap.add_argument("--max_attempts", type=int, default=30)
+    ap.add_argument("--seed", type=int, default=42, help="training seed (run dir suffix + train.py --seed)")
     a = ap.parse_args()
+    RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed{}".format(a.seed)
     LOG = os.path.join(HERE, "logs", "train_{}.log".format(a.tag))
 
     def log(m):
@@ -72,9 +74,9 @@ def main():
             log("attempt {}: fresh run".format(attempt))
         rc = run_guarded("train:{}:{}".format(a.tag, attempt),
                          ENV + env_extra + ("{py} diffuser/scripts/train.py --config {c} "
-                                            "--num_entity 3 --rand_color --seed 42 "
+                                            "--num_entity 3 --rand_color --seed {seed} "
                                             ">> linux_logs/train_{t}.txt 2>&1").format(
-                                                py=PY, c=a.config, t=a.tag), log=log)
+                                                py=PY, c=a.config, t=a.tag, seed=a.seed), log=log)
         log("attempt {} rc={} final={}".format(attempt, rc, os.path.exists(final)))
         if rc in (3, 4, 5):
             # run_guarded never launched the command (stable-clean wait timed
