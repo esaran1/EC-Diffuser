@@ -1,0 +1,187 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4080",
+ "torch": "2.1.2+cu121",
+ "precision": "fp16_autocast",
+ "rows": [
+  {
+   "model": "ctl10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "forward",
+   "ms_p50": 3.8497120141983032,
+   "ms_p95": 4.101707029342651,
+   "peak_mem_mib": 1052.85791015625
+  },
+  {
+   "model": "ctl10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "plan_nfe4",
+   "ms_p50": 16.054752349853516,
+   "ms_p95": 17.319358348846436,
+   "peak_mem_mib": 1052.8798828125
+  },
+  {
+   "model": "ctl10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "forward",
+   "ms_p50": 8.409535884857178,
+   "ms_p95": 8.435456228256225,
+   "peak_mem_mib": 1139.21435546875
+  },
+  {
+   "model": "ctl10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "plan_nfe4",
+   "ms_p50": 34.03156661987305,
+   "ms_p95": 34.16987495422363,
+   "peak_mem_mib": 1139.54736328125
+  },
+  {
+   "model": "rope_t_10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "forward",
+   "ms_p50": 5.317183971405029,
+   "ms_p95": 5.402846264839172,
+   "peak_mem_mib": 1284.24560546875
+  },
+  {
+   "model": "rope_t_10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "plan_nfe4",
+   "ms_p50": 21.660079956054688,
+   "ms_p95": 22.137991619110107,
+   "peak_mem_mib": 1284.267578125
+  },
+  {
+   "model": "rope_t_10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "forward",
+   "ms_p50": 10.189615726470947,
+   "ms_p95": 10.235232400894166,
+   "peak_mem_mib": 1371.28955078125
+  },
+  {
+   "model": "rope_t_10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "plan_nfe4",
+   "ms_p50": 41.04576110839844,
+   "ms_p95": 41.17672252655029,
+   "peak_mem_mib": 1371.62255859375
+  },
+  {
+   "model": "rope2d_axial_10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "forward",
+   "ms_p50": 5.270383834838867,
+   "ms_p95": 5.496905779838562,
+   "peak_mem_mib": 1515.6025390625
+  },
+  {
+   "model": "rope2d_axial_10k",
+   "params": 60646925,
+   "batch": 1,
+   "what": "plan_nfe4",
+   "ms_p50": 21.09121608734131,
+   "ms_p95": 22.14554853439331,
+   "peak_mem_mib": 1515.62451171875
+  },
+  {
+   "model": "rope2d_axial_10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "forward",
+   "ms_p50": 10.211647987365723,
+   "ms_p95": 10.263662338256836,
+   "peak_mem_mib": 1602.7509765625
+  },
+  {
+   "model": "rope2d_axial_10k",
+   "params": 60646925,
+   "batch": 16,
+   "what": "plan_nfe4",
+   "ms_p50": 41.36552047729492,
+   "ms_p95": 41.49250659942627,
+   "peak_mem_mib": 1603.083984375
+  },
+  {
+   "model": "rope2d_mixed_10k",
+   "params": 60653069,
+   "batch": 1,
+   "what": "forward",
+   "ms_p50": 5.484303951263428,
+   "ms_p95": 5.727129578590393,
+   "peak_mem_mib": 1749.89404296875
+  },
+  {
+   "model": "rope2d_mixed_10k",
+   "params": 60653069,
+   "batch": 1,
+   "what": "plan_nfe4",
+   "ms_p50": 23.0009126663208,
+   "ms_p95": 23.328955459594727,
+   "peak_mem_mib": 1749.916015625
+  },
+  {
+   "model": "rope2d_mixed_10k",
+   "params": 60653069,
+   "batch": 16,
+   "what": "forward",
+   "ms_p50": 11.008512020111084,
+   "ms_p95": 11.13215355873108,
+   "peak_mem_mib": 1886.37548828125
+  },
+  {
+   "model": "rope2d_mixed_10k",
+   "params": 60653069,
+   "batch": 16,
+   "what": "plan_nfe4",
+   "ms_p50": 44.42024040222168,
+   "ms_p95": 44.60885047912598,
+   "peak_mem_mib": 1886.70849609375
+  },
+  {
+   "model": "qknorm_10k",
+   "params": 60647021,
+   "batch": 1,
+   "what": "forward",
+   "ms_p50": 4.416143894195557,
+   "ms_p95": 4.517454385757446,
+   "peak_mem_mib": 1284.26171875
+  },
+  {
+   "model": "qknorm_10k",
+   "params": 60647021,
+   "batch": 1,
+   "what": "plan_nfe4",
+   "ms_p50": 17.799599647521973,
+   "ms_p95": 18.61728296279907,
+   "peak_mem_mib": 1284.28369140625
+  },
+  {
+   "model": "qknorm_10k",
+   "params": 60647021,
+   "batch": 16,
+   "what": "forward",
+   "ms_p50": 9.452352046966553,
+   "ms_p95": 9.51524305343628,
+   "peak_mem_mib": 1371.3056640625
+  },
+  {
+   "model": "qknorm_10k",
+   "params": 60647021,
+   "batch": 16,
+   "what": "plan_nfe4",
+   "ms_p50": 38.398223876953125,
+   "ms_p95": 38.81138801574707,
+   "peak_mem_mib": 1371.638671875
+  }
+ ]
+}

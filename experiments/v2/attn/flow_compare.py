@@ -9,7 +9,7 @@ ROOT = "/home/jren313/EC-Diffuser-1"; HERE = os.path.dirname(os.path.abspath(__f
 sys.path[:0] = [ROOT, os.path.join(ROOT, "diffuser")]; os.chdir(ROOT)
 torch.set_num_threads(int(os.environ.get("THREADS", "8")))
 from diffuser.utils.serialization import load_config  # noqa: E402
-RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed42"
+RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed%s" % os.environ.get("TRAIN_SEED", "42")
 DATASET = "ecdiffuser-data/push_cubes/3C_randcolor/panda_push_replay_buffer_dlp.pkl"
 N = 256
 dsc = load_config("data/panda_push/flow", RUN, "dataset_config.pkl"); dsc._dict["dataset_path"] = DATASET

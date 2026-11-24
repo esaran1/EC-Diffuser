@@ -81,5 +81,26 @@ for arm in ("rope_t", "rope2d_axial", "rope2d_mixed", "qknorm"):
 L["S3_attention_arms_vs_ctl10k"] = dict(protocol="warm start canonical s42 state_400000 (step 499k), 5k+5k steps lr 1e-5, "
                                                  "dataloader seeds 20260916/20260917, EMA eval, NFE4 Euler FP16; control ctl10k identical",
                                         arms=arms)
+a4, b4 = A.vec("rope2d_mixed_10k", "4", E4, ("2",)), A.vec("ctl10k", "4", E4, ("2",))
+if a4 is not None and b4 is not None:
+    arms["rope2d_mixed"]["c4_R2"] = A.pair(a4, b4)
+    arms["rope2d_mixed"]["c4_R1R2"] = A.pair(A.vec("rope2d_mixed_10k", "4", E4), A.vec("ctl10k", "4", E4))
+q3, c3 = A.vec("qknorm_10k_s43", "3", E4), A.vec("ctl10k_s43", "3", E4)
+if q3 is not None and c3 is not None:
+    q4, c4 = A.vec("qknorm_10k_s43", "4", E4, R1), A.vec("ctl10k_s43", "4", E4, R1)
+    L["S4_qknorm_seed43_replication"] = dict(
+        rule="keep only if pooled s42+s43 c3 paired diff > 0 with 90% CI excluding 0 (fixed before the s43 result)",
+        s43_c3=A.pair(q3, c3), s43_c4_R1=A.pair(q4, c4),
+        pooled_c3=A.pair(np.concatenate([A.vec("qknorm_10k", "3", E4), q3]), np.concatenate([A.vec("ctl10k", "3", E4), c3])),
+        pooled_c4_R1=A.pair(np.concatenate([A.vec("qknorm_10k", "4", E4, R1), q4]), np.concatenate([A.vec("ctl10k", "4", E4, R1), c4])),
+        verdict="CLOSED (not replicated)")
+lat = _ld("latency_attn.json")
+if lat:
+    L["S3_latency"] = dict(gpu=lat["gpu"], precision=lat["precision"],
+                           note="peak_mem_mib is contaminated by ~230 MB per earlier model still resident in-process; not a valid memory comparison",
+                           rows=[{k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()} for r in lat["rows"]])
+L["attention_program_gpu_h"] = dict(spent_at_start=6.3081, spent_now=round(spend.spent(), 3),
+                                    split_from_lease_logs=dict(train=4.33, eval=4.17, latency=0.01),
+                                    note="train includes 0.27 GPU-h of the ctl_s43 leg lost to the disk-full crash")
 json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
 print("wrote results/ledger_v2.json")

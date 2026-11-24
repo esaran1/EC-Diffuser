@@ -1147,6 +1147,16 @@
    "flow_loss": 0.22814345359802246,
    "action_l1": 0.07480350881814957,
    "act0_l1": 0.05037317052483559
+  },
+  "ctl10k_s43": {
+   "flow_loss": 0.22701968252658844,
+   "action_l1": 0.06577786803245544,
+   "act0_l1": 0.04381527006626129
+  },
+  "qknorm_10k_s43": {
+   "flow_loss": 0.227945476770401,
+   "action_l1": 0.0714796781539917,
+   "act0_l1": 0.046844322234392166
   }
  },
  "S3_attention_arms_vs_ctl10k": {
@@ -1267,6 +1277,36 @@
      ],
      "p": 0.09447453522193144,
      "n": 480
+    },
+    "c4_R2": {
+     "sA": 0.6916666666666667,
+     "sB": 0.7083333333333334,
+     "d_pp": -1.6666666666666718,
+     "ci90": [
+      -6.041666666666667,
+      2.7083333333333335
+     ],
+     "disc": [
+      81,
+      89
+     ],
+     "p": 0.5914845888899747,
+     "n": 480
+    },
+    "c4_R1R2": {
+     "sA": 0.71875,
+     "sB": 0.7041666666666667,
+     "d_pp": 1.4583333333333282,
+     "ci90": [
+      -1.6666666666666667,
+      4.583333333333333
+     ],
+     "disc": [
+      171,
+      157
+     ],
+     "p": 0.4729325956226661,
+     "n": 960
     }
    },
    "qknorm": {
@@ -1309,5 +1349,266 @@
     }
    }
   }
+ },
+ "S4_qknorm_seed43_replication": {
+  "rule": "keep only if pooled s42+s43 c3 paired diff > 0 with 90% CI excluding 0 (fixed before the s43 result)",
+  "s43_c3": {
+   "sA": 0.859375,
+   "sB": 0.88125,
+   "d_pp": -2.187499999999998,
+   "ci90": [
+    -4.479166666666667,
+    0.20833333333333334
+   ],
+   "disc": [
+    81,
+    102
+   ],
+   "p": 0.13907617727643085,
+   "n": 960
+  },
+  "s43_c4_R1": {
+   "sA": 0.6666666666666666,
+   "sB": 0.6895833333333333,
+   "d_pp": -2.2916666666666696,
+   "ci90": [
+    -6.666666666666667,
+    2.083333333333333
+   ],
+   "disc": [
+    74,
+    85
+   ],
+   "p": 0.42783981112503255,
+   "n": 480
+  },
+  "pooled_c3": {
+   "sA": 0.8807291666666667,
+   "sB": 0.884375,
+   "d_pp": -0.3645833333333348,
+   "ci90": [
+    -1.9270833333333335,
+    1.1979166666666667
+   ],
+   "disc": [
+    164,
+    171
+   ],
+   "p": 0.7431068317811952,
+   "n": 1920
+  },
+  "pooled_c4_R1": {
+   "sA": 0.6864583333333333,
+   "sB": 0.6947916666666667,
+   "d_pp": -0.8333333333333415,
+   "ci90": [
+    -3.958333333333333,
+    2.1875
+   ],
+   "disc": [
+    160,
+    168
+   ],
+   "p": 0.6991809174584516,
+   "n": 960
+  },
+  "verdict": "CLOSED (not replicated)"
+ },
+ "S3_latency": {
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "precision": "fp16_autocast",
+  "note": "peak_mem_mib is contaminated by ~230 MB per earlier model still resident in-process; not a valid memory comparison",
+  "rows": [
+   {
+    "model": "ctl10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "forward",
+    "ms_p50": 3.85,
+    "ms_p95": 4.1,
+    "peak_mem_mib": 1052.86
+   },
+   {
+    "model": "ctl10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "plan_nfe4",
+    "ms_p50": 16.05,
+    "ms_p95": 17.32,
+    "peak_mem_mib": 1052.88
+   },
+   {
+    "model": "ctl10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "forward",
+    "ms_p50": 8.41,
+    "ms_p95": 8.44,
+    "peak_mem_mib": 1139.21
+   },
+   {
+    "model": "ctl10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "plan_nfe4",
+    "ms_p50": 34.03,
+    "ms_p95": 34.17,
+    "peak_mem_mib": 1139.55
+   },
+   {
+    "model": "rope_t_10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "forward",
+    "ms_p50": 5.32,
+    "ms_p95": 5.4,
+    "peak_mem_mib": 1284.25
+   },
+   {
+    "model": "rope_t_10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "plan_nfe4",
+    "ms_p50": 21.66,
+    "ms_p95": 22.14,
+    "peak_mem_mib": 1284.27
+   },
+   {
+    "model": "rope_t_10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "forward",
+    "ms_p50": 10.19,
+    "ms_p95": 10.24,
+    "peak_mem_mib": 1371.29
+   },
+   {
+    "model": "rope_t_10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "plan_nfe4",
+    "ms_p50": 41.05,
+    "ms_p95": 41.18,
+    "peak_mem_mib": 1371.62
+   },
+   {
+    "model": "rope2d_axial_10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "forward",
+    "ms_p50": 5.27,
+    "ms_p95": 5.5,
+    "peak_mem_mib": 1515.6
+   },
+   {
+    "model": "rope2d_axial_10k",
+    "params": 60646925,
+    "batch": 1,
+    "what": "plan_nfe4",
+    "ms_p50": 21.09,
+    "ms_p95": 22.15,
+    "peak_mem_mib": 1515.62
+   },
+   {
+    "model": "rope2d_axial_10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "forward",
+    "ms_p50": 10.21,
+    "ms_p95": 10.26,
+    "peak_mem_mib": 1602.75
+   },
+   {
+    "model": "rope2d_axial_10k",
+    "params": 60646925,
+    "batch": 16,
+    "what": "plan_nfe4",
+    "ms_p50": 41.37,
+    "ms_p95": 41.49,
+    "peak_mem_mib": 1603.08
+   },
+   {
+    "model": "rope2d_mixed_10k",
+    "params": 60653069,
+    "batch": 1,
+    "what": "forward",
+    "ms_p50": 5.48,
+    "ms_p95": 5.73,
+    "peak_mem_mib": 1749.89
+   },
+   {
+    "model": "rope2d_mixed_10k",
+    "params": 60653069,
+    "batch": 1,
+    "what": "plan_nfe4",
+    "ms_p50": 23.0,
+    "ms_p95": 23.33,
+    "peak_mem_mib": 1749.92
+   },
+   {
+    "model": "rope2d_mixed_10k",
+    "params": 60653069,
+    "batch": 16,
+    "what": "forward",
+    "ms_p50": 11.01,
+    "ms_p95": 11.13,
+    "peak_mem_mib": 1886.38
+   },
+   {
+    "model": "rope2d_mixed_10k",
+    "params": 60653069,
+    "batch": 16,
+    "what": "plan_nfe4",
+    "ms_p50": 44.42,
+    "ms_p95": 44.61,
+    "peak_mem_mib": 1886.71
+   },
+   {
+    "model": "qknorm_10k",
+    "params": 60647021,
+    "batch": 1,
+    "what": "forward",
+    "ms_p50": 4.42,
+    "ms_p95": 4.52,
+    "peak_mem_mib": 1284.26
+   },
+   {
+    "model": "qknorm_10k",
+    "params": 60647021,
+    "batch": 1,
+    "what": "plan_nfe4",
+    "ms_p50": 17.8,
+    "ms_p95": 18.62,
+    "peak_mem_mib": 1284.28
+   },
+   {
+    "model": "qknorm_10k",
+    "params": 60647021,
+    "batch": 16,
+    "what": "forward",
+    "ms_p50": 9.45,
+    "ms_p95": 9.52,
+    "peak_mem_mib": 1371.31
+   },
+   {
+    "model": "qknorm_10k",
+    "params": 60647021,
+    "batch": 16,
+    "what": "plan_nfe4",
+    "ms_p50": 38.4,
+    "ms_p95": 38.81,
+    "peak_mem_mib": 1371.64
+   }
+  ]
+ },
+ "attention_program_gpu_h": {
+  "spent_at_start": 6.3081,
+  "spent_now": 18.486,
+  "split_from_lease_logs": {
+   "train": 4.33,
+   "eval": 4.17,
+   "latency": 0.01
+  },
+  "note": "train includes 0.27 GPU-h of the ctl_s43 leg lost to the disk-full crash"
  }
 }
