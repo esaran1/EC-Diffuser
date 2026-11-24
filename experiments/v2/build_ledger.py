@@ -45,5 +45,41 @@ a, b = A.vec("s42_400k", "3", E4, ("1",)), A.vec("s42_400k", "3", E4, ("2",))
 L["failure_structure_c3"] = dict(fail_count_hist_over_6_configs=np.bincount((~M).sum(0), minlength=7).tolist(),
                                  s42_R1_fail=float((~a).mean()), s42_R2_fail=float((~b).mean()),
                                  s42_both_fail=float((~a & ~b).mean()), s42_both_fail_if_independent=float((~a).mean() * (~b).mean()))
+# ---------------- attention program (stage 2: source-noise scale; stage 3: attention arms) ----------------
+def _ld(name):
+    p = os.path.join(HERE, "results", name)
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+S = ("s42_400k", "s43_400k", "s44_400k"); R1 = ("1",)
+noise = {}
+for tau in ("0.5", "0.0"):
+    per = {s: A.pair(A.vec(s, "3", E4 + ":tau" + tau, R1), A.vec(s, "3", E4, R1)) for s in S if A.vec(s, "3", E4 + ":tau" + tau, R1) is not None}
+    if per:
+        noise["tau" + tau + "_vs_tau1_c3_R1"] = per
+done = [s for s in S if A.vec(s, "3", E4 + ":tau0.5", R1) is not None]
+if len(done) > 1:
+    noise["tau0.5_vs_tau1_c3_R1_pooled"] = A.pair(np.concatenate([A.vec(s, "3", E4 + ":tau0.5", R1) for s in done]),
+                                                  np.concatenate([A.vec(s, "3", E4, R1) for s in done]))
+noise["note"] = "x0 = tau * N(0,I), same draws; tau=0 is degenerate (deterministic ODE), not a trained source distribution. CLOSED negative."
+L["S2_noise_scale"] = noise
+L["S2_failure_modes"] = _ld("failure_modes.json")
+ad = _ld("attn_diag.json")
+if ad:
+    L["S3_attn_diag"] = dict(layer_stats=[{k: round(v, 3) for k, v in r.items()} for r in ad["attention_layer_stats"]],
+                             warm_start_perturbation_no_training=ad["warm_start_perturbation"])
+L["S3_offline_flow_after_training"] = _ld("attn_flow.json")
+arms = {}
+for arm in ("rope_t", "rope2d_axial", "rope2d_mixed", "qknorm"):
+    c3 = A.vec(arm + "_10k", "3", E4)
+    if c3 is None:
+        continue
+    c4 = A.vec(arm + "_10k", "4", E4, R1)
+    arms[arm] = dict(c3_R1R2=A.pair(c3, A.vec("ctl10k", "3", E4)),
+                     c3_per_set_d_pp={s: round(100 * float(A.vec(arm + "_10k", "3", E4, sets=[s]).mean() - A.vec("ctl10k", "3", E4, sets=[s]).mean()), 1) for s in A.SETS},
+                     c4_R1=None if c4 is None else A.pair(c4, A.vec("ctl10k", "4", E4, R1)))
+L["S3_attention_arms_vs_ctl10k"] = dict(protocol="warm start canonical s42 state_400000 (step 499k), 5k+5k steps lr 1e-5, "
+                                                 "dataloader seeds 20260916/20260917, EMA eval, NFE4 Euler FP16; control ctl10k identical",
+                                        arms=arms)
 json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
 print("wrote results/ledger_v2.json")
