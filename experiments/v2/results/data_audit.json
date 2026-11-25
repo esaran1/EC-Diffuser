@@ -1,0 +1,41 @@
+{
+ "n_episodes": 2000,
+ "horizon": 100,
+ "info_goal_success_frac_mean": 0.988,
+ "demo_final_all_cubes_within_4cm": 0.975,
+ "action_cmd_m_quantiles_all": [
+  0.0027,
+  0.0954,
+  0.1393
+ ],
+ "action_cmd_m_quantiles_first30": [
+  0.0671,
+  0.1273,
+  0.1511
+ ],
+ "action_cmd_m_quantiles_last20": [
+  0.001,
+  0.0039,
+  0.03
+ ],
+ "frac_steps_any_cube_jump_ge4cm": 0.08074242424242424,
+ "frac_episodes_with_cube_jump_ge4cm": 1.0,
+ "cube_step_disp_quantiles_when_moving": [
+  0.0356,
+  0.0961,
+  0.1194,
+  0.1361
+ ],
+ "frac_states_t_ge20_any_cube_gt15cm_from_goal": 0.00766875,
+ "frac_episodes_any_cube_gt15cm_after_t20": 0.0835,
+ "frac_states_any_cube_off_table": 0.00177,
+ "frac_episodes_any_cube_off_table": 0.003,
+ "frac_episodes_with_knock_away_ge4cm": 0.1235,
+ "frac_knocked_episodes_ending_solved": 0.9635627530364372,
+ "n_knocked_episodes": 247,
+ "init_max_dist_quantiles": [
+  0.2781,
+  0.3609,
+  0.416
+ ]
+}

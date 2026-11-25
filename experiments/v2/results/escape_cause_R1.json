@@ -1,0 +1,57 @@
+{
+ "Rs": "1",
+ "escape_push_sequences": {
+  "n": 118,
+  "cos_own_goal": [
+   -0.993,
+   -0.915,
+   -0.399,
+   0.088,
+   0.58
+  ],
+  "cos_best_other_goal": [
+   -0.936,
+   -0.847,
+   -0.444,
+   0.1,
+   0.589
+  ],
+  "frac_toward_own_goal": 0.06779661016949153,
+  "frac_toward_other_goal_not_own": 0.025423728813559324,
+  "ee_cos_to_other_pushpt": [
+   -0.879,
+   -0.696,
+   -0.142,
+   0.738,
+   0.982
+  ],
+  "frac_collateral": 0.16101694915254236
+ },
+ "successful_ee_pushes": {
+  "n": 3768,
+  "cos_own_goal": [
+   -0.36,
+   0.412,
+   0.895,
+   0.985,
+   0.998
+  ],
+  "cos_best_other_goal": [
+   -0.608,
+   -0.073,
+   0.569,
+   0.899,
+   0.987
+  ],
+  "frac_toward_own_goal": 0.6536624203821656,
+  "frac_toward_other_goal_not_own": 0.037420382165605094,
+  "ee_cos_to_other_pushpt": [
+   -0.364,
+   0.274,
+   0.765,
+   0.95,
+   0.993
+  ],
+  "frac_collateral": 0.05573248407643312
+ }
+}

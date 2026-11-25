@@ -12,7 +12,7 @@ Differences from phase2_diagnostics.control (kept unchanged for old results):
   * solver (euler/midpoint/rk4) and precision (fp32/fp16, SDPA) per unit;
   * synchronized per-call sampling latency.
 """
-import argparse, hashlib, json, os, pickle, sys, threading, time
+import argparse, hashlib, json, os, pickle, sys, threading, time, types
 
 import isaacgym  # noqa: F401
 import numpy as np
@@ -29,6 +29,8 @@ from noise import batch_noise, set_key, episode_colors  # noqa: E402
 from isaacgym import gymapi  # noqa: E402
 
 from units import UNITS, CALLS, unit_name, is_valid  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "experiments/v2/control"))
+from action_cap import cap_xy, parse_head, SimProbe, consensus_noise_realization, medoid_index  # noqa: E402
 SETS = {"E0": "replicate0_n96.pkl", "E1s": "replicate1_n96.pkl", "E2s": "replicate2_n96.pkl",
         "E3s": "replicate3_n96.pkl", "E4s": "replicate4_n96.pkl"}
 SUCCESS_THRESH = 0.04
@@ -58,7 +60,7 @@ def install_precision(model):
     model._prec, model._prec_wrapped = "fp32", True
 
 
-def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, tau=1.0):
+def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, tau=1.0, cap_m=None, probe=None, med_k=1):
     """Success is scored against the RENDERED goal (env.goal_pos, the state the goal
     image shows; official EC-Diffuser semantics). Goal construction moves the arm two
     steps and can knock a cube several cm (3/16 E0 episodes, 4-6 cm), so the intended
@@ -69,6 +71,13 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
     dtr = np.zeros((n_ep, T), np.float32); lat = []
     g_rend = np.zeros((n_ep, n_obj, 2), np.float32); g_int = np.zeros((n_ep, n_obj, 2), np.float32)
     fxy = np.zeros((n_ep, n_obj, 2), np.float32)
+    extra = cap_m is not None or probe is not None or med_k > 1   # extra per-step records only for cap/probe/consensus units
+    if med_k > 1:
+        pick = np.zeros((n_ep, T), np.int8)
+    if extra:
+        acts_raw = np.zeros_like(acts); ent = np.zeros((n_ep, T, n_obj + 1, 3), np.float32)
+    if probe is not None:
+        PK = {}
     for bs in range(0, n_ep, nE):
         idx = list(range(bs, min(bs + nE, n_ep))); na = len(idx)
         idx += [idx[-1]] * (nE - na)
@@ -95,23 +104,49 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
             x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
             if tau != 1.0:           # source-noise scale diagnostic: same draw, scaled (tau=0 -> zeros)
                 x0 = x0 * tau
+            if med_k > 1:            # K-sample plan consensus: sample 0 = the baseline draw, others from derived realizations
+                x0 = torch.cat([x0] + [batch_noise(consensus_noise_realization(R, k), set_id, idx, t, (H, diff.transition_dim), dev)
+                                       for k in range(1, med_k)], 0)
+                c = {kk: v.repeat(med_k, 1) for kk, v in c.items()}
             torch.cuda.synchronize(); t0 = time.perf_counter()
             with torch.no_grad():
                 s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False)
+                if med_k > 1:
+                    tr = s.trajectories.view(med_k, nE, H, -1)
+                    mi = medoid_index(tr[:, :, :H - 1, :diff.action_dim].reshape(med_k, nE, -1))
+                    s = types.SimpleNamespace(trajectories=tr[mi, torch.arange(nE, device=tr.device)])
+                    pick[bs:bs + na, t] = mi.cpu().numpy()[:na]
             torch.cuda.synchronize(); lat.append((time.perf_counter() - t0) * 1e3)
             if head is None:
                 a_n = s.trajectories[:, 0, :diff.action_dim]
             else:          # state-first: action from (current obs, PLANNED next state) via inverse dynamics
                 with torch.no_grad():
                     a_n = head(torch.stack([c[0], s.trajectories[:, 1, diff.action_dim:]], 1).float())
-            a = norm.unnormalize(a_n.cpu().numpy(), "actions")
+            a_pol = norm.unnormalize(a_n.cpu().numpy(), "actions")
+            a = cap_xy(a_pol, cap_m)                      # identity (same object) when cap_m is None
             acts[bs:bs + na, t] = a[:na]
+            if probe is not None:
+                probe.begin()
             obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
             st = entity_positions(env)
+            if extra:
+                acts_raw[bs:bs + na, t] = a_pol[:na]; ent[bs:bs + na, t] = st[:na]
+            if probe is not None:
+                for k, v in probe.end().items():
+                    if k not in PK:
+                        PK[k] = np.zeros((n_ep, T) + v.shape[1:], np.float16 if k != "goal_pos" else np.float32)
+                    PK[k][bs:bs + na, t] = v[:na]
             dtr[bs:bs + na, t] = np.linalg.norm(st[:, 1:, :2] - gp, axis=-1).max(axis=1)[:na]
         fxy[bs:bs + na] = entity_positions(env)[:na, 1:, :2]
     fd = np.linalg.norm(fxy - g_rend, axis=-1).max(1); fdi = np.linalg.norm(fxy - g_int, axis=-1).max(1)
-    return dict(success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd,
+    more = {}
+    if extra:
+        more.update(actions_policy=acts_raw, ent_xyz=ent)
+    if med_k > 1:
+        more.update(medoid_pick=pick)
+    if probe is not None:
+        more.update({"probe_" + k: v for k, v in PK.items()})
+    return dict(**more, success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd,
                 success_intended=(fdi <= SUCCESS_THRESH).astype(np.int8), final_d_intended=fdi,
                 goal_shift=np.linalg.norm(g_rend - g_int, axis=-1).max(1), final_xy=fxy,
                 goal_rendered=g_rend, goal_intended=g_int, actions=acts, d=dtr.astype(np.float16),
@@ -198,12 +233,12 @@ def main():
     heads = {}
     for s, R, (nfe, solver, prec, hd) in todo:
         name = unit_name(cli.ckpt, cli.num_entity, cli.num_envs, nfe, solver, prec, R, s, hd) + sfx
-        tau = float(hd[3:]) if hd.startswith("tau") else 1.0
-        if hd != "joint" and not hd.startswith("tau") and hd not in heads:
+        opt = parse_head(hd); tau, idh = opt["tau"], opt["id_head"]
+        if idh is not None and idh not in heads:
             sys.path.insert(0, os.path.join(ROOT, "experiments/inverse"))
             from inverse_dynamics import SetTransformer
             hm = SetTransformer(10, 2, 48).to(dev); hm.load_state_dict(torch.load(
-                os.path.join(ROOT, "experiments/inverse/results/%s.pt" % hd), map_location=dev)); heads[hd] = hm.eval()
+                os.path.join(ROOT, "experiments/inverse/results/%s.pt" % idh), map_location=dev)); heads[idh] = hm.eval()
         if s not in cache:
             fn = SETS[s] if cli.num_entity == 3 else "c{}_{}".format(cli.num_entity, SETS[s])
             ep = pickle.load(open(os.path.join(ROOT, "experiments/isaacgym_episode_sets", fn), "rb"))
@@ -213,10 +248,15 @@ def main():
         fn, ep = cache[s]
         diff.model._prec = prec
         t0 = time.time()
-        out, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), R,
-                                             nfe, solver, dev, norm, heads.get(hd), tau))
+        pr = SimProbe(env.env) if opt["probe"] else None
+        try:
+            out, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), R,
+                                                 nfe, solver, dev, norm, heads.get(idh), tau, opt["cap_m"], pr, opt["med_k"]))
+        finally:
+            if pr is not None:
+                pr.uninstall()
         rec = dict(meta, unit=name, set=s, set_file=fn, set_sha256=ep["sha256"], realization=R,
-                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head="joint" if hd.startswith("tau") else hd, noise_scale=tau,
+                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head=idh or "joint", noise_scale=tau, cap_xy_m=opt["cap_m"], probe=opt["probe"], consensus_k=opt["med_k"],
                    wall_s=time.time() - t0, **val)
         if out is not None:
             succ, lat = out["success"], out["lat_ms"]

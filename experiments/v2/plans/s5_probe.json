@@ -1,0 +1,4 @@
+[
+ {"tag": "probe", "ckpt": "s42_400k", "loadpath": "canon/seed42", "epoch": "400000", "train_seed": 42, "num_envs": 16,
+  "configs": "4:euler:fp16:probe", "num_entity": 3, "R": "1", "sets": "E0,E1s,E2s"}
+]
