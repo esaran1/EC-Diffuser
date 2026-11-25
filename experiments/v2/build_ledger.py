@@ -154,5 +154,21 @@ F["decision"] = dict(
                     "policy visits when it enters wrong-side contact with an unsolved cube), fine-tune 5k+5k vs ctl10k",
     cost_gpu_h=dict(per_seed_screen=2.0, three_seed_confirmation_incl_s44_control=7.5, remaining=round(20 - spend.spent(), 2)))
 L["S5_failure_driven_control"] = F
+# ---------------- corrective-teacher program (branch corrective-training) ----------------
+tv = _ld("teacher_validation.json")
+if tv:
+    L["S6_corrective_teacher"] = dict(
+        teacher="experiments/v2/corrective/teacher.py (v2; v1 kept as teacher_v1.py): ground-truth state machine "
+                "RETREAT/PUSH/DISENGAGE/APPROACH/ORBIT, push point 4.5 cm behind the cube on the goal line, clearance "
+                "radii 7.5/5.5/4.5 cm, push direction rotated (<=80 deg) when the push point is out of reach, never "
+                "toward an edge; same action interface as the policy (a_z = 0); labels only, never deployed",
+        trigger="unsolved cube (>4 cm), EE within 6 cm on its goal side (cos>0.3), cube <10 cm from the table edge",
+        gate="fixed before results: escape <=5%, local correction (target within 4 cm at segment end, <=30 steps) >=70%, harm <=10%",
+        validation=tv, scenario_sets=dict(validation_v1="V0,V1 (seeds 20272000-1)", validation_v2="V2,V3 (seeds 20272002-3)",
+                                          collection_reserved="C0-C9 (seeds 20271000-9, not run)"),
+        cpu_tests="experiments/v2/corrective/test_teacher.py (kinematic push model) 5/5",
+        decision="GATE FAILED for v1 and v2 (local correction 57%) despite 0% escapes vs 23% policy-only -> no corrective "
+                 "collection/training (pre-registered stop)",
+        gpu_h=round(16.2903 - 16.0619, 4))
 json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
 print("wrote results/ledger_v2.json")

@@ -1,0 +1,140 @@
+"""On-policy corrective rollouts (GPU, Isaac Gym). Mirrors experiments/submission/sub_eval.rollout exactly
+(reset with recorded scenario states, per-episode colours, keyed per-episode policy noise, NFE4 Euler FP16,
+SDPA, rendered-goal success) with one addition: a PRIVILEGED trigger (teacher.trigger, ground-truth state) hands
+an environment to the scripted teacher for <= MAX_SEG steps; then control returns to the policy (cooldown
+COOLDOWN steps before the next trigger). --teacher off: triggers are detected and logged, never acted on
+(matched policy-only comparison on the same scenarios).
+Records per step: DLP observation and goal exactly as the policy receives them (raw, unnormalised), executed
+action, mode (0 policy / 1 teacher), teacher phase, segment id, ground-truth EE/cube xy.
+Scenario sets are fresh (record_episode_set with seeds disjoint from E0-E4s) and stored under
+experiments/isaacgym_episode_sets/corr_<name>.pkl.
+Usage: collect.py --sets V0,V1 --seeds 20272000,20272001 --teacher on|off --R 1 --tag val"""
+import argparse, json, os, pickle, sys, time
+import isaacgym  # noqa: F401
+import numpy as np
+import torch
+ROOT = "/home/jren313/EC-Diffuser-1"; HERE = os.path.dirname(os.path.abspath(__file__))
+SUB = os.path.join(ROOT, "experiments/submission")
+sys.path[:0] = [HERE, SUB, os.path.join(ROOT, "experiments/scripts"), os.path.join(ROOT, "diffuser")]
+import diffuser.utils as utils  # noqa: E402
+from diffuser.eval_utils import setup_isaac_env  # noqa: E402
+from isaacgym_control import Args, array_to_state_dict, entity_positions, record_episode_set  # noqa: E402
+from noise import batch_noise, set_key, episode_colors  # noqa: E402
+from isaacgym import gymapi  # noqa: E402
+from sub_eval import install_precision, monitored, sha256, DATASET, SUCCESS_THRESH  # noqa: E402
+from teacher import Teacher, trigger, PHASES  # noqa: E402
+
+MAX_SEG, COOLDOWN = 30, 5
+OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
+
+
+def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher):
+    nE = env.num_envs; keys = ep["keys"]; n_ep = len(ep["init"]); n_obj = env.env.num_objects
+    H, T = args.horizon, env.horizon
+    rec = {k: [] for k in ("obs", "goal", "act", "mode", "phase", "seg", "ee", "cubes")}
+    obs_a = np.zeros((n_ep, T + 1, 48, 10), np.float32); goal_a = np.zeros((n_ep, 48, 10), np.float32)   # exact (training data)
+    act_a = np.zeros((n_ep, T, 3), np.float32); mode_a = np.zeros((n_ep, T), np.int8); ph_a = np.full((n_ep, T), -1, np.int8)
+    seg_a = np.full((n_ep, T), -1, np.int16); st_a = np.zeros((n_ep, T + 1, n_obj + 1, 2), np.float32)
+    g_rend = np.zeros((n_ep, n_obj, 2), np.float32); fxy = np.zeros((n_ep, n_obj, 2), np.float32)
+    segs = []
+    for bs in range(0, n_ep, nE):
+        idx = list(range(bs, min(bs + nE, n_ep))); na = len(idx); idx += [idx[-1]] * (nE - na)
+        inner = env.env
+        if inner.random_obj_colors:
+            for i, e in enumerate(idx):
+                for j, key in zip(episode_colors(set_id, e, inner.num_colors, inner.num_objects), inner._obj_id_dict):
+                    inner.gym.set_rigid_body_color(inner.envs[i], inner._obj_id_dict[key], 0, gymapi.MESH_VISUAL, inner.object_colors[j])
+        rc, inner.random_obj_colors = inner.random_obj_colors, False
+        try:
+            obs = env.reset(set_init_states=array_to_state_dict(ep["init"][idx], keys, dev),
+                            set_goal_states=array_to_state_dict(ep["goal"][idx], keys, dev))
+        finally:
+            inner.random_obj_colors = rc
+        gp = np.asarray(env.goal_pos, dtype=np.float32)[:, :n_obj, :2]; g_rend[bs:bs + na] = gp[:na]
+        goal_a[bs:bs + na] = np.asarray(obs["desired_goal"]).reshape(nE, 48, 10)[:na]
+        teach = [None] * nE; cool = [0] * nE; seg_id = [-1] * nE
+        for t in range(T):
+            o = np.asarray(obs["achieved_goal"]).reshape(nE, -1); g = np.asarray(obs["desired_goal"]).reshape(nE, -1)
+            obs_a[bs:bs + na, t] = o.reshape(nE, 48, 10)[:na]
+            st = entity_positions(env)[:, :, :2].astype(np.float64); st_a[bs:bs + na, t] = st[:na]
+            c = {0: torch.as_tensor(norm.normalize(o, "observations"), device=dev, dtype=torch.float32),
+                 H - 1: torch.as_tensor(norm.normalize(g, "observations"), device=dev, dtype=torch.float32)}
+            x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
+            with torch.no_grad():
+                s = diff.conditional_sample(c, n_steps=4, noise=x0, solver="euler", verbose=False)
+            a = norm.unnormalize(s.trajectories[:, 0, :diff.action_dim].cpu().numpy(), "actions").astype(np.float32)
+            for i in range(na):
+                ee, cubes = st[i, 0], st[i, 1:]
+                if teach[i] is None and cool[i] <= 0:
+                    j = trigger(ee, cubes, gp[i])
+                    if j is not None:
+                        seg_id[i] = len(segs)
+                        segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
+                                         goals=gp[i].tolist(), acted=bool(use_teacher)))
+                        teach[i] = Teacher(j) if use_teacher else "observe"
+                if teach[i] is not None:
+                    sg = segs[seg_id[i]]
+                    if use_teacher:
+                        at, ph = teach[i].act(ee, cubes, gp[i].astype(np.float64))
+                    else:
+                        at, ph = None, None
+                    over = t - sg["t0"] >= MAX_SEG or ph in ("DONE", "INFEASIBLE")
+                    if over:
+                        sg.update(t1=t, end_phase=ph or "OBSERVE_END", cubes1=cubes.tolist()); teach[i] = None; cool[i] = COOLDOWN
+                    elif use_teacher:
+                        a[i] = at; mode_a[bs + i, t] = 1; ph_a[bs + i, t] = PHASES.index(ph); seg_a[bs + i, t] = seg_id[i]
+                    else:
+                        seg_a[bs + i, t] = seg_id[i]
+                else:
+                    cool[i] -= 1
+            act_a[bs:bs + na, t] = a[:na]
+            obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
+        st = entity_positions(env)[:, :, :2]; st_a[bs:bs + na, T] = st[:na]
+        obs_a[bs:bs + na, T] = np.asarray(obs["achieved_goal"]).reshape(nE, 48, 10)[:na]
+        for i in range(na):
+            if teach[i] is not None:
+                segs[seg_id[i]].update(t1=T, end_phase="EPISODE_END", cubes1=st[i, 1:].tolist())
+        fxy[bs:bs + na] = st[:na, 1:]
+    fd = np.linalg.norm(fxy - g_rend, axis=-1).max(1)
+    return dict(success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd, final_xy=fxy, goal_rendered=g_rend,
+                obs=obs_a, goal_obs=goal_a, actions=act_a, mode=mode_a, phase=ph_a, seg=seg_a, states=st_a), segs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sets", required=True); ap.add_argument("--seeds", required=True)
+    ap.add_argument("--teacher", choices=("on", "off"), required=True); ap.add_argument("--R", type=int, default=1)
+    ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
+    cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
+    os.chdir(ROOT)
+    args = Args(); utils.set_global_device(args.device); args.num_entity = 3; args.num_envs = 16
+    env = setup_isaac_env(args); env.horizon = args.max_episode_length
+    exp = utils.load_diffusion("data", args.dataset, "canon/seed42", epoch="400000", seed=args.seed, is_diffusion=True,
+                               override_dataset_path=DATASET)
+    dev = args.device; norm = exp.dataset.normalizer; diff = exp.ema; diff.eval(); install_precision(diff.model); diff.model._prec = "fp16"
+    for name, seed in zip(cli.sets.split(","), [int(x) for x in cli.seeds.split(",")]):
+        unit = "%s_%s_teacher%s_R%d" % (cli.tag, name, cli.teacher, cli.R)
+        if os.path.exists(os.path.join(OUT, unit + ".json")) and json.load(open(os.path.join(OUT, unit + ".json")))["status"] == "VALID":
+            continue
+        fn = os.path.join(ROOT, "experiments/isaacgym_episode_sets", "corr_%s.pkl" % name)
+        if not os.path.exists(fn):
+            pickle.dump(record_episode_set(env, cli.n, seed=seed), open(fn, "wb"))
+        ep = pickle.load(open(fn, "rb"))
+        t0 = time.time()
+        res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on"))
+        meta = dict(unit=unit, set=name, set_seed=seed, set_sha256=ep["sha256"], teacher=cli.teacher, R=cli.R, nfe=4, precision="fp16",
+                    ckpt="canon/seed42@400000", ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push/canon/seed42/state_400000.pt"))),
+                    max_seg=MAX_SEG, cooldown=COOLDOWN, wall_s=time.time() - t0, **val)
+        if res is not None:
+            out, segs = res
+            np.savez_compressed(os.path.join(OUT, unit + ".npz"), **out)
+            meta.update(n=int(len(out["success"])), success=float(out["success"].mean()), n_segments=len(segs), segments=segs)
+        json.dump(meta, open(os.path.join(OUT, unit + ".json"), "w"), indent=1)
+        print(unit, meta["status"], meta.get("success"), meta.get("n_segments"), flush=True)
+        if meta["status"] != "VALID":
+            return 7
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -17,7 +17,8 @@ class SequenceDataset(torch.utils.data.Dataset):
 
     def __init__(self, dataset_path='', dataset_name='panda_push', horizon=64, obs_only=False,
         normalizer='LimitsNormalizer', particle_normalizer='ParticleGaussianNormalizer', preprocess_fns=[], max_path_length=1000,
-        max_n_episodes=5000, termination_penalty=0, use_padding=True, overfit=False, action_only=False, single_view=False, **kwargs):
+        max_n_episodes=5000, termination_penalty=0, use_padding=True, overfit=False, action_only=False, single_view=False,
+        normalizer_dataset_path=None, **kwargs):
         self.preprocess_fn = get_preprocess_fn(preprocess_fns, dataset_name)
         self.dataset_path = dataset_path
         self.horizon = horizon
@@ -33,7 +34,16 @@ class SequenceDataset(torch.utils.data.Dataset):
             fields._count = 1
         fields.finalize()
         self.successful_episode_idxes = fields.successful_episode_idxes
-        self.normalizer = DatasetNormalizer(fields, normalizer, particle_normalizer=particle_normalizer, path_lengths=fields['path_lengths'])
+        if normalizer_dataset_path:
+            # fit the normaliser on a reference dataset (e.g. the original demonstrations when training on an
+            # augmented buffer) so normalisation matches the canonical model / evaluator exactly
+            ref = ReplayBuffer(max_n_episodes, max_path_length, termination_penalty)
+            ref.load_paths_from_pickle(normalizer_dataset_path, single_view=single_view and 'kitchen' not in normalizer_dataset_path)
+            ref.finalize()
+            self.normalizer = DatasetNormalizer(ref, normalizer, particle_normalizer=particle_normalizer, path_lengths=ref['path_lengths'])
+            del ref
+        else:
+            self.normalizer = DatasetNormalizer(fields, normalizer, particle_normalizer=particle_normalizer, path_lengths=fields['path_lengths'])
         self.indices = self.make_indices(fields.path_lengths, horizon)
 
         self.fields = fields

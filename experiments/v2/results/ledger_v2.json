@@ -2,7 +2,7 @@
  "program": "looped_ecdiffuser_v2",
  "metric": "rendered_goal_v3",
  "stats": "paired McNemar + 90% bootstrap CI",
- "gpu_h_spent": 16.062,
+ "gpu_h_spent": 16.29,
  "gpu_h_cap": 20.0,
  "A_state_first": {
   "offline_act0_l1_heldout": {
@@ -1603,7 +1603,7 @@
  },
  "attention_program_gpu_h": {
   "spent_at_start": 6.3081,
-  "spent_now": 16.062,
+  "spent_now": 16.29,
   "split_from_lease_logs": {
    "train": 4.33,
    "eval": 4.17,
@@ -3114,8 +3114,233 @@
    "cost_gpu_h": {
     "per_seed_screen": 2.0,
     "three_seed_confirmation_incl_s44_control": 7.5,
-    "remaining": 3.94
+    "remaining": 3.71
    }
   }
+ },
+ "S6_corrective_teacher": {
+  "teacher": "experiments/v2/corrective/teacher.py (v2; v1 kept as teacher_v1.py): ground-truth state machine RETREAT/PUSH/DISENGAGE/APPROACH/ORBIT, push point 4.5 cm behind the cube on the goal line, clearance radii 7.5/5.5/4.5 cm, push direction rotated (<=80 deg) when the push point is out of reach, never toward an edge; same action interface as the policy (a_z = 0); labels only, never deployed",
+  "trigger": "unsolved cube (>4 cm), EE within 6 cm on its goal side (cos>0.3), cube <10 cm from the table edge",
+  "gate": "fixed before results: escape <=5%, local correction (target within 4 cm at segment end, <=30 steps) >=70%, harm <=10%",
+  "validation": {
+   "teacher_v1_on_V0V1": {
+    "n_episodes": 192,
+    "episode_success": 0.9010416666666666,
+    "n_segments": 57,
+    "episodes_with_trigger": 45,
+    "infeasible_frac": 0.05263157894736842,
+    "all_segments": {
+     "n": 57,
+     "local_correction": 0.543859649122807,
+     "escape_in_segment": 0.05263157894736842,
+     "escape_by_episode_end": 0.07017543859649122,
+     "harm": 0.017543859649122806,
+     "episode_success": 0.7192982456140351,
+     "progress_median_m": 0.04172866290750429,
+     "steps_median": 30.0,
+     "end_phases": {
+      "ORBIT": 20,
+      "DONE": 22,
+      "DISENGAGE": 9,
+      "INFEASIBLE": 3,
+      "PUSH": 2,
+      "APPROACH": 1
+     }
+    },
+    "feasible_segments": {
+     "n": 54,
+     "local_correction": 0.5740740740740741,
+     "escape_in_segment": 0.0,
+     "escape_by_episode_end": 0.018518518518518517,
+     "harm": 0.018518518518518517,
+     "episode_success": 0.7592592592592593,
+     "progress_median_m": 0.04836441948837309,
+     "steps_median": 30.0,
+     "end_phases": {
+      "ORBIT": 20,
+      "DONE": 22,
+      "DISENGAGE": 9,
+      "PUSH": 2,
+      "APPROACH": 1
+     }
+    },
+    "first_segment_per_episode": {
+     "n": 43,
+     "local_correction": 0.6046511627906976,
+     "escape_in_segment": 0.0,
+     "escape_by_episode_end": 0.023255813953488372,
+     "harm": 0.023255813953488372,
+     "episode_success": 0.813953488372093,
+     "progress_median_m": 0.050152744840077416,
+     "steps_median": 30.0,
+     "end_phases": {
+      "ORBIT": 15,
+      "DONE": 18,
+      "DISENGAGE": 7,
+      "PUSH": 2,
+      "APPROACH": 1
+     }
+    },
+    "gate": {
+     "escape_le_5pct": true,
+     "local_correction_ge_70pct": false,
+     "harm_le_10pct": true,
+     "PASS": false
+    }
+   },
+   "policy_only_V0V1": {
+    "n_episodes": 192,
+    "episode_success": 0.875,
+    "n_segments": 65,
+    "episodes_with_trigger": 59,
+    "infeasible_frac": 0.0,
+    "all_segments": {
+     "n": 65,
+     "local_correction": 0.6461538461538462,
+     "escape_in_segment": 0.23076923076923078,
+     "escape_by_episode_end": 0.23076923076923078,
+     "harm": 0.03076923076923077,
+     "episode_success": 0.6,
+     "progress_median_m": 0.05691949925440176,
+     "steps_median": 30.0,
+     "end_phases": {
+      "OBSERVE_END": 61,
+      "EPISODE_END": 4
+     }
+    },
+    "feasible_segments": {
+     "n": 65,
+     "local_correction": 0.6461538461538462,
+     "escape_in_segment": 0.23076923076923078,
+     "escape_by_episode_end": 0.23076923076923078,
+     "harm": 0.03076923076923077,
+     "episode_success": 0.6,
+     "progress_median_m": 0.05691949925440176,
+     "steps_median": 30.0,
+     "end_phases": {
+      "OBSERVE_END": 61,
+      "EPISODE_END": 4
+     }
+    },
+    "first_segment_per_episode": {
+     "n": 59,
+     "local_correction": 0.711864406779661,
+     "escape_in_segment": 0.1694915254237288,
+     "escape_by_episode_end": 0.1694915254237288,
+     "harm": 0.03389830508474576,
+     "episode_success": 0.6610169491525424,
+     "progress_median_m": 0.06566409062228104,
+     "steps_median": 30.0,
+     "end_phases": {
+      "OBSERVE_END": 59
+     }
+    }
+   },
+   "teacher_v2_on_V2V3": {
+    "n_episodes": 192,
+    "episode_success": 0.9270833333333334,
+    "n_segments": 63,
+    "episodes_with_trigger": 50,
+    "infeasible_frac": 0.15873015873015872,
+    "all_segments": {
+     "n": 63,
+     "local_correction": 0.5238095238095238,
+     "escape_in_segment": 0.0,
+     "escape_by_episode_end": 0.031746031746031744,
+     "harm": 0.06349206349206349,
+     "episode_success": 0.6984126984126984,
+     "progress_median_m": 0.06082591690256274,
+     "steps_median": 28.0,
+     "end_phases": {
+      "DONE": 24,
+      "INFEASIBLE": 10,
+      "PUSH": 7,
+      "ORBIT": 13,
+      "DISENGAGE": 7,
+      "EPISODE_END": 1,
+      "APPROACH": 1
+     }
+    },
+    "feasible_segments": {
+     "n": 53,
+     "local_correction": 0.5660377358490566,
+     "escape_in_segment": 0.0,
+     "escape_by_episode_end": 0.03773584905660377,
+     "harm": 0.07547169811320754,
+     "episode_success": 0.6792452830188679,
+     "progress_median_m": 0.06613676124202653,
+     "steps_median": 30.0,
+     "end_phases": {
+      "DONE": 24,
+      "PUSH": 7,
+      "ORBIT": 13,
+      "DISENGAGE": 7,
+      "EPISODE_END": 1,
+      "APPROACH": 1
+     }
+    },
+    "first_segment_per_episode": {
+     "n": 40,
+     "local_correction": 0.65,
+     "escape_in_segment": 0.0,
+     "escape_by_episode_end": 0.025,
+     "harm": 0.1,
+     "episode_success": 0.8,
+     "progress_median_m": 0.08765805685112293,
+     "steps_median": 29.0,
+     "end_phases": {
+      "DONE": 20,
+      "PUSH": 7,
+      "ORBIT": 7,
+      "DISENGAGE": 6
+     }
+    },
+    "gate": {
+     "escape_le_5pct": true,
+     "local_correction_ge_70pct": false,
+     "harm_le_10pct": true,
+     "PASS": false
+    }
+   },
+   "reposition_diagnostic": {
+    "teacher_v1": {
+     "n": 54,
+     "frac_reaching_push_contact": 0.6666666666666666,
+     "steps_to_push_contact_quartiles": [
+      6.0,
+      7.0,
+      9.0
+     ],
+     "cube_edge_distance_lost_before_contact_m_quartiles": [
+      -0.0023,
+      -0.0,
+      0.0007
+     ]
+    },
+    "teacher_v2": {
+     "n": 53,
+     "frac_reaching_push_contact": 0.7169811320754716,
+     "steps_to_push_contact_quartiles": [
+      6.0,
+      7.0,
+      8.0
+     ],
+     "cube_edge_distance_lost_before_contact_m_quartiles": [
+      -0.0035,
+      -0.0002,
+      0.0015
+     ]
+    }
+   },
+   "decision": "GATE FAILED (local correction 57% < 70%, both versions) -> no collection/training (pre-registered)"
+  },
+  "scenario_sets": {
+   "validation_v1": "V0,V1 (seeds 20272000-1)",
+   "validation_v2": "V2,V3 (seeds 20272002-3)",
+   "collection_reserved": "C0-C9 (seeds 20271000-9, not run)"
+  },
+  "cpu_tests": "experiments/v2/corrective/test_teacher.py (kinematic push model) 5/5",
+  "decision": "GATE FAILED for v1 and v2 (local correction 57%) despite 0% escapes vs 23% policy-only -> no corrective collection/training (pre-registered stop)",
+  "gpu_h": 0.2284
  }
 }

@@ -23,7 +23,7 @@ set_global_device(args.device)
 dataset_config = utils.Config(
     args.loader,
     savepath=(args.savepath, 'dataset_config.pkl'),
-    dataset_path=args.dataset_path,
+    dataset_path=getattr(args, 'dataset_path_override', None) or args.dataset_path,
     dataset_name=args.dataset,
     horizon=args.horizon,
     obs_only=args.obs_only,
@@ -39,6 +39,9 @@ dataset_config = utils.Config(
     # every existing dataset config is byte-for-byte unchanged
     **({'action_vae_path': args.action_vae_path}
        if getattr(args, 'action_vae_path', None) else {}),
+    # corrective-data arm: normaliser fitted on the ORIGINAL dataset (forwarded only when configured)
+    **({'normalizer_dataset_path': args.normalizer_dataset_path}
+       if getattr(args, 'normalizer_dataset_path', None) else {}),
 )
 
 
