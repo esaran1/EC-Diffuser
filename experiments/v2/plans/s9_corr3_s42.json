@@ -1,0 +1,6 @@
+[
+ {"tag": "corr3", "ckpt": "corr3_10k", "loadpath": "corr3_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42", "epoch": "final",
+  "train_seed": 42, "num_envs": 16, "configs": "4:euler:fp16", "num_entity": 3, "R": "1,2", "sets": "E0,E1s,E2s,E3s,E4s"},
+ {"tag": "corr3", "ckpt": "corr3_10k", "loadpath": "corr3_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed42", "epoch": "final",
+  "train_seed": 42, "num_envs": 16, "configs": "4:euler:fp16", "num_entity": 4, "R": "1", "sets": "E0,E1s,E2s,E3s,E4s"}
+]

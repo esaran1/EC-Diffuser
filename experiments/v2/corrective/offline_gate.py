@@ -6,7 +6,8 @@ m = 0.125*clip(a)_xy (the deployed action path). Ground truth is used only to se
   P(into)     : |m| > 1.5 cm and cos(m, cube - EE) > 0.5   (drives into the cube from the goal side)
   teacher_cos : cos(m, teacher v2 first action) at the same state (teacher evaluated fresh from ground truth)
   expert ws / cs windows (offline_ws_check selection, same seed): P(into) on wrong-/correct-side expert states
-Usage: offline_gate.py PREFIX:EPOCH NAME  -> results/offline_gate.json (merged)"""
+Usage: [STATES=v3] offline_gate.py PREFIX:EPOCH NAME  -> results/offline_gate.json (merged)
+  STATES=v3 adds the frozen teacher-v3 validation rollouts W0/W1 (held out from all training) to the policy states"""
 import json, os, pickle, sys
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import numpy as np, torch
@@ -14,6 +15,7 @@ ROOT = "/home/jren313/EC-Diffuser-1"; HERE = os.path.dirname(os.path.abspath(__f
 sys.path[:0] = [ROOT, os.path.join(ROOT, "diffuser"), HERE]; os.chdir(ROOT); torch.set_num_threads(int(os.environ.get("THREADS", "16")))
 from diffuser.utils.serialization import load_config  # noqa: E402
 from teacher import Teacher, edge_dist  # noqa: E402
+from teacher_v3 import TeacherV3  # noqa: E402
 RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed42"; OUT = os.path.join(V2, "results/corrective")
 spec, NAME = sys.argv[1], sys.argv[2]; pre, ep = spec.split(":")
 base = "data/panda_push/" + pre
@@ -39,7 +41,10 @@ def sample(obs, goal):
 
 # held-out policy states
 S = []
-for tag, sets, mode in (("val", ("V0", "V1"), "off"), ("val", ("V0", "V1"), "on"), ("val2", ("V2", "V3"), "on"), ("sval", ("V4", "V5"), "on"), ("sval", ("V4", "V5"), "off")):
+SRC = [("val", ("V0", "V1"), "off"), ("val", ("V0", "V1"), "on"), ("val2", ("V2", "V3"), "on"), ("sval", ("V4", "V5"), "on"), ("sval", ("V4", "V5"), "off")]
+if os.environ.get("STATES", "v1") == "v3":
+    SRC += [("fv3", ("W0", "W1"), "on"), ("fv3", ("W0", "W1"), "off")]
+for tag, sets, mode in SRC:
     for s in sets:
         p = os.path.join(OUT, "%s_%s_teacher%s_R1.npz" % (tag, s, mode))
         if not os.path.exists(p):
@@ -58,7 +63,7 @@ for tag, sets, mode in (("val", ("V0", "V1"), "off"), ("val", ("V0", "V1"), "on"
                         break
 res_all = json.load(open(os.path.join(V2, "results/offline_gate.json"))) if os.path.exists(os.path.join(V2, "results/offline_gate.json")) else {}
 out = dict(model=spec, n_policy_ws_states=len(S), n_policy_ws_edge_states=int(sum(x["edge"] < 0.10 for x in S)))
-into, tcos, edge = [], [], []
+into, tcos, edge, t3cos, mag, away = [], [], [], [], [], []
 for b in range(0, len(S), 64):
     ch = S[b:b + 64]
     a = sample(np.stack([x["obs"] for x in ch]), np.stack([x["goal"] for x in ch]))
@@ -69,9 +74,16 @@ for b in range(0, len(S), 64):
         tm = 0.125 * ta[:2]
         tcos.append(float(np.mean((unit(m) * unit(tm)).sum(-1))) if np.linalg.norm(tm) > 1e-4 else np.nan)
         edge.append(x["edge"])
-into, tcos, edge = map(np.asarray, (into, tcos, edge)); E = edge < 0.10
+        t3, _ = TeacherV3(x["j"]).act(x["ee"], x["cubes"], x["goals"]); t3m = 0.125 * t3[:2]
+        t3cos.append(float(np.mean((unit(m) * unit(t3m)).sum(-1))) if np.linalg.norm(t3m) > 1e-4 else np.nan)
+        mag.append(float(np.linalg.norm(m, axis=-1).mean()))
+        away.append(float(((unit(m) * unit(x["ee"] - x["cube"])).sum(-1) > 0.5).mean()))
+into, tcos, edge, t3cos, mag, away = map(np.asarray, (into, tcos, edge, t3cos, mag, away)); E = edge < 0.10
 out.update(pol_ws_all_p_into=float(into.mean()), pol_ws_edge_p_into=float(into[E].mean()),
-           pol_ws_all_teacher_cos=float(np.nanmean(tcos)), pol_ws_edge_teacher_cos=float(np.nanmean(tcos[E])))
+           pol_ws_all_teacher_cos=float(np.nanmean(tcos)), pol_ws_edge_teacher_cos=float(np.nanmean(tcos[E])),
+           pol_ws_all_teacher_v3_cos=float(np.nanmean(t3cos)), pol_ws_edge_teacher_v3_cos=float(np.nanmean(t3cos[E])),
+           pol_ws_all_move_m=float(mag.mean()), pol_ws_edge_move_m=float(mag[E].mean()),
+           pol_ws_all_p_away=float(away.mean()), pol_ws_edge_p_away=float(away[E].mean()), states=os.environ.get("STATES", "v1"))
 # expert states (same selection as offline_ws_check)
 raw = pickle.load(open(dsc._dict["dataset_path"], "rb"))
 so = raw["state_observations"][..., :2].astype(np.float64); gg = raw["state_goals"][:, 0, 1:, :2].astype(np.float64); act = raw["actions"]
@@ -87,7 +99,7 @@ for i in range(len(so)):
         (ws if side > 0.3 else cs if side < -0.3 else []).append((idx_of[(i, t)], i, t, j))
 rng = np.random.RandomState(20261124); N = int(os.environ.get("NWIN", "512"))
 for nm, L in (("expert_ws", [ws[k] for k in rng.choice(len(ws), N, replace=False)]), ("expert_cs", [cs[k] for k in rng.choice(len(cs), N, replace=False)])):
-    pi = []
+    pi, dcos, dl1 = [], [], []
     for b in range(0, len(L), 64):
         ch = L[b:b + 64]; items = [ds[k] for k, _, _, _ in ch]
         C = {kk: torch.stack([torch.as_tensor(x.conditions[kk]) for x in items]).float() for kk in items[0].conditions}
@@ -98,7 +110,8 @@ for nm, L in (("expert_ws", [ws[k] for k in rng.choice(len(ws), N, replace=False
         for r, (_, i, t, j) in enumerate(ch):
             m = 0.125 * np.clip(a[:, r, :2], -1, 1); ee, c = so[i, t, 0], so[i, t, 1 + j]
             pi.append(((np.linalg.norm(m, axis=-1) > 0.015) & ((unit(m) * unit(c - ee)).sum(-1) > 0.5)).mean())
-    out[nm + "_p_into"] = float(np.mean(pi))
+            md = 0.125 * np.clip(act[i, t, :2], -1, 1); dcos.append(float(np.mean((unit(m) * unit(md)).sum(-1)))); dl1.append(float(np.abs(m - md).sum(-1).mean()))
+    out[nm + "_p_into"] = float(np.mean(pi)); out[nm + "_demo_cos"] = float(np.mean(dcos)); out[nm + "_demo_l1_m"] = float(np.mean(dl1))
 res_all[NAME] = out
 json.dump(res_all, open(os.path.join(V2, "results/offline_gate.json"), "w"), indent=1)
 print(NAME, json.dumps(out), flush=True)

@@ -23,5 +23,17 @@
  },
  "label_filter_fixed_before_collection": "status in {pushed, solved}; no target escape in segment; no solved-cube harm; target cube closer to goal at segment end; all executed steps teacher-mode",
  "amendment_2026-11-25": "Development bound raised from 2 to 3 simulator iterations BEFORE any frozen-validation run (W0/W1 untouched). Reason: dev-2 failed G5 (safe disengage 0.77) and its DEPART steps at 4.3-5.0 cm moved the cube; the measured contact footprint (P(move) 0.15 at 4-4.5 cm, 0.04 at 4.5-5 cm) shows the planner clearances were physically wrong. Iteration 3 changes only clearance constants (RHO 0.05->0.06, R_MIN 0.04->0.05, R_OTHER 0.045->0.05, R_OTHER_HARD 0.036->0.042). Gates and thresholds unchanged. Iteration 3 is final: the frozen validation uses whatever iteration 3 produces.",
- "amendment_2_2026-11-25": "Trigger bug fix before the frozen validation: the registered trigger's 'cube < 10 cm from the edge' accepted cubes already beyond the table edge (fallen, unrecoverable) and re-fired on them every cooldown (dev-3: 14/124 segments, 7 from one fallen cube; all 14 'escapes' had edge distance < 0 at trigger). For kind v3 the trigger now requires edge distance >= 0. Teacher code unchanged (iteration 3 = final). Denominator = all segments of the corrected trigger; the number of extra triggers the original definition would add is reported from the policy-only run. Dev-3 on-table-only reference: reach 0.682, escape 0.000, safe 0.991, harm 0.000, blocked+infeasible 0.200."
+ "amendment_2_2026-11-25": "Trigger bug fix before the frozen validation: the registered trigger's 'cube < 10 cm from the edge' accepted cubes already beyond the table edge (fallen, unrecoverable) and re-fired on them every cooldown (dev-3: 14/124 segments, 7 from one fallen cube; all 14 'escapes' had edge distance < 0 at trigger). For kind v3 the trigger now requires edge distance >= 0. Teacher code unchanged (iteration 3 = final). Denominator = all segments of the corrected trigger; the number of extra triggers the original definition would add is reported from the policy-only run. Dev-3 on-table-only reference: reach 0.682, escape 0.000, safe 0.991, harm 0.000, blocked+infeasible 0.200.",
+ "offline_student_gate": {
+  "registered": "2026-11-25, before the corrective buffer was built",
+  "comparison": "student corr3 (10k) vs matched control ctl10k (uwm_ctl_ext:final), same held-out policy wrong-side states (STATES=v3: V0-V5 + W0/W1 policy-mode steps), same keyed noise",
+  "pass_if": [
+   "pol_ws_edge_p_into(student) <= pol_ws_edge_p_into(ctl10k) - 0.05",
+   "pol_ws_all_p_into(student) < pol_ws_all_p_into(ctl10k)",
+   "expert_cs_p_into(student) >= expert_cs_p_into(ctl10k) - 0.05   (normal correct-side pushing preserved)",
+   "expert_cs_demo_cos(student) >= expert_cs_demo_cos(ctl10k) - 0.05"
+  ],
+  "then": "closed-loop corrected-evaluator 3-cube E0-E4s R1+R2 (n=960) vs ctl10k, plus 4-cube R1",
+  "staged_checkpoints": "2k and 5k of leg a and 10k reported; the decision uses 10k (matched to ctl10k)"
+ }
 }

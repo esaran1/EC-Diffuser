@@ -1,0 +1,37 @@
+{
+ "n_triggers": 972,
+ "episodes": 3072,
+ "episodes_with_trigger": 760,
+ "status": {
+  "pushed": 495,
+  "no_reach": 176,
+  "solved": 133,
+  "blocked": 122,
+  "timeout": 28,
+  "None": 9,
+  "infeasible": 9
+ },
+ "reach12": 0.7098765432098766,
+ "escape": 0.0051440329218107,
+ "harm": 0.029835390946502057,
+ "safe_disengage": 0.9588477366255144,
+ "kept_est": 600,
+ "near_edge_lt5_all": 0.1748971193415638,
+ "near_edge_lt5_kept": 0.11666666666666667,
+ "near_edge_lt3_kept": 0.04,
+ "edge0_q_all": [
+  0.032,
+  0.078,
+  0.097
+ ],
+ "edge0_q_kept": [
+  0.048,
+  0.081,
+  0.097
+ ],
+ "reach_near_edge": 0.4411764705882353,
+ "teacher_on_success": 0.94140625,
+ "teacher_on_offtable": 0.030598958333333332,
+ "kept_ep_success": 0.8916666666666667,
+ "goal_gain_med_kept": 0.07276423866620815
+}

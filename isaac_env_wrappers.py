@@ -426,6 +426,14 @@ class IsaacPandaPushGoalSB3Wrapper(GoalEnv, SB3VecEnvAdapter):
             ori_dist = np.minimum(ori_dist, np.abs((a_goal[..., -1] - 2 * np.pi) - d_goal[..., -1]))
             dist = ori_dist
             obj_goal_reached = ori_dist < self.ori_threshold
+            # ADDITIVE full-pose score (experiments/v2/pusht, audit.json); the legacy orientation-only return values
+            # above are unchanged. Position <= 0.02 m (T stem width) AND yaw <= ori_threshold; a yaw clamped at the
+            # +-3.15 observation clip is unrecoverable and counts as a failure.
+            pos_dist = np.linalg.norm(a_goal[..., :2] - d_goal[..., :2], axis=-1)
+            clipped = np.abs(a_goal[..., -1]) >= 3.15 - 1e-3
+            self.fullpose_obj_reached = (pos_dist <= 0.02) & (ori_dist < self.ori_threshold) & ~clipped
+            self.fullpose_success_frac = np.mean(self.fullpose_obj_reached, axis=-1)
+            self.fullpose_pos_dist = pos_dist
 
         else:
             ori_dist = None

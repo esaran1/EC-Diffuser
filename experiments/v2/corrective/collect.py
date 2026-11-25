@@ -31,7 +31,17 @@ MAX_SEG, COOLDOWN = 30, 5
 OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
 
 
-def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full"):
+def uniform_trigger(ee, cubes, goals, set_id, e, t, q):
+    """UNIFORM baseline (not risk-targeted): with probability q per policy step (keyed by set/episode/step), hand the
+    unsolved on-table cube nearest the EE to the teacher, whatever the contact side or edge distance."""
+    rng = np.random.RandomState((hash((int(set_id) % (1 << 31), int(e), int(t))) & 0x7fffffff))
+    if rng.rand() >= q:
+        return None
+    cand = [j for j in range(len(cubes)) if np.linalg.norm(goals[j] - cubes[j]) > 0.04 and teacher_v3.edge_dist(cubes[j]) >= 0]
+    return min(cand, key=lambda j: np.linalg.norm(ee - cubes[j])) if cand else None
+
+
+def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full", trig="risk", q=0.0):
     nE = env.num_envs; keys = ep["keys"]; n_ep = len(ep["init"]); n_obj = env.env.num_objects
     H, T = args.horizon, env.horizon
     rec = {k: [] for k in ("obs", "goal", "act", "mode", "phase", "seg", "ee", "cubes")}
@@ -69,7 +79,8 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full")
             for i in range(na):
                 ee, cubes = st[i, 0], st[i, 1:]
                 if teach[i] is None and cool[i] <= 0:
-                    j = trigger(ee, cubes, gp[i], on_table_only=(kind == "v3"))
+                    j = (trigger(ee, cubes, gp[i], on_table_only=(kind == "v3")) if trig == "risk"
+                         else uniform_trigger(ee, cubes, gp[i].astype(np.float64), set_id, idx[i], t, q))
                     if j is not None:
                         seg_id[i] = len(segs)
                         segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
@@ -116,6 +127,7 @@ def main():
     ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
     ap.add_argument("--kind", choices=("full", "short", "v3"), default="full")
     ap.add_argument("--envs", type=int, default=16)
+    ap.add_argument("--trigger", choices=("risk", "uniform"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     os.chdir(ROOT)
     args = Args(); utils.set_global_device(args.device); args.num_entity = 3; args.num_envs = cli.envs
@@ -132,10 +144,10 @@ def main():
             pickle.dump(record_episode_set(env, cli.n, seed=seed), open(fn, "wb"))
         ep = pickle.load(open(fn, "rb"))
         t0 = time.time()
-        res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on", cli.kind))
+        res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on", cli.kind, cli.trigger, cli.q))
         meta = dict(unit=unit, set=name, set_seed=seed, set_sha256=ep["sha256"], teacher=cli.teacher, R=cli.R, nfe=4, precision="fp16",
                     ckpt="canon/seed42@400000", ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push/canon/seed42/state_400000.pt"))),
-                    max_seg=MAX_SEG if cli.kind == "full" else 15 if cli.kind == "short" else 17, phases=list(KIND_PHASES[cli.kind]), num_envs=cli.envs, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
+                    max_seg=MAX_SEG if cli.kind == "full" else 15 if cli.kind == "short" else 17, phases=list(KIND_PHASES[cli.kind]), num_envs=cli.envs, trigger=cli.trigger, q=cli.q, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
         if res is not None:
             out, segs = res
             np.savez_compressed(os.path.join(OUT, unit + ".npz"), **out)

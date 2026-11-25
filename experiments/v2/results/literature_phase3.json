@@ -1,0 +1,15 @@
+{
+ "purpose": "focused novelty check for 'risk-targeted corrective trajectory aggregation for entity-centric generative manipulation' (2026-11-25); claims must be established empirically before naming a method",
+ "closest_prior_work": [
+  {"work": "DAgger (Ross, Gordon, Bagnell 2011)", "relation": "on-policy state aggregation with expert relabelling; our pipeline is a DAgger iteration with a privileged scripted expert"},
+  {"work": "HG-DAgger (Kelly et al. 2019)", "relation": "human-gated interventions, expert takes over and the intervention segment is aggregated; same take-over/hand-back structure as our shortened intervention"},
+  {"work": "EnsembleDAgger (Menda et al. 2019, arXiv 1807.08364)", "relation": "robot-gated queries at uncertain (unfamiliar) states via ensemble variance"},
+  {"work": "ThriftyDAgger (Hoque et al. CoRL 2021, arXiv 2109.08273)", "relation": "queries at novel OR risky states (learned task-completion Q estimate) -- risk-gated aggregation already exists; differs from us in that our risk signal is a privileged contact-geometry criterion"},
+  {"work": "Diff-DAgger (Lee, Kang, Kuo, arXiv 2410.14868)", "relation": "robot-gated DAgger for DIFFUSION policies using the policy's own denoising loss as the uncertainty signal -- generative-policy DAgger already exists"},
+  {"work": "CR-DAgger (arXiv 2506.16685)", "relation": "human compliant corrections for contact-rich manipulation with a residual policy; correction data within the policy-induced distribution"},
+  {"work": "Distilling Realizable Students from Unrealizable Teachers (arXiv 2505.09546)", "relation": "privileged-teacher -> partial-observation student, querying the teacher only at critical states where the student risks an unrecoverable trajectory -- closest to our risk-targeted privileged-teacher idea"},
+  {"work": "FA-OPD (arXiv 2605.27095)", "relation": "corrective on-policy feedback for flow-matching / diffusion policies via a learned teacher"}
+ ],
+ "implication": "Generic DAgger, risk/novelty-gated querying, privileged teacher-student distillation and DAgger for diffusion policies all exist. A publishable delta would need (i) evidence that a cheap, object-centric contact-risk criterion (object-goal inconsistency x contact side x boundary proximity) beats uniform on-policy aggregation and extra demonstrations at matched data/compute, (ii) evidence that joint state-action flow students learn the correction from real executed future observations (not single-action relabels), and (iii) generality beyond PushCube geometry. None of this is established yet.",
+ "sources": ["https://arxiv.org/abs/2109.08273", "https://arxiv.org/pdf/1807.08364", "https://arxiv.org/abs/2410.14868", "https://arxiv.org/html/2506.16685v5", "https://arxiv.org/html/2505.09546v1", "https://arxiv.org/pdf/2605.27095"]
+}
