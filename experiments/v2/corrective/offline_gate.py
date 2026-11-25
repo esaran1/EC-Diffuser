@@ -9,7 +9,9 @@ m = 0.125*clip(a)_xy (the deployed action path). Ground truth is used only to se
 Usage: [STATES=v3] offline_gate.py PREFIX:EPOCH NAME  -> results/offline_gate.json (merged)
   STATES=v3 adds the frozen teacher-v3 validation rollouts W0/W1 (held out from all training) to the policy states"""
 import json, os, pickle, sys
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
+DEV = os.environ.get("DEVICE", "cpu")
+if DEV == "cpu":
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import numpy as np, torch
 ROOT = "/home/jren313/EC-Diffuser-1"; HERE = os.path.dirname(os.path.abspath(__file__)); V2 = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, os.path.join(ROOT, "diffuser"), HERE]; os.chdir(ROOT); torch.set_num_threads(int(os.environ.get("THREADS", "16")))
@@ -22,7 +24,7 @@ base = "data/panda_push/" + pre
 mc = load_config(base, RUN, "model_config.pkl"); dc = load_config(base, RUN, "diffusion_config.pkl")
 w = dc._class(mc._class(**mc._dict), **dc._dict)
 miss, unexp = w.load_state_dict(torch.load(os.path.join(base, RUN, "state_%s.pt" % ep), map_location="cpu")["ema"], strict=False)
-assert not unexp and not [k for k in miss if "loss_weight" not in k]; w.eval()
+assert not unexp and not [k for k in miss if "loss_weight" not in k]; w.eval(); w.to(DEV)
 dsc = load_config("data/panda_push/flow", RUN, "dataset_config.pkl"); dsc._dict["dataset_path"] = "ecdiffuser-data/push_cubes/3C_randcolor/panda_push_replay_buffer_dlp.pkl"
 ds = dsc(seed=42); norm = ds.normalizer
 unit = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
@@ -31,12 +33,12 @@ K = 4
 
 def sample(obs, goal):
     """obs/goal: [B, 480] raw DLP -> unnormalised first actions [K, B, 3]."""
-    C = {0: torch.as_tensor(norm.normalize(obs, "observations")).float(), w.horizon - 1: torch.as_tensor(norm.normalize(goal, "observations")).float()}
+    C = {0: torch.as_tensor(norm.normalize(obs, "observations")).float().to(DEV), w.horizon - 1: torch.as_tensor(norm.normalize(goal, "observations")).float().to(DEV)}
     g = torch.Generator().manual_seed(4242)
-    x0 = torch.randn((K * len(obs), w.horizon, w.transition_dim), generator=g)
+    x0 = torch.randn((K * len(obs), w.horizon, w.transition_dim), generator=g).to(DEV)
     with torch.no_grad():
         tr = w.conditional_sample({k: v.repeat(K, 1) for k, v in C.items()}, n_steps=4, noise=x0, solver="euler", verbose=False).trajectories
-    return norm.unnormalize(tr[:, 0, :w.action_dim].numpy(), "actions").reshape(K, len(obs), -1)
+    return norm.unnormalize(tr[:, 0, :w.action_dim].cpu().numpy(), "actions").reshape(K, len(obs), -1)
 
 
 # held-out policy states
@@ -102,16 +104,19 @@ for nm, L in (("expert_ws", [ws[k] for k in rng.choice(len(ws), N, replace=False
     pi, dcos, dl1 = [], [], []
     for b in range(0, len(L), 64):
         ch = L[b:b + 64]; items = [ds[k] for k, _, _, _ in ch]
-        C = {kk: torch.stack([torch.as_tensor(x.conditions[kk]) for x in items]).float() for kk in items[0].conditions}
-        g = torch.Generator().manual_seed(1000 + b); x0 = torch.randn((K * len(ch), w.horizon, w.transition_dim), generator=g)
+        C = {kk: torch.stack([torch.as_tensor(x.conditions[kk]) for x in items]).float().to(DEV) for kk in items[0].conditions}
+        g = torch.Generator().manual_seed(1000 + b); x0 = torch.randn((K * len(ch), w.horizon, w.transition_dim), generator=g).to(DEV)
         with torch.no_grad():
             tr = w.conditional_sample({kk: v.repeat(K, 1) for kk, v in C.items()}, n_steps=4, noise=x0, solver="euler", verbose=False).trajectories
-        a = norm.unnormalize(tr[:, 0, :w.action_dim].numpy(), "actions").reshape(K, len(ch), -1)
+        a = norm.unnormalize(tr[:, 0, :w.action_dim].cpu().numpy(), "actions").reshape(K, len(ch), -1)
         for r, (_, i, t, j) in enumerate(ch):
             m = 0.125 * np.clip(a[:, r, :2], -1, 1); ee, c = so[i, t, 0], so[i, t, 1 + j]
             pi.append(((np.linalg.norm(m, axis=-1) > 0.015) & ((unit(m) * unit(c - ee)).sum(-1) > 0.5)).mean())
             md = 0.125 * np.clip(act[i, t, :2], -1, 1); dcos.append(float(np.mean((unit(m) * unit(md)).sum(-1)))); dl1.append(float(np.abs(m - md).sum(-1).mean()))
     out[nm + "_p_into"] = float(np.mean(pi)); out[nm + "_demo_cos"] = float(np.mean(dcos)); out[nm + "_demo_l1_m"] = float(np.mean(dl1))
+out["device"] = DEV
+GJ = os.path.join(V2, "results/offline_gate.json")   # re-read at write time so concurrent runs merge
+res_all = json.load(open(GJ)) if os.path.exists(GJ) else {}
 res_all[NAME] = out
 json.dump(res_all, open(os.path.join(V2, "results/offline_gate.json"), "w"), indent=1)
 print(NAME, json.dumps(out), flush=True)

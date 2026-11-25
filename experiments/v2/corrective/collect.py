@@ -25,7 +25,8 @@ from sub_eval import install_precision, monitored, sha256, DATASET, SUCCESS_THRE
 from teacher import Teacher, trigger, PHASES  # noqa: E402
 from teacher_short import ShortTeacher  # noqa: E402
 import teacher_v3  # noqa: E402
-KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES)
+KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES, gen=[])   # gen: phases of a generated controller, appended as seen
+GEN_CLS = None   # --kind gen: Controller class from --controller (agentic/ framework; static-checked by agentic/core/sandbox.py)
 
 MAX_SEG, COOLDOWN = 30, 5
 OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
@@ -79,30 +80,36 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
             for i in range(na):
                 ee, cubes = st[i, 0], st[i, 1:]
                 if teach[i] is None and cool[i] <= 0:
-                    j = (trigger(ee, cubes, gp[i], on_table_only=(kind == "v3")) if trig == "risk"
+                    j = (trigger(ee, cubes, gp[i], on_table_only=(kind in ("v3", "gen"))) if trig == "risk"
                          else uniform_trigger(ee, cubes, gp[i].astype(np.float64), set_id, idx[i], t, q))
                     if j is not None:
                         seg_id[i] = len(segs)
                         segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
                                          goals=gp[i].tolist(), acted=bool(use_teacher)))
-                        teach[i] = (ShortTeacher(j) if kind == "short" else teacher_v3.ShortTeacherV3(j) if kind == "v3" else Teacher(j)) if use_teacher else "observe"
+                        teach[i] = (ShortTeacher(j) if kind == "short" else teacher_v3.ShortTeacherV3(j) if kind == "v3" else GEN_CLS(j) if kind == "gen" else Teacher(j)) if use_teacher else "observe"
                 if teach[i] is not None:
                     sg = segs[seg_id[i]]
                     if use_teacher:
                         at, ph = teach[i].act(ee, cubes, gp[i].astype(np.float64))
                     else:
                         at, ph = None, None
-                    if kind in ("short", "v3") and use_teacher:
+                    if kind == "gen" and use_teacher and at is None:
+                        teach[i].status = ph
+                    elif kind == "gen" and use_teacher and t - sg["t0"] >= 17:   # hard cap: framework, not controller
+                        at = None; teach[i].status = "timeout"
+                    if kind in ("short", "v3", "gen") and use_teacher:
                         over = at is None
                     else:
                         over = t - sg["t0"] >= (MAX_SEG if kind == "full" else 15 if kind == "short" else 17) or ph in ("DONE", "INFEASIBLE")
                     if over:
                         sg.update(t1=t, end_phase=ph or "OBSERVE_END", cubes1=cubes.tolist()); cool[i] = COOLDOWN
-                        if kind in ("short", "v3") and use_teacher:
-                            sg.update(status=teach[i].status, t_reach=teach[i].t_reach, n_push=teach[i].n_push)
+                        if kind in ("short", "v3", "gen") and use_teacher:
+                            sg.update(status=teach[i].status, t_reach=teach[i].t_reach, n_push=getattr(teach[i], "n_push", None))
                         teach[i] = None
                     elif use_teacher:
-                        a[i] = at; mode_a[bs + i, t] = 1; ph_a[bs + i, t] = KIND_PHASES[kind].index(ph); seg_a[bs + i, t] = seg_id[i]
+                        if kind == "gen" and str(ph) not in KIND_PHASES["gen"]:
+                            KIND_PHASES["gen"].append(str(ph))
+                        a[i] = at; mode_a[bs + i, t] = 1; ph_a[bs + i, t] = KIND_PHASES[kind].index(str(ph) if kind == "gen" else ph); seg_a[bs + i, t] = seg_id[i]
                     else:
                         seg_a[bs + i, t] = seg_id[i]
                 else:
@@ -125,10 +132,15 @@ def main():
     ap.add_argument("--sets", required=True); ap.add_argument("--seeds", required=True)
     ap.add_argument("--teacher", choices=("on", "off"), required=True); ap.add_argument("--R", type=int, default=1)
     ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
-    ap.add_argument("--kind", choices=("full", "short", "v3"), default="full")
+    ap.add_argument("--kind", choices=("full", "short", "v3", "gen"), default="full"); ap.add_argument("--controller", default=None)
     ap.add_argument("--envs", type=int, default=16)
     ap.add_argument("--trigger", choices=("risk", "uniform"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
+    if cli.kind == "gen":
+        global GEN_CLS
+        sys.path.insert(0, os.path.join(ROOT, "experiments/v2/agentic/core")); import sandbox, importlib.util
+        bad = sandbox.static_check(open(cli.controller).read()); assert not bad, bad
+        sp = importlib.util.spec_from_file_location("gen_controller", cli.controller); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); GEN_CLS = m.Controller
     os.chdir(ROOT)
     args = Args(); utils.set_global_device(args.device); args.num_entity = 3; args.num_envs = cli.envs
     env = setup_isaac_env(args); env.horizon = args.max_episode_length
@@ -147,7 +159,7 @@ def main():
         res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on", cli.kind, cli.trigger, cli.q))
         meta = dict(unit=unit, set=name, set_seed=seed, set_sha256=ep["sha256"], teacher=cli.teacher, R=cli.R, nfe=4, precision="fp16",
                     ckpt="canon/seed42@400000", ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push/canon/seed42/state_400000.pt"))),
-                    max_seg=MAX_SEG if cli.kind == "full" else 15 if cli.kind == "short" else 17, phases=list(KIND_PHASES[cli.kind]), num_envs=cli.envs, trigger=cli.trigger, q=cli.q, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
+                    max_seg=MAX_SEG if cli.kind == "full" else 15 if cli.kind == "short" else 17, controller=cli.controller, controller_sha256=sha256(cli.controller) if cli.controller else None, phases=list(KIND_PHASES[cli.kind]), num_envs=cli.envs, trigger=cli.trigger, q=cli.q, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
         if res is not None:
             out, segs = res
             np.savez_compressed(os.path.join(OUT, unit + ".npz"), **out)

@@ -475,7 +475,8 @@ class Trainer(object):
             if rng.get('python') is not None:
                 random.setstate(rng['python'])
             gen_state = rng.get('dataloader_generator')
-            if getattr(self, 'dataloader_generator', None) is not None:
+            # inference-only loads (evaluators) never draw batches: skip the data-stream replay check
+            if getattr(self, 'dataloader_generator', None) is not None and os.environ.get('EC_LOAD_WEIGHTS_ONLY') != '1':
                 # EXACT resume of the data stream. The generator is replayed
                 # from dataloader_seed to the start of the in-flight epoch and
                 # the already-consumed batches of that epoch are skipped, so

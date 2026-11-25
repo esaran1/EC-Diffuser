@@ -1,0 +1,31 @@
+{
+ "n": 600,
+ "status_counts": {
+  "pushed": 493,
+  "solved": 36,
+  "infeasible": 43,
+  "no_reach": 2,
+  "blocked": 21,
+  "timeout": 5
+ },
+ "errors": 0,
+ "reach12": 0.895,
+ "escape": 0.0,
+ "blocked_or_infeasible": 0.10666666666666667,
+ "toward_in_contact": 0.0,
+ "other_hit": 0.0,
+ "harm": 0.0025,
+ "progress_median": 0.13685799130715665,
+ "steps_to_reach_median": 5.0,
+ "gates": {
+  "reach12": true,
+  "escape": true,
+  "blocked_or_infeasible": true,
+  "toward_in_contact": true,
+  "other_hit": true,
+  "harm": true,
+  "progress": true,
+  "no_errors": true,
+  "PASS": true
+ }
+}

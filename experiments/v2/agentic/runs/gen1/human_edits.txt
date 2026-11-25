@@ -1,0 +1,1 @@
+round 0: no human edits; generator saw only prompt.md (protocol instruction); 0 revisions

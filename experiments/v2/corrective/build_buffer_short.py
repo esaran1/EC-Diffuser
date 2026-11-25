@@ -41,6 +41,14 @@ def main(tag, sets, name):
                              act=Z["actions"][e, t0:tend].astype(np.float32), goal=Z["goal_obs"][e].astype(np.float32),
                              state=st[e, t0:tend + 1].astype(np.float32), n_teacher=t1 - t0))
             stats["kept"] += 1
+    mw = int(os.environ.get("MATCH_WINDOWS", "0"))           # window-matched baseline: keep segments in collection order
+    if mw:                                                    # until teacher_windows * MAX_DUP >= MATCH_WINDOWS
+        acc, cut = 0, len(keep)
+        for i, k in enumerate(keep):
+            acc += k["n_teacher"]
+            if acc * MAX_DUP >= mw:
+                cut = i + 1; break
+        stats["match_windows_target"] = mw; stats["match_windows_cut"] = cut; keep = keep[:cut]
     orig = pickle.load(open(ORIG, "rb")); N0 = orig["observations"].shape[0]
     n_orig_windows = N0 * (T - 1); w1 = int(sum(k["n_teacher"] for k in keep))
     dup = int(np.clip(np.ceil(TARGET_FRAC * n_orig_windows / max(w1, 1) / (1 - TARGET_FRAC)), 1, MAX_DUP))

@@ -1,0 +1,78 @@
+{
+ "scope": "CPU-only static audit of isaac_panda_push_env.py, isaac_vec_env.py, panda_controller/osc.py, isaac_env_wrappers.py, env_config/*/IsaacPandaPushConfig.yaml, experiments/v2/corrective/collect.py, Isaac Gym Preview docs (/home/jren313/software/isaacgym/docs). Nothing was run.",
+ "env_facts": {
+  "tensors_acquired": ["actor_root_state", "dof_state", "rigid_body_state", "jacobian(franka)", "mass_matrix(franka)"],
+  "tensors_NOT_acquired": ["net_contact_force", "dof_force", "force_sensor", "dof_actuation_force"],
+  "refresh_calls": "_refresh(): refresh_actor_root_state/dof_state/rigid_body_state/jacobian/mass_matrix; called at the top of every physics substep inside step() and in compute_observations()",
+  "self._contact_forces": "declared (None) in __init__ but never acquired or used",
+  "pipeline": "use_gpu_pipeline: True, physx.use_gpu: True, contact_collection: 0 (CC_NEVER) in all env_config/*/IsaacPandaPushConfig.yaml",
+  "timing": "controlFrequency 3 Hz, sim dt 1/60 (substeps 2 inside PhysX). Substeps per action = int((1/3)/0.01667) = int(19.996) = 19, not 20. OSC torque recomputed every one of the 19 gym.simulate calls; gripper is POS-driven and always closed (wrapper appends [0,0,0,-1])",
+  "franka_asset": "disable_gravity=True (no gravity on arm, so no gravity term in dynamics or controller); arm DOFs 0-6 DOF_MODE_EFFORT with stiffness/damping 0; fingers DOFs 7-8 DOF_MODE_POS (k=5000, d=100); collapse_fixed_joints=False",
+  "collision_bodies_on_EE": "panda_hand, panda_leftfinger, panda_rightfinger carry collision meshes; panda_*finger_tip and panda_grip_site are collision-free frames, so contact forces land on the finger/hand links, not the tip handles",
+  "osc": "goal_pos = clamp(ee_pos + 0.125*clip(a_xyz), pos_limits) set once per action (orientation goal fixed since reset); per substep u = J^T [Lambda_pos(kp*e_pos - kd*v_pos); Lambda_ori(kp*e_ori - kd*w)] + nullspace(kp_null=10 toward default q), kp=150, kd=2*sqrt(150), clipped to effort limits. No gravity / Coriolis compensation (gravity disabled on asset). Note: e and v use grip_site pose/velocity but J is the panda_hand Jacobian (pre-existing offset mismatch)."
+ },
+ "signals": {
+  "commanded_joint_torque": {
+   "available": "yes, in memory (self._arm_control, the 7 clipped torques actually sent via set_dof_actuation_force_tensor); overwritten every substep, not logged",
+   "how": "copy self._arm_control inside the substep loop (last and/or mean over 19 substeps)",
+   "semantics": "N*m, joint space, 7 arm joints, commanded=applied (effort mode, after effort-limit clip)",
+   "realistic": true,
+   "notes": "Equivalent to libfranka tau_J_d. Contains the OSC impedance response, so it rises when the EE is blocked."
+  },
+  "measured_joint_force_dof_force_tensor": {
+   "available": "no (not acquired; sensors not enabled)",
+   "how": "gym.enable_actor_dof_force_sensors(env_ptr, franka_actor) right after create_actor (env-setup time); gym.acquire_dof_force_tensor(sim) in init_data; gym.refresh_dof_force_tensor(sim) before reading",
+   "semantics": "N*m (revolute) / N (prismatic fingers), 9 DOFs, along each joint axis, total force on the DOF from the solver for the last gym.simulate call",
+   "realistic": true,
+   "notes": "Franka has link-side joint torque sensors (tau_J), so this is sensor-realistic. Real tau_J includes gravity; here gravity is disabled, so the sim reading has no gravity load (bias a real deployment must subtract). For effort-driven joints the value may largely echo the applied torque; must be checked empirically (static press test). Finger DOFs 7-8 give gripper squeeze/lateral load along the finger axis only. Zero unless enable_actor_dof_force_sensors was called. Supported on PhysX GPU pipeline (used by IsaacGymEnvs Factory)."
+  },
+  "estimated_external_joint_torque_and_EE_wrench": {
+   "available": "computable from tensors already present (q, qd, mm, j_eef, _arm_control); no env/asset change needed",
+   "how": "per substep: tau_ext = M(q)*(qd_k - qd_{k-1})/dt - tau_cmd_{k-1}; F_ext = (J M^-1 J^T)^-1 J M^-1 tau_ext (dynamically consistent pseudo-inverse of J^T). Aggregate over the 19 substeps of the previous action.",
+   "semantics": "tau_ext N*m (7), F_ext [N, N*m] world-aligned at the Jacobian reference (panda_hand), sign = force the environment applies on the robot",
+   "realistic": true,
+   "notes": "Analogue of Franka's model-based tau_ext_hat_filtered / O_F_ext_hat_K. Neglects Coriolis/centrifugal (Isaac Gym exposes no Coriolis tensor; small at these speeds) and any URDF joint friction; finite-difference qdd is noisy (dt=1/60) so use the mean over substeps. Gravity term is zero because the asset has gravity disabled. A cheaper quasi-static proxy is the OSC impedance wrench Lambda(kp*e - kd*v) at the last substep, but it is also nonzero during free acceleration."
+  },
+  "commanded_vs_achieved_EE_displacement": {
+   "available": "yes, partially logged already: collect.py stores EE xy per step (states from obs_buf); actions logged; controller.goal_pos in memory",
+   "how": "commanded d_cmd = controller.goal_pos - ee_pos(t) (includes pos_limits clamp); achieved d_ach = ee_pos(t+1) - ee_pos(t); residual r = goal_pos - ee_pos(t+1) read at the end of step t. Can be reconstructed offline from logged action + ee xyz + the pos_limits constants, or logged directly (3 floats).",
+   "semantics": "metres, world frame xyz",
+   "realistic": true,
+   "notes": "Pure proprioception. Pitfall: pos_limits clamp (z in [table+0.02, table+cube], xy at table edge + cube/2) makes d_cmd != 0.125*a even in free space, so always compute from goal_pos not from a. collect.py stores only xy; z is in obs_buf (entity_positions)."
+  },
+  "joint_state_q_qd": {
+   "available": "yes (self._q, self._qd refreshed every substep); not logged by collect.py",
+   "how": "copy inner._q, inner._qd at the top of each policy step",
+   "semantics": "rad, rad/s (9 DOFs incl. fingers)",
+   "realistic": true,
+   "notes": "Needed to compute the estimator offline or as policy input."
+  },
+  "wrist_force_torque_sensor_asset": {
+   "available": "no",
+   "how": "BEFORE create_actor: idx = gym.find_asset_rigid_body_index(franka_asset, 'panda_hand'); gym.create_asset_force_sensor(franka_asset, idx, gymapi.Transform(), props); acquire_force_sensor_tensor(sim) -> (num_envs*n_sensors, 6); refresh_force_sensor_tensor(sim)",
+   "semantics": "per docs: NET force/torque on the parent body (external + contact + solver/joint forces); force at body COM, torque about the sensor frame; local frame unless use_world_frame. N, N*m",
+   "realistic": "physically yes (Franka with an add-on wrist F/T), but the Isaac reading is not the same quantity",
+   "notes": "Because panda_hand is fixed to link8 and the reading is the net force on the body (includes the fixed-joint constraint force), it likely reports ~m_hand*a rather than the wrist wrench; toggling enable_constraint_solver_forces / enable_forward_dynamics_forces changes semantics. Requires asset-level creation before actors (env construction change) -> must be validated for semantics and for physics invariance. Lower priority than the joint-torque estimator."
+  },
+  "net_contact_force_hand_fingers": {
+   "available": "no (not acquired; contact_collection=CC_NEVER => always zero even if acquired)",
+   "how": "set sim.physx.contact_collection: 1 (CC_LAST_SUBSTEP) or 2; gym.acquire_net_contact_force_tensor(sim) -> view(num_envs, -1, 3); refresh_net_contact_force_tensor(sim) after each gym.simulate; index bodies panda_hand / panda_leftfinger / panda_rightfinger (NOT the *_tip handles, which have no collision)",
+   "semantics": "N, world frame, 3D net contact force per rigid body for the last simulate call (summed over contacts and PhysX substeps per collection mode); no torque, no per-pair breakdown",
+   "realistic": false,
+   "notes": "PRIVILEGED (a real Franka has no per-link contact sensing). Sums finger-cube and finger-table contacts indistinguishably. Per-pair contact queries (get_env_rigid_contacts / get_rigid_contact_forces) are CPU-pipeline only. Use only as validation label for the realistic estimator. Changing contact_collection is a sim-param change for every env and must be shown not to alter trajectories."
+  },
+  "net_contact_force_cubes": {
+   "available": "no (same as above)",
+   "how": "same tensor, cube body index via gym.get_actor_rigid_body_index(env, cube_actor, 0, gymapi.DOMAIN_ENV)",
+   "semantics": "N, world frame, includes table support normal (~m*g up) and friction; subtract the static support to get push force",
+   "realistic": false,
+   "notes": "PRIVILEGED (object-side force). Useful as ground-truth 'cube is being pushed' label only."
+  }
+ },
+ "recommended_cheapest": "Log commanded torque, q/qd, the residual-based tau_ext/F_ext estimate, and OSC goal residual from tensors already present (zero change to env construction or sim params). Second: dof_force tensor (one enable call per actor at env setup). Privileged contact forces only as offline validation labels behind a separate flag.",
+ "validation_required_before_use": [
+  "GPU determinism baseline: same scenario set twice with flags off -> max |dxyz| of eef/cubes per step (PhysX GPU may itself be nondeterministic)",
+  "flag on vs off on the same scenarios: trajectories must match within that baseline (enable_actor_dof_force_sensors, contact_collection change, asset force sensor each tested separately)",
+  "static press test (EE pushing a fixed wall or held cube): compare tau_ext/F_ext estimate, dof_force and privileged net contact force"
+ ]
+}

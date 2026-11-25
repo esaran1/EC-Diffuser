@@ -223,6 +223,7 @@ def main():
     args = Args(); utils.set_global_device(args.device)
     args.num_entity = cli.num_entity; args.num_envs = cli.num_envs
     env = setup_isaac_env(args); env.horizon = args.max_episode_length
+    os.environ["EC_LOAD_WEIGHTS_ONLY"] = "1"   # eval: weights/EMA/step only; the training data-stream replay is irrelevant (and fails for ckpts fine-tuned on other buffers)
     exp = utils.load_diffusion("data", args.dataset, cli.loadpath, epoch=cli.epoch, seed=args.seed,
                                is_diffusion=True, override_dataset_path=DATASET)
     dev = args.device; norm = exp.dataset.normalizer; diff = exp.ema; diff.eval()

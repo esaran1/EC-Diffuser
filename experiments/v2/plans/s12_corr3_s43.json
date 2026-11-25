@@ -1,0 +1,26 @@
+[
+ {
+  "tag": "corr3",
+  "ckpt": "corr3_10k_s43",
+  "loadpath": "corr3_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed43",
+  "epoch": "final",
+  "train_seed": 43,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "sets": "E0,E1s,E2s,E3s,E4s",
+  "num_entity": 3,
+  "R": "1,2"
+ },
+ {
+  "tag": "corr3",
+  "ckpt": "corr3_10k_s43",
+  "loadpath": "corr3_ext/3C_dlp_adalnpint_randcolor_H5_T4_seed43",
+  "epoch": "final",
+  "train_seed": 43,
+  "num_envs": 16,
+  "configs": "4:euler:fp16",
+  "sets": "E0,E1s,E2s,E3s,E4s",
+  "num_entity": 4,
+  "R": "1"
+ }
+]
