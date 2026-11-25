@@ -8,7 +8,13 @@ sys.path.insert(0, os.path.join(HERE, "../policy_improvement/tal_followup/uwm"))
 import program_spend as _ps  # noqa: E402
 _ps.ROOT = HERE
 _ps.FLOOR = os.path.join(HERE, "SPEND_FLOOR.txt")
-CAP = 20.0   # hard ceiling for the looped-transformer program (directive §22)
+PHASE3_START = 16.4414   # verified cumulative spend when the 30 GPU-h corrective-learning phase was authorised (2026-11-25)
+PHASE3_BUDGET = 30.0
+CAP = PHASE3_START + PHASE3_BUDGET   # = 46.4414 cumulative hard ceiling (earlier phases: 20.0; unused 3.56 not carried over)
+
+
+def phase3_spent():
+    return spent() - PHASE3_START
 
 
 def spent():

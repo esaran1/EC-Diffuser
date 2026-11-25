@@ -13,7 +13,8 @@ import numpy as np
 ROOT = "/home/jren313/EC-Diffuser-1"; OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
 ORIG = os.path.join(ROOT, "ecdiffuser-data/push_cubes/3C_randcolor/panda_push_replay_buffer_dlp.pkl")
 edge = lambda p: np.minimum(0.25 - np.abs(p[..., 0]), 0.30 - np.abs(p[..., 1]))
-TARGET_FRAC, MAX_DUP, T, EXT = 0.05, 4, 100, 4
+TARGET_FRAC, T, EXT = float(os.environ.get("TARGET_FRAC", "0.05")), 100, 4
+MAX_DUP = int(os.environ.get("MAX_DUP", "4"))
 
 
 def main(tag, sets, name):

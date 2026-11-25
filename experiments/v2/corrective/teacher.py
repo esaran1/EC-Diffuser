@@ -147,14 +147,17 @@ def edge_dist(p):
     return float(np.min(TABLE - np.abs(p)))
 
 
-def trigger(ee, cubes, goals, near_edge=0.10):
+def trigger(ee, cubes, goals, near_edge=0.10, on_table_only=False):
     """Privileged state-selection trigger (data collection only): unsolved cube (> 4 cm from its goal) with the
     EE within 6 cm and on its goal side (cos > 0.3), cube within `near_edge` of the table edge.
+    on_table_only (teacher v3 collection, amendment 2): skip cubes whose centre is already beyond the table edge
+    (fallen, unrecoverable; the original trigger re-fired on them every cooldown).
     Returns the cube index or None."""
     best = None
     for j in range(len(cubes)):
         c, g = cubes[j], goals[j]; rel = ee - c; r = np.linalg.norm(rel)
-        if np.linalg.norm(g - c) > 0.04 and r < 0.06 and r > 1e-6 and (rel / r) @ _u(g - c) > 0.3 and edge_dist(c) < near_edge:
+        if np.linalg.norm(g - c) > 0.04 and r < 0.06 and r > 1e-6 and (rel / r) @ _u(g - c) > 0.3 and edge_dist(c) < near_edge \
+                and (not on_table_only or edge_dist(c) >= 0.0):
             if best is None or r < best[1]:
                 best = (j, r)
     return None if best is None else best[0]

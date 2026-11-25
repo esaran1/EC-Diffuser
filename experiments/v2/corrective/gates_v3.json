@@ -1,0 +1,27 @@
+{
+ "hypothesis": "teacher v3 (geometric shortest-path pure-pursuit corrective planner, shortened intervention: depart -> reach push point -> 3 push steps -> hand back) provides useful, physically consistent corrective labels",
+ "registered": "2026-11-25, before any simulator run of teacher v3",
+ "previous_failed_gates_remain_failed": [
+  "S6 teacher v1/v2 full correction (V0-V3)",
+  "S7 short teacher v1 (V4/V5, G1 reach 64.3%)"
+ ],
+ "splits": {
+  "teacher_development": "V0,V1,V2,V3 (seeds 20272000-3; already used by earlier teacher validations) -- bounded: at most 2 simulator development iterations",
+  "frozen_teacher_validation": "W0,W1 (fresh, seeds 20273000,20273001), teacher on + policy-only off, evaluated once",
+  "corrective_training_collection": "T* (fresh, seeds 20274000+)",
+  "offline_student_validation": "policy-mode wrong-side states from V0-V5 and W0-W1 rollouts (never trained on)",
+  "final_closed_loop": "corrected evaluator sets E0-E4s (never collected on)"
+ },
+ "denominator": "all triggered segments (privileged trigger: unsolved cube > 4 cm, EE within 6 cm on its goal side cos > 0.3, cube < 10 cm from edge); infeasible/blocked count as failures and are also reported separately",
+ "gates": {
+  "G1_reach": ">= 70% of all triggered segments reach push contact (first PUSH step) within 12 steps or solve the cube",
+  "G2_escape": "<= 5% target cube leaves the table during the segment",
+  "G3_harm": "<= 10% a cube solved at trigger time is > 4 cm from its goal at segment end",
+  "G4_hybrid": "hybrid (teacher on) episode success > policy-only on the same 192 paired episodes (paired McNemar + bootstrap 90% CI reported)",
+  "G5_safe_disengage": ">= 90% of segments: target-cube edge distance does not decrease by > 1 cm between trigger and first PUSH step (or segment end if no push)",
+  "G6_progress": "median target-cube goal-distance reduction over segments that reached contact > 0"
+ },
+ "label_filter_fixed_before_collection": "status in {pushed, solved}; no target escape in segment; no solved-cube harm; target cube closer to goal at segment end; all executed steps teacher-mode",
+ "amendment_2026-11-25": "Development bound raised from 2 to 3 simulator iterations BEFORE any frozen-validation run (W0/W1 untouched). Reason: dev-2 failed G5 (safe disengage 0.77) and its DEPART steps at 4.3-5.0 cm moved the cube; the measured contact footprint (P(move) 0.15 at 4-4.5 cm, 0.04 at 4.5-5 cm) shows the planner clearances were physically wrong. Iteration 3 changes only clearance constants (RHO 0.05->0.06, R_MIN 0.04->0.05, R_OTHER 0.045->0.05, R_OTHER_HARD 0.036->0.042). Gates and thresholds unchanged. Iteration 3 is final: the frozen validation uses whatever iteration 3 produces.",
+ "amendment_2_2026-11-25": "Trigger bug fix before the frozen validation: the registered trigger's 'cube < 10 cm from the edge' accepted cubes already beyond the table edge (fallen, unrecoverable) and re-fired on them every cooldown (dev-3: 14/124 segments, 7 from one fallen cube; all 14 'escapes' had edge distance < 0 at trigger). For kind v3 the trigger now requires edge distance >= 0. Teacher code unchanged (iteration 3 = final). Denominator = all segments of the corrected trigger; the number of extra triggers the original definition would add is reported from the policy-only run. Dev-3 on-table-only reference: reach 0.682, escape 0.000, safe 0.991, harm 0.000, blocked+infeasible 0.200."
+}

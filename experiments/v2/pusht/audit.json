@@ -1,0 +1,1090 @@
+{
+ "scope": "CPU-only audit of Isaac Gym PandaPush PushT for a full-pose (x, y, yaw) benchmark. No sim run, no GPU.",
+ "files_inspected": [
+  "isaac_panda_push_env.py",
+  "isaac_vec_env.py",
+  "isaac_env_wrappers.py",
+  "dataset_paths.py",
+  "diffuser/diffuser/eval_utils.py",
+  "experiments/v2/official_eval.py",
+  "diffuser/config/pandapush_pint.py",
+  "diffuser/config/plan_pandapush_pint.py",
+  "env_config/push_one_t/{Config,IsaacPandaPushConfig}.yaml",
+  "env_config/push_n_t/{Config,IsaacPandaPushConfig}.yaml",
+  "assets/urdf/t_block.urdf",
+  "README.md",
+  "ecdiffuser-data/README.md",
+  "ecdiffuser-data/push_t/{1T,2T,3T}/panda_push_replay_buffer_dlp.pkl",
+  "ecdiffuser-data/pretrained_models/panda_push/diffusion/PushT_3C_dlp_pintlarge_H5_T5/args.json"
+ ],
+ "data_layout": {
+  "format": "pickle of a plain dict of numpy arrays (keys/shapes per dataset in demo_statistics.datasets.<nT>.keys)",
+  "state_row": "[x, y, aa_z, one-hot(n_T+1)]; entity 0 = end effector, 1..n = T blocks; aa_z = z component of scaled axis-angle (isaac_panda_push_env.py:608 quat2axisangle, kept by isaac_env_wrappers.py:490 obs[...,5:])",
+  "goals/observations": "DLP particles [40 = 2 views x 20, feat]; feat = [px, py, scale(2), depth, visual(4 or 6), transparency] (dlp_utils.py:261-267)",
+  "state_goals": "constant over each episode; all n T goals are random (numGoalObjects = numObjects in env_config/push_n_t)",
+  "not_stored": "no quaternion, no z-height, no tilt; orientation = clamped aa_z only",
+  "demo_source": "external ECRL state-based RL agent (pretrained args.json dataset_path 'model_chkpts/3C_ECRL_State_PushT_20240917-124156/...'); no data-collection code in this repo (grep collectData: no .py hits)"
+ },
+ "orientation_convention_verification": {
+  "quat_order": "Isaac Gym (x,y,z,w) (isaac_panda_push_env.py:63,93); spawn yaw sampled U(-pi,pi) as axis-angle (0,0,theta) -> quat with w>=0 (l.903-906)",
+  "aa_z_equals_yaw_when_w_ge_0": "verified by numpy port of quat2axisangle (fullpose_metric.quat2axisangle_np, test_quat_conventions_match_env_axis_angle)",
+  "data_field_is_the_env_angle": "stored rewards reproduced EXACTLY (max abs err 0.0, all 3 datasets) by the wrapper push_t reward formula applied to state_observations[t+1][...,2] vs state_goals; stored info_goal_success_frac reproduced by the legacy ori-only check at the last stored state (agreement 1.0 / 0.9995 / 1.0)",
+  "clamp_defect": "obs are clamped to +-clipObservations=3.15 (IsaacPandaPushConfig.yaml:13; isaac_panda_push_env.py:677,961). When PhysX drifts the T quaternion to w<0, |aa_z| = 2pi-|yaw| in (pi,2pi) -> clamped to 3.15 -> yaw unrecoverable. Observed: 3.4% / 3.2% / 4.9% of all T-steps (1T/2T/3T) sit at +-3.15; goal yaws almost never (0.02-0.13%). The legacy metric counts clamped values as real: 101/3847, 105/3784, 158/5312 legacy T-successes have a clamped final yaw. fullpose_metric treats |aa_z|>=3.149 as censored (= failure).",
+  "flatness": "aa_z == yaw only if the T stays flat; data cannot verify this (x,y axis-angle and z dropped). Closed-loop hook should read the full quaternion."
+ },
+ "T_geometry": {
+  "source": "assets/urdf/t_block.urdf (5 boxes, 0.03 m tall)",
+  "footprint_body_frame_m": {
+   "bar": "x[-0.015,0.015] y[-0.045,0.045]",
+   "stem": "x[0.015,0.075] y[-0.01,0.01]"
+  },
+  "frame_origin": "centre of the bar's middle cube (not the area centroid, which is at x=+0.0138)",
+  "area_m2": 0.0039,
+  "rotational_symmetry_order": 1,
+  "note": "only a mirror symmetry (y->-y); no proper rotation maps T to itself (verified numerically, IoU(T, T rotated pi about bar centre)=0.529) -> yaw error uses full 2pi period"
+ },
+ "current_success_definition": {
+  "pusht": "isaac_env_wrappers.py:420-428 check_success push_t branch: per-T ori_dist = min(|a-d|, |a+2pi-d|, |a-2pi-d|) on the clamped aa_z, success iff ori_dist < ori_threshold=0.3 rad (Config.yaml:25 '~17 degrees'); POSITION IS IGNORED. Episode success = goal_success_frac == 1 at the final step (eval_utils.py:120,158; experiments/v2/official_eval.py:54).",
+  "pusht_reward": "isaac_env_wrappers.py:373-385: -reward_scale * mean_T wrapped |dyaw|/pi; position ignored",
+  "cubes_for_reference": "isaac_env_wrappers.py:431-433: ||dxy|| < dist_threshold, default sqrt(2)*cube_size = 0.0495 m (l.82); not set in PushT configs",
+  "multi_T_eval_mode": "README PushT eval uses --push_t_num_color 1 -> numGoalObjects=1: non-goal Ts get an all-zero root state at goal time (isaac_panda_push_env.py:794-795) and the single goal yaw is tiled over all Ts (isaac_env_wrappers.py:421-423): 'orient every T like the one goal T'.",
+  "papers": "no repo code comment / README text defines Push-T success beyond the code above (README only gives run commands); paper definitions not verified here"
+ },
+ "answers": {
+  "a_goal_encodes_orientation": {
+   "state_goal": "yes: goal aa_z (yaw) per T, plus x,y (clamped at +-3.15; 0.02-0.13% of goals affected)",
+   "dlp_goal": "yes, at least partially: 1-NN Chamfer probe on 1T goal particles recovers goal yaw with median error 0.967 rad and P(err<0.3)=0.328 vs chance 1.571 / 0.095 and vs a nearest-true-position control 1.610 / 0.107 (position recovered to 0.0175 m median). Weak probe -> lower bound."
+  },
+  "b_demos_achieve_full_pose": {
+   "verdict": "NO. Demos are orientation-only: they rotate Ts roughly in place and ignore the goal position.",
+   "final_yaw_err_rad_median_p95": {
+    "1T": [
+     0.085,
+     0.2567
+    ],
+    "2T": [
+     0.077,
+     0.3
+    ],
+    "3T": [
+     0.0964,
+     0.6392
+    ]
+   },
+   "final_pos_err_m_median": {
+    "1T": 0.2531,
+    "2T": 0.2665,
+    "3T": 0.2501
+   },
+   "initial_pos_err_m_median": {
+    "1T": 0.2492,
+    "2T": 0.2648,
+    "3T": 0.2553
+   },
+   "corr_final_vs_initial_pos_err": {
+    "1T": 0.8987,
+    "2T": 0.8612,
+    "3T": 0.86
+   },
+   "T_displacement_m_median": {
+    "1T": 0.0448,
+    "2T": 0.0502,
+    "3T": 0.0553
+   },
+   "yaw_only_success_0.3_censored": {
+    "1T": {
+     "per_T": 0.9365,
+     "episode_all_T": 0.9365
+    },
+    "2T": {
+     "per_T": 0.9193,
+     "episode_all_T": 0.8685
+    },
+    "3T": {
+     "per_T": 0.858,
+     "episode_all_T": 0.709
+    }
+   },
+   "fullpose_success_pos0.02_yaw0.3": {
+    "1T": {
+     "per_T": 0.011,
+     "episode_all_T": 0.011
+    },
+    "2T": {
+     "per_T": 0.011,
+     "episode_all_T": 0.0
+    },
+    "3T": {
+     "per_T": 0.0158,
+     "episode_all_T": 0.0
+    }
+   },
+   "fullpose_success_pos0.0495_yaw0.3": {
+    "1T": {
+     "per_T": 0.0678,
+     "episode_all_T": 0.0678
+    },
+    "2T": {
+     "per_T": 0.0602,
+     "episode_all_T": 0.005
+    },
+    "3T": {
+     "per_T": 0.077,
+     "episode_all_T": 0.004
+    }
+   },
+   "final_iou_ge_0.8_frac_T": {
+    "1T": 0.001,
+    "2T": 0.0003,
+    "3T": 0.0
+   }
+  },
+  "c_rotation_matters": {
+   "verdict": "yes: goal yaw is independent of initial yaw (|dyaw| mean ~ pi/2, the U(-pi,pi) expectation); ~90% of Ts need > 0.3 rad of rotation",
+   "goal_vs_initial_yaw_err_mean": {
+    "1T": 1.5805,
+    "2T": 1.5865,
+    "3T": 1.5745
+   },
+   "frac_needing_gt_0.3rad": {
+    "1T": 0.911,
+    "2T": 0.8994,
+    "3T": 0.9097
+   }
+  }
+ },
+ "proposed_thresholds": {
+  "primary": {
+   "pos_m": 0.02,
+   "yaw_rad": 0.3,
+   "both_required_per_T": true,
+   "episode": "all Ts",
+   "censored_yaw": "failure"
+  },
+  "strict": {
+   "pos_m": 0.01,
+   "yaw_rad": 0.1
+  },
+  "optional_shape": {
+   "iou_ge": 0.8,
+   "impl": "fullpose_metric.t_iou (exact, convex decomposition)"
+  },
+  "rationale": [
+   "yaw 0.3 rad = existing PushT ori_threshold; demos already meet it for 94/92/86% of Ts (1T/2T/3T) so it is achievable by the expert on the rotation sub-task; at 0.3 rad the stem tip (0.075 m from origin) moves 0.022 m, commensurate with the 0.02 m position tolerance",
+   "pos 0.02 m = stem width, 2/3 of a 0.03 m cube edge; the cube default 0.0495 m is too loose for a T (pure 0.0495 m shift leaves IoU 0.116) while 0.02 m shift leaves IoU 0.368",
+   "position tolerance cannot be grounded in demos (they do not attempt it); grounded in geometry only",
+   "IoU at threshold corners: dx=0.02 ->0.368, dyaw=0.3 ->0.488, dyaw=0.1 ->0.783, (0.01 m, 0.1 rad) ->0.558; IoU>=0.8 is therefore stricter than the strict tier and is offered as a secondary metric"
+  ]
+ },
+ "existing_demos_support_full_pose": false,
+ "data_generation_procedure": [
+  "1. Observation fix (new benchmark only; changes obs distribution vs existing data): canonicalise quaternion sign (q *= sign(w)) before quat2axisangle at isaac_panda_push_env.py:608, or raise clipObservations above 2pi, or expose yaw=atan2 directly; removes the 3-5% clamp censoring.",
+  "2. Settable yaw: _set_init_states (isaac_panda_push_env.py:741-745) writes only [:2] (xy); the quaternion is inherited from the previous random reset. Extend it to accept (x, y, yaw) and write [3:7] (and z) so fixed eval/goal sets and demo replays are reproducible in full pose.",
+  "3. Spawn validity: T sampling uses min origin distance 4*0.035*sqrt(2)/2 = 0.099 m (l.848) but the T reaches 0.075 m from its origin, so two Ts can spawn interpenetrating; use >= 0.15 m or a footprint-overlap rejection (fullpose_metric.t_iou > 0).",
+  "4. Task spec: keep goal xy ~ U(table-0.1 m) and yaw ~ U(-pi,pi) independent of init (median 0.25 m translation + ~pi/2 rotation), and lengthen episodes (currently 50/100/150 steps for 1/2/3T, env_config/*/IsaacPandaPushConfig.yaml:11); demo eef path is only ~0.7 m per 50 steps. Optionally a curriculum on goal distance.",
+  "5. Expert: retrain the ECRL state-based agent with a full-pose reward, i.e. replace the push_t branch of compute_reward (isaac_env_wrappers.py:373-385) by -(||dxy||/table_diag + wrapped|dyaw|/pi) and check_success (l.420-428) by pos<=0.02 & yaw<=0.3, HER relabelling on (x,y,yaw); or write a privileged-state scripted pushing expert. Then roll out with cameras on, encode both views with the existing DLP encoders (latent_rep_chkpts/dlp_push_T, dlp_push_3T; DLP already carries yaw, see answers.a) and save the same pickle keys/shapes.",
+  "6. Acceptance gate before training a policy: recompute this audit (analyze_demos.py) on the new pickle; require e.g. >=80% of demos full-pose successful under the primary thresholds, clamp fraction 0, and goal/initial yaw independence preserved."
+ ],
+ "closed_loop_evaluator_hook": {
+  "where_success_is_computed": "isaac_env_wrappers.IsaacPandaPushGoalSB3Wrapper.check_success (isaac_env_wrappers.py:405-438), called from step() at l.315; result -> info['goal_success_frac'] (l.316) -> eval_utils.evaluate_policy l.120/158 and experiments/v2/official_eval.py:54 (success = goal_success_frac == 1 at the final step).",
+  "state_available_there": "info['position'] = _get_state_obs(obs)[:,1:,:-(n+1)] = per-T [x, y, clamped aa_z] (l.301); info['goal_pos'] = same for the goal scene (l.233). Unclamped quaternions: self.env.states[f'cube{i}_quat'] (refreshed every step, isaac_panda_push_env.py:604-610); goal root states incl. quaternion: self.goal_obs_dict[key][:,3:7] (sampled pre-settle state, l.445/461).",
+  "minimal_hook": "in the push_t branch add pos_dist = ||a_goal[...,:2]-d_goal[...,:2]||, take yaw from fullpose_metric.yaw_from_quat_xyzw(env.states[cube_quat]) and the goal yaw from the quaternion cached right after get_random_goal/get_set_goal, and return a separate info['fullpose_success_frac'] (keep goal_success_frac for legacy comparability); evaluate_policy/official_eval then read that key.",
+  "caveat": "with --push_t_num_color 1 (identical-colour Ts, tiled goal at l.421-423) full-pose matching needs an assignment (e.g. Hungarian on pose cost) because Ts are interchangeable; with distinct colours (numColors=numGoalObjects=numObjects, eval_utils.py:35-37) index matching is valid."
+ },
+ "artifacts": {
+  "metric": "experiments/v2/pusht/fullpose_metric.py",
+  "tests": "experiments/v2/pusht/test_fullpose_metric.py (8 passed)",
+  "stats_script": "experiments/v2/pusht/analyze_demos.py (writes demo_statistics into this file)"
+ },
+ "demo_statistics": {
+  "threshold_geometry_iou": {
+   "dx=0.02,dy=0,dyaw=0": 0.3684,
+   "dx=0,dy=0.02,dyaw=0": 0.3684,
+   "dx=0,dy=0,dyaw=0.3": 0.4876,
+   "dx=0.0141,dy=0.0141,dyaw=0.3": 0.2351,
+   "dx=0.0495,dy=0,dyaw=0": 0.1159,
+   "dx=0,dy=0,dyaw=0.1": 0.7827,
+   "dx=0.01,dy=0,dyaw=0.1": 0.5584,
+   "stem_tip_displacement_at_0.3rad_m": 0.0224,
+   "bar_tip_displacement_at_0.3rad_m": 0.0142
+  },
+  "T_rotational_symmetry_order": 1,
+  "T_footprint_area_m2": 0.0039,
+  "datasets": {
+   "1T": {
+    "path": "ecdiffuser-data/push_t/1T/panda_push_replay_buffer_dlp.pkl",
+    "keys": {
+     "info_goal_success_frac": [
+      [
+       4000
+      ],
+      "float64"
+     ],
+     "info_goals_reached": [
+      [
+       4000
+      ],
+      "float64"
+     ],
+     "goals": [
+      [
+       4000,
+       50,
+       40,
+       10
+      ],
+      "float32"
+     ],
+     "observations": [
+      [
+       4000,
+       50,
+       40,
+       10
+      ],
+      "float32"
+     ],
+     "state_observations": [
+      [
+       4000,
+       50,
+       2,
+       5
+      ],
+      "float32"
+     ],
+     "state_goals": [
+      [
+       4000,
+       50,
+       2,
+       5
+      ],
+      "float32"
+     ],
+     "actions": [
+      [
+       4000,
+       50,
+       3
+      ],
+      "float32"
+     ],
+     "rewards": [
+      [
+       4000,
+       50,
+       1
+      ],
+      "float32"
+     ],
+     "terminals": [
+      [
+       4000,
+       50,
+       1
+      ],
+      "int64"
+     ]
+    },
+    "n_episodes": 4000,
+    "horizon": 50,
+    "goal_constant_over_time": true,
+    "reward_reproduced_from_state_aa_z": {
+     "rewards[t]_vs_formula(state_obs[t+1])_max_abs_err": 0.0
+    },
+    "legacy_success_reproduced": {
+     "info_goal_success_frac_mean": 0.9617,
+     "info_goals_reached_mean": 0.9617,
+     "agreement_legacy_ori_only_at_last_stored_state": 1.0
+    },
+    "clamped_yaw_fraction": {
+     "all_T_steps": 0.0338,
+     "final_step_T": 0.033,
+     "goal_T": 0.0002,
+     "episodes_with_any_clamped_final_or_goal_T": 0.0333
+    },
+    "goal_vs_initial": {
+     "yaw_err_rad": {
+      "n": 3999,
+      "mean": 1.5805,
+      "p5": 0.1853,
+      "p25": 0.789,
+      "p50": 1.5662,
+      "p75": 2.3782,
+      "p95": 2.9889
+     },
+     "frac_yaw_err_gt_0.3": 0.911,
+     "uniform_independent_expectation_mean_rad": 1.5708,
+     "pos_err_m": {
+      "n": 4000,
+      "mean": 0.2294,
+      "p5": 0.0347,
+      "p25": 0.1162,
+      "p50": 0.2492,
+      "p75": 0.3382,
+      "p95": 0.3923
+     },
+     "goal_yaw_rad": {
+      "n": 3999,
+      "mean": -0.0187,
+      "p5": -2.8249,
+      "p25": -1.6221,
+      "p50": -0.0197,
+      "p75": 1.5444,
+      "p95": 2.8312
+     },
+     "initial_yaw_rad": {
+      "n": 4000,
+      "mean": 0.0304,
+      "p5": -2.8266,
+      "p25": -1.5467,
+      "p50": 0.0787,
+      "p75": 1.6284,
+      "p95": 2.8468
+     }
+    },
+    "final_vs_goal": {
+     "yaw_err_rad": {
+      "n": 3867,
+      "mean": 0.1163,
+      "p5": 0.0075,
+      "p25": 0.0415,
+      "p50": 0.085,
+      "p75": 0.1429,
+      "p95": 0.2567
+     },
+     "pos_err_m": {
+      "n": 4000,
+      "mean": 0.2398,
+      "p5": 0.0405,
+      "p25": 0.1243,
+      "p50": 0.2531,
+      "p75": 0.3511,
+      "p95": 0.4198
+     }
+    },
+    "what_demos_do": {
+     "T_displacement_init_to_final_m": {
+      "n": 4000,
+      "mean": 0.0605,
+      "p5": 0.0,
+      "p25": 0.0209,
+      "p50": 0.0448,
+      "p75": 0.0756,
+      "p95": 0.1826
+     },
+     "frac_T_displaced_gt_1cm": 0.8685,
+     "T_net_rotation_rad": {
+      "n": 3868,
+      "mean": 1.5749,
+      "p5": 0.0,
+      "p25": 0.7807,
+      "p50": 1.5691,
+      "p75": 2.395,
+      "p95": 2.986
+     },
+     "frac_T_pos_err_reduced": 0.3065,
+     "frac_T_yaw_err_reduced": 0.9573,
+     "corr_final_pos_err_vs_initial_pos_err": 0.8987
+    },
+    "final_iou_with_goal": {
+     "n": 3867,
+     "mean": 0.0205,
+     "p5": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p95": 0.136
+    },
+    "frac_T_final_iou_ge_0.8": 0.001,
+    "fullpose_success_grid_final_step": {
+     "pos<=0.0100_yaw<=0.1": {
+      "per_T": 0.002,
+      "episode_all_T": 0.002
+     },
+     "pos<=0.0100_yaw<=0.2": {
+      "per_T": 0.003,
+      "episode_all_T": 0.003
+     },
+     "pos<=0.0100_yaw<=0.3": {
+      "per_T": 0.0035,
+      "episode_all_T": 0.0035
+     },
+     "pos<=0.0100_yaw<=0.5": {
+      "per_T": 0.0035,
+      "episode_all_T": 0.0035
+     },
+     "pos<=0.0200_yaw<=0.1": {
+      "per_T": 0.0065,
+      "episode_all_T": 0.0065
+     },
+     "pos<=0.0200_yaw<=0.2": {
+      "per_T": 0.01,
+      "episode_all_T": 0.01
+     },
+     "pos<=0.0200_yaw<=0.3": {
+      "per_T": 0.011,
+      "episode_all_T": 0.011
+     },
+     "pos<=0.0200_yaw<=0.5": {
+      "per_T": 0.0115,
+      "episode_all_T": 0.0115
+     },
+     "pos<=0.0300_yaw<=0.1": {
+      "per_T": 0.0152,
+      "episode_all_T": 0.0152
+     },
+     "pos<=0.0300_yaw<=0.2": {
+      "per_T": 0.0253,
+      "episode_all_T": 0.0253
+     },
+     "pos<=0.0300_yaw<=0.3": {
+      "per_T": 0.027,
+      "episode_all_T": 0.027
+     },
+     "pos<=0.0300_yaw<=0.5": {
+      "per_T": 0.0285,
+      "episode_all_T": 0.0285
+     },
+     "pos<=0.0495_yaw<=0.1": {
+      "per_T": 0.0387,
+      "episode_all_T": 0.0387
+     },
+     "pos<=0.0495_yaw<=0.2": {
+      "per_T": 0.0638,
+      "episode_all_T": 0.0638
+     },
+     "pos<=0.0495_yaw<=0.3": {
+      "per_T": 0.0678,
+      "episode_all_T": 0.0678
+     },
+     "pos<=0.0495_yaw<=0.5": {
+      "per_T": 0.0693,
+      "episode_all_T": 0.0693
+     }
+    },
+    "yaw_only_success_final_step_0.3_censored_as_fail": {
+     "per_T": 0.9365,
+     "episode_all_T": 0.9365
+    },
+    "pos_only_success_final_step": {
+     "pos<=0.0100": {
+      "per_T": 0.0035,
+      "episode_all_T": 0.0035
+     },
+     "pos<=0.0200": {
+      "per_T": 0.0118,
+      "episode_all_T": 0.0118
+     },
+     "pos<=0.0300": {
+      "per_T": 0.029,
+      "episode_all_T": 0.029
+     },
+     "pos<=0.0495": {
+      "per_T": 0.0715,
+      "episode_all_T": 0.0715
+     }
+    },
+    "legacy_successes_with_clamped_final_yaw": {
+     "count": 101,
+     "of_legacy_T_successes": 3847
+    },
+    "eef_xy_step_m": {
+     "mean": 0.0143,
+     "p95": 0.0841,
+     "max": 0.1598,
+     "path_len_per_episode_mean": 0.699
+    },
+    "initial_state_already_success_fullpose_0.02_0.3": 0.001,
+    "dlp_goal_yaw_probe": {
+     "method": "1-NN Chamfer on DLP goal particle xy, 1T, train/test episodes disjoint",
+     "n_train": 3200,
+     "n_test": 400,
+     "nn_goal_pos_err_m_median": 0.0175,
+     "nn_goal_yaw_err_rad_median": 0.9674,
+     "nn_goal_yaw_err_rad_mean": 1.1629,
+     "nn_frac_yaw_err_lt_0.3": 0.3275,
+     "control_nearest_true_position_yaw_err_rad_median": 1.6099,
+     "control_frac_lt_0.3": 0.1075,
+     "chance_frac_lt_0.3": 0.0955,
+     "chance_mean_rad": 1.5708
+    }
+   },
+   "2T": {
+    "path": "ecdiffuser-data/push_t/2T/panda_push_replay_buffer_dlp.pkl",
+    "keys": {
+     "info_goal_success_frac": [
+      [
+       2000
+      ],
+      "float64"
+     ],
+     "info_goals_reached": [
+      [
+       2000
+      ],
+      "float64"
+     ],
+     "goals": [
+      [
+       2000,
+       100,
+       40,
+       12
+      ],
+      "float32"
+     ],
+     "observations": [
+      [
+       2000,
+       100,
+       40,
+       12
+      ],
+      "float32"
+     ],
+     "state_observations": [
+      [
+       2000,
+       100,
+       3,
+       6
+      ],
+      "float32"
+     ],
+     "state_goals": [
+      [
+       2000,
+       100,
+       3,
+       6
+      ],
+      "float32"
+     ],
+     "actions": [
+      [
+       2000,
+       100,
+       3
+      ],
+      "float32"
+     ],
+     "rewards": [
+      [
+       2000,
+       100,
+       1
+      ],
+      "float32"
+     ],
+     "terminals": [
+      [
+       2000,
+       100,
+       1
+      ],
+      "int64"
+     ]
+    },
+    "n_episodes": 2000,
+    "horizon": 100,
+    "goal_constant_over_time": true,
+    "reward_reproduced_from_state_aa_z": {
+     "rewards[t]_vs_formula(state_obs[t+1])_max_abs_err": 0.0
+    },
+    "legacy_success_reproduced": {
+     "info_goal_success_frac_mean": 0.9457,
+     "info_goals_reached_mean": 0.919,
+     "agreement_legacy_ori_only_at_last_stored_state": 0.9995
+    },
+    "clamped_yaw_fraction": {
+     "all_T_steps": 0.0321,
+     "final_step_T": 0.0317,
+     "goal_T": 0.001,
+     "episodes_with_any_clamped_final_or_goal_T": 0.063
+    },
+    "goal_vs_initial": {
+     "yaw_err_rad": {
+      "n": 3996,
+      "mean": 1.5865,
+      "p5": 0.146,
+      "p25": 0.8006,
+      "p50": 1.5849,
+      "p75": 2.3834,
+      "p95": 2.9981
+     },
+     "frac_yaw_err_gt_0.3": 0.8994,
+     "uniform_independent_expectation_mean_rad": 1.5708,
+     "pos_err_m": {
+      "n": 4000,
+      "mean": 0.2348,
+      "p5": 0.0324,
+      "p25": 0.12,
+      "p50": 0.2648,
+      "p75": 0.3411,
+      "p95": 0.3931
+     },
+     "goal_yaw_rad": {
+      "n": 3996,
+      "mean": -0.0206,
+      "p5": -2.8284,
+      "p25": -1.5913,
+      "p50": -0.0283,
+      "p75": 1.5704,
+      "p95": 2.8208
+     },
+     "initial_yaw_rad": {
+      "n": 4000,
+      "mean": -0.0225,
+      "p5": -2.8296,
+      "p25": -1.5626,
+      "p50": -0.0343,
+      "p75": 1.5381,
+      "p95": 2.8052
+     }
+    },
+    "final_vs_goal": {
+     "yaw_err_rad": {
+      "n": 3871,
+      "mean": 0.1313,
+      "p5": 0.0081,
+      "p25": 0.0382,
+      "p50": 0.077,
+      "p75": 0.128,
+      "p95": 0.3
+     },
+     "pos_err_m": {
+      "n": 4000,
+      "mean": 0.2482,
+      "p5": 0.0448,
+      "p25": 0.1318,
+      "p50": 0.2665,
+      "p75": 0.3563,
+      "p95": 0.4275
+     }
+    },
+    "what_demos_do": {
+     "T_displacement_init_to_final_m": {
+      "n": 4000,
+      "mean": 0.0705,
+      "p5": 0.0,
+      "p25": 0.0219,
+      "p50": 0.0502,
+      "p75": 0.0911,
+      "p95": 0.2225
+     },
+     "frac_T_displaced_gt_1cm": 0.8642,
+     "T_net_rotation_rad": {
+      "n": 3873,
+      "mean": 1.5335,
+      "p5": 0.0,
+      "p25": 0.7239,
+      "p50": 1.5481,
+      "p75": 2.3632,
+      "p95": 2.9954
+     },
+     "frac_T_pos_err_reduced": 0.338,
+     "frac_T_yaw_err_reduced": 0.952,
+     "corr_final_pos_err_vs_initial_pos_err": 0.8612
+    },
+    "final_iou_with_goal": {
+     "n": 3871,
+     "mean": 0.0179,
+     "p5": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p95": 0.1154
+    },
+    "frac_T_final_iou_ge_0.8": 0.0003,
+    "fullpose_success_grid_final_step": {
+     "pos<=0.0100_yaw<=0.1": {
+      "per_T": 0.0022,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.2": {
+      "per_T": 0.003,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.3": {
+      "per_T": 0.003,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.5": {
+      "per_T": 0.003,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.1": {
+      "per_T": 0.0085,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.2": {
+      "per_T": 0.0107,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.3": {
+      "per_T": 0.011,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.5": {
+      "per_T": 0.011,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0300_yaw<=0.1": {
+      "per_T": 0.017,
+      "episode_all_T": 0.001
+     },
+     "pos<=0.0300_yaw<=0.2": {
+      "per_T": 0.0232,
+      "episode_all_T": 0.001
+     },
+     "pos<=0.0300_yaw<=0.3": {
+      "per_T": 0.0245,
+      "episode_all_T": 0.001
+     },
+     "pos<=0.0300_yaw<=0.5": {
+      "per_T": 0.0248,
+      "episode_all_T": 0.001
+     },
+     "pos<=0.0495_yaw<=0.1": {
+      "per_T": 0.0408,
+      "episode_all_T": 0.0025
+     },
+     "pos<=0.0495_yaw<=0.2": {
+      "per_T": 0.0575,
+      "episode_all_T": 0.004
+     },
+     "pos<=0.0495_yaw<=0.3": {
+      "per_T": 0.0602,
+      "episode_all_T": 0.005
+     },
+     "pos<=0.0495_yaw<=0.5": {
+      "per_T": 0.0605,
+      "episode_all_T": 0.005
+     }
+    },
+    "yaw_only_success_final_step_0.3_censored_as_fail": {
+     "per_T": 0.9193,
+     "episode_all_T": 0.8685
+    },
+    "pos_only_success_final_step": {
+     "pos<=0.0100": {
+      "per_T": 0.003,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200": {
+      "per_T": 0.0112,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0300": {
+      "per_T": 0.0262,
+      "episode_all_T": 0.001
+     },
+     "pos<=0.0495": {
+      "per_T": 0.0633,
+      "episode_all_T": 0.005
+     }
+    },
+    "legacy_successes_with_clamped_final_yaw": {
+     "count": 105,
+     "of_legacy_T_successes": 3784
+    },
+    "eef_xy_step_m": {
+     "mean": 0.014,
+     "p95": 0.0845,
+     "max": 0.1555,
+     "path_len_per_episode_mean": 1.386
+    },
+    "initial_state_already_success_fullpose_0.02_0.3": 0.0
+   },
+   "3T": {
+    "path": "ecdiffuser-data/push_t/3T/panda_push_replay_buffer_dlp.pkl",
+    "keys": {
+     "info_goal_success_frac": [
+      [
+       2000
+      ],
+      "float64"
+     ],
+     "info_goals_reached": [
+      [
+       2000
+      ],
+      "float64"
+     ],
+     "goals": [
+      [
+       2000,
+       150,
+       40,
+       12
+      ],
+      "float32"
+     ],
+     "observations": [
+      [
+       2000,
+       150,
+       40,
+       12
+      ],
+      "float32"
+     ],
+     "state_observations": [
+      [
+       2000,
+       150,
+       4,
+       7
+      ],
+      "float32"
+     ],
+     "state_goals": [
+      [
+       2000,
+       150,
+       4,
+       7
+      ],
+      "float32"
+     ],
+     "actions": [
+      [
+       2000,
+       150,
+       3
+      ],
+      "float32"
+     ],
+     "rewards": [
+      [
+       2000,
+       150,
+       1
+      ],
+      "float32"
+     ],
+     "terminals": [
+      [
+       2000,
+       150,
+       1
+      ],
+      "int64"
+     ]
+    },
+    "n_episodes": 2000,
+    "horizon": 150,
+    "goal_constant_over_time": true,
+    "reward_reproduced_from_state_aa_z": {
+     "rewards[t]_vs_formula(state_obs[t+1])_max_abs_err": 0.0
+    },
+    "legacy_success_reproduced": {
+     "info_goal_success_frac_mean": 0.8853,
+     "info_goals_reached_mean": 0.77,
+     "agreement_legacy_ori_only_at_last_stored_state": 1.0
+    },
+    "clamped_yaw_fraction": {
+     "all_T_steps": 0.0491,
+     "final_step_T": 0.05,
+     "goal_T": 0.0013,
+     "episodes_with_any_clamped_final_or_goal_T": 0.1435
+    },
+    "goal_vs_initial": {
+     "yaw_err_rad": {
+      "n": 5992,
+      "mean": 1.5745,
+      "p5": 0.1658,
+      "p25": 0.77,
+      "p50": 1.5808,
+      "p75": 2.3555,
+      "p95": 2.9824
+     },
+     "frac_yaw_err_gt_0.3": 0.9097,
+     "uniform_independent_expectation_mean_rad": 1.5708,
+     "pos_err_m": {
+      "n": 6000,
+      "mean": 0.2322,
+      "p5": 0.0349,
+      "p25": 0.1181,
+      "p50": 0.2553,
+      "p75": 0.3399,
+      "p95": 0.3933
+     },
+     "goal_yaw_rad": {
+      "n": 5992,
+      "mean": -0.0224,
+      "p5": -2.8707,
+      "p25": -1.6034,
+      "p50": -0.0581,
+      "p75": 1.5526,
+      "p95": 2.792
+     },
+     "initial_yaw_rad": {
+      "n": 6000,
+      "mean": -0.0121,
+      "p5": -2.8476,
+      "p25": -1.6009,
+      "p50": -0.0139,
+      "p75": 1.5848,
+      "p95": 2.8473
+     }
+    },
+    "final_vs_goal": {
+     "yaw_err_rad": {
+      "n": 5694,
+      "mean": 0.1797,
+      "p5": 0.0093,
+      "p25": 0.0462,
+      "p50": 0.0964,
+      "p75": 0.1599,
+      "p95": 0.6392
+     },
+     "pos_err_m": {
+      "n": 6000,
+      "mean": 0.2382,
+      "p5": 0.0358,
+      "p25": 0.1201,
+      "p50": 0.2501,
+      "p75": 0.3478,
+      "p95": 0.4273
+     }
+    },
+    "what_demos_do": {
+     "T_displacement_init_to_final_m": {
+      "n": 6000,
+      "mean": 0.0731,
+      "p5": 0.0,
+      "p25": 0.0242,
+      "p50": 0.0553,
+      "p75": 0.0976,
+      "p95": 0.2161
+     },
+     "frac_T_displaced_gt_1cm": 0.861,
+     "T_net_rotation_rad": {
+      "n": 5700,
+      "mean": 1.5014,
+      "p5": 0.0,
+      "p25": 0.66,
+      "p50": 1.5237,
+      "p75": 2.3269,
+      "p95": 2.9652
+     },
+     "frac_T_pos_err_reduced": 0.3885,
+     "frac_T_yaw_err_reduced": 0.9375,
+     "corr_final_pos_err_vs_initial_pos_err": 0.86
+    },
+    "final_iou_with_goal": {
+     "n": 5694,
+     "mean": 0.0239,
+     "p5": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p95": 0.16
+    },
+    "frac_T_final_iou_ge_0.8": 0.0,
+    "fullpose_success_grid_final_step": {
+     "pos<=0.0100_yaw<=0.1": {
+      "per_T": 0.0022,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.2": {
+      "per_T": 0.0035,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.3": {
+      "per_T": 0.0035,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0100_yaw<=0.5": {
+      "per_T": 0.0037,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.1": {
+      "per_T": 0.01,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.2": {
+      "per_T": 0.0157,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.3": {
+      "per_T": 0.0158,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200_yaw<=0.5": {
+      "per_T": 0.016,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0300_yaw<=0.1": {
+      "per_T": 0.022,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0300_yaw<=0.2": {
+      "per_T": 0.0328,
+      "episode_all_T": 0.0005
+     },
+     "pos<=0.0300_yaw<=0.3": {
+      "per_T": 0.0338,
+      "episode_all_T": 0.0005
+     },
+     "pos<=0.0300_yaw<=0.5": {
+      "per_T": 0.0347,
+      "episode_all_T": 0.0005
+     },
+     "pos<=0.0495_yaw<=0.1": {
+      "per_T": 0.0472,
+      "episode_all_T": 0.0015
+     },
+     "pos<=0.0495_yaw<=0.2": {
+      "per_T": 0.0733,
+      "episode_all_T": 0.004
+     },
+     "pos<=0.0495_yaw<=0.3": {
+      "per_T": 0.077,
+      "episode_all_T": 0.004
+     },
+     "pos<=0.0495_yaw<=0.5": {
+      "per_T": 0.0787,
+      "episode_all_T": 0.004
+     }
+    },
+    "yaw_only_success_final_step_0.3_censored_as_fail": {
+     "per_T": 0.858,
+     "episode_all_T": 0.709
+    },
+    "pos_only_success_final_step": {
+     "pos<=0.0100": {
+      "per_T": 0.0038,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0200": {
+      "per_T": 0.017,
+      "episode_all_T": 0.0
+     },
+     "pos<=0.0300": {
+      "per_T": 0.037,
+      "episode_all_T": 0.0005
+     },
+     "pos<=0.0495": {
+      "per_T": 0.085,
+      "episode_all_T": 0.004
+     }
+    },
+    "legacy_successes_with_clamped_final_yaw": {
+     "count": 158,
+     "of_legacy_T_successes": 5312
+    },
+    "eef_xy_step_m": {
+     "mean": 0.0136,
+     "p95": 0.0817,
+     "max": 0.1571,
+     "path_len_per_episode_mean": 2.021
+    },
+    "initial_state_already_success_fullpose_0.02_0.3": 0.0
+   }
+  }
+ }
+}
