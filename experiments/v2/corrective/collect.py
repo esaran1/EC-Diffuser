@@ -23,12 +23,13 @@ from noise import batch_noise, set_key, episode_colors  # noqa: E402
 from isaacgym import gymapi  # noqa: E402
 from sub_eval import install_precision, monitored, sha256, DATASET, SUCCESS_THRESH  # noqa: E402
 from teacher import Teacher, trigger, PHASES  # noqa: E402
+from teacher_short import ShortTeacher  # noqa: E402
 
 MAX_SEG, COOLDOWN = 30, 5
 OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
 
 
-def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher):
+def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full"):
     nE = env.num_envs; keys = ep["keys"]; n_ep = len(ep["init"]); n_obj = env.env.num_objects
     H, T = args.horizon, env.horizon
     rec = {k: [] for k in ("obs", "goal", "act", "mode", "phase", "seg", "ee", "cubes")}
@@ -71,16 +72,22 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher):
                         seg_id[i] = len(segs)
                         segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
                                          goals=gp[i].tolist(), acted=bool(use_teacher)))
-                        teach[i] = Teacher(j) if use_teacher else "observe"
+                        teach[i] = (ShortTeacher(j) if kind == "short" else Teacher(j)) if use_teacher else "observe"
                 if teach[i] is not None:
                     sg = segs[seg_id[i]]
                     if use_teacher:
                         at, ph = teach[i].act(ee, cubes, gp[i].astype(np.float64))
                     else:
                         at, ph = None, None
-                    over = t - sg["t0"] >= MAX_SEG or ph in ("DONE", "INFEASIBLE")
+                    if kind == "short" and use_teacher:
+                        over = at is None
+                    else:
+                        over = t - sg["t0"] >= (MAX_SEG if kind == "full" else 15) or ph in ("DONE", "INFEASIBLE")
                     if over:
-                        sg.update(t1=t, end_phase=ph or "OBSERVE_END", cubes1=cubes.tolist()); teach[i] = None; cool[i] = COOLDOWN
+                        sg.update(t1=t, end_phase=ph or "OBSERVE_END", cubes1=cubes.tolist()); cool[i] = COOLDOWN
+                        if kind == "short" and use_teacher:
+                            sg.update(status=teach[i].status, t_reach=teach[i].t_reach, n_push=teach[i].n_push)
+                        teach[i] = None
                     elif use_teacher:
                         a[i] = at; mode_a[bs + i, t] = 1; ph_a[bs + i, t] = PHASES.index(ph); seg_a[bs + i, t] = seg_id[i]
                     else:
@@ -105,6 +112,7 @@ def main():
     ap.add_argument("--sets", required=True); ap.add_argument("--seeds", required=True)
     ap.add_argument("--teacher", choices=("on", "off"), required=True); ap.add_argument("--R", type=int, default=1)
     ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
+    ap.add_argument("--kind", choices=("full", "short"), default="full")
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     os.chdir(ROOT)
     args = Args(); utils.set_global_device(args.device); args.num_entity = 3; args.num_envs = 16
@@ -121,10 +129,10 @@ def main():
             pickle.dump(record_episode_set(env, cli.n, seed=seed), open(fn, "wb"))
         ep = pickle.load(open(fn, "rb"))
         t0 = time.time()
-        res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on"))
+        res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on", cli.kind))
         meta = dict(unit=unit, set=name, set_seed=seed, set_sha256=ep["sha256"], teacher=cli.teacher, R=cli.R, nfe=4, precision="fp16",
                     ckpt="canon/seed42@400000", ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push/canon/seed42/state_400000.pt"))),
-                    max_seg=MAX_SEG, cooldown=COOLDOWN, wall_s=time.time() - t0, **val)
+                    max_seg=MAX_SEG if cli.kind == "full" else 15, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
         if res is not None:
             out, segs = res
             np.savez_compressed(os.path.join(OUT, unit + ".npz"), **out)

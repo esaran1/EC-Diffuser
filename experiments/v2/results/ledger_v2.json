@@ -2,7 +2,7 @@
  "program": "looped_ecdiffuser_v2",
  "metric": "rendered_goal_v3",
  "stats": "paired McNemar + 90% bootstrap CI",
- "gpu_h_spent": 16.29,
+ "gpu_h_spent": 16.441,
  "gpu_h_cap": 20.0,
  "A_state_first": {
   "offline_act0_l1_heldout": {
@@ -1603,7 +1603,7 @@
  },
  "attention_program_gpu_h": {
   "spent_at_start": 6.3081,
-  "spent_now": 16.29,
+  "spent_now": 16.441,
   "split_from_lease_logs": {
    "train": 4.33,
    "eval": 4.17,
@@ -3114,7 +3114,7 @@
    "cost_gpu_h": {
     "per_seed_screen": 2.0,
     "three_seed_confirmation_incl_s44_control": 7.5,
-    "remaining": 3.71
+    "remaining": 3.56
    }
   }
  },
@@ -3342,5 +3342,58 @@
   "cpu_tests": "experiments/v2/corrective/test_teacher.py (kinematic push model) 5/5",
   "decision": "GATE FAILED for v1 and v2 (local correction 57%) despite 0% escapes vs 23% policy-only -> no corrective collection/training (pre-registered stop)",
   "gpu_h": 0.2284
+ },
+ "S7_short_corrective_teacher": {
+  "hypothesis": "NEW (not a relaxation of S6): shortened intervention = teacher v1 disengage -> reach push contact behind the unsolved cube -> <=3 push steps -> hand back to EC-Diffuser",
+  "gates_fixed_before_results": "G1 reach within 12 steps >= 70% of ALL triggered states; G2 escape in segment <= 5%; G3 harm <= 10%; G4 hybrid episode success > policy-only (paired, same 192 episodes)",
+  "scenario_sets": "V4,V5 (seeds 20272004-5), fresh",
+  "result": {
+   "n_segments": 42,
+   "episodes_with_trigger": 31,
+   "status_counts": {
+    "pushed": 18,
+    "no_reach": 10,
+    "null": 1,
+    "solved": 6,
+    "infeasible": 4,
+    "timeout": 3
+   },
+   "infeasible_frac": 0.09523809523809523,
+   "reach_within_12": 0.6428571428571429,
+   "t_reach_median": 7.0,
+   "escape_in_segment": 0.023809523809523808,
+   "escape_target_by_episode_end": 0.047619047619047616,
+   "harm": 0.0,
+   "goal_gain_median_m": 0.04414811579538938,
+   "hybrid_vs_policy_only": {
+    "sA": 0.96875,
+    "sB": 0.890625,
+    "d_pp": 7.8125,
+    "ci90": [
+     3.6458333333333335,
+     11.979166666666668
+    ],
+    "disc": [
+     20,
+     5
+    ],
+    "p": 0.004077315330505371,
+    "n": 192
+   },
+   "episode_off_table_rate": {
+    "hybrid": 0.005208333333333333,
+    "policy_only": 0.078125
+   },
+   "gates": {
+    "G1_reach_ge_70": false,
+    "G2_escape_le_5": true,
+    "G3_harm_le_10": true,
+    "G4_hybrid_gt_policy": true,
+    "PASS": false
+   }
+  },
+  "offline_gate_baselines": null,
+  "decision": "G1 FAILED (64.3% < 70%; 71% of feasible) -> STOP before collection/training as instructed; G2-G4 passed (hybrid +7.8 pp is the privileged teacher rescuing, NOT a learned EC-Diffuser improvement)",
+  "gpu_h": 0.1511
  }
 }

@@ -34,6 +34,9 @@ class SequenceDataset(torch.utils.data.Dataset):
             fields._count = 1
         fields.finalize()
         self.successful_episode_idxes = fields.successful_episode_idxes
+        # optional per-episode last window start (corrective segments: windows start only at teacher steps);
+        # absent from every original buffer -> indices unchanged
+        self._max_start = np.asarray(fields._dict['max_start']).astype(int) if 'max_start' in fields._dict else None
         if normalizer_dataset_path:
             # fit the normaliser on a reference dataset (e.g. the original demonstrations when training on an
             # augmented buffer) so normalisation matches the canonical model / evaluator exactly
@@ -119,8 +122,11 @@ class GoalDataset(SequenceDataset):
             each index maps to a datapoint
         '''
         indices = []
+        ms = getattr(self, '_max_start', None)
         for i, path_length in enumerate(path_lengths):
             max_start = path_length - 1
+            if ms is not None and ms[i] >= 0:
+                max_start = min(max_start, int(ms[i]) + 1)
             for start in range(max_start):
                 end = start + horizon
                 indices.append((i, start, end))

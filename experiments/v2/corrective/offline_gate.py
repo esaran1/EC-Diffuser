@@ -39,7 +39,7 @@ def sample(obs, goal):
 
 # held-out policy states
 S = []
-for tag, sets, mode in (("val", ("V0", "V1"), "off"), ("val", ("V0", "V1"), "on"), ("val2", ("V2", "V3"), "on")):
+for tag, sets, mode in (("val", ("V0", "V1"), "off"), ("val", ("V0", "V1"), "on"), ("val2", ("V2", "V3"), "on"), ("sval", ("V4", "V5"), "on"), ("sval", ("V4", "V5"), "off")):
     for s in sets:
         p = os.path.join(OUT, "%s_%s_teacher%s_R1.npz" % (tag, s, mode))
         if not os.path.exists(p):

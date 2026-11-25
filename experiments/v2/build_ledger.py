@@ -170,5 +170,17 @@ if tv:
         decision="GATE FAILED for v1 and v2 (local correction 57%) despite 0% escapes vs 23% policy-only -> no corrective "
                  "collection/training (pre-registered stop)",
         gpu_h=round(16.2903 - 16.0619, 4))
+sv = _ld("short_validation.json")
+if sv:
+    L["S7_short_corrective_teacher"] = dict(
+        hypothesis="NEW (not a relaxation of S6): shortened intervention = teacher v1 disengage -> reach push contact "
+                   "behind the unsolved cube -> <=3 push steps -> hand back to EC-Diffuser",
+        gates_fixed_before_results="G1 reach within 12 steps >= 70% of ALL triggered states; G2 escape in segment <= 5%; "
+                                   "G3 harm <= 10%; G4 hybrid episode success > policy-only (paired, same 192 episodes)",
+        scenario_sets="V4,V5 (seeds 20272004-5), fresh", result={k: v for k, v in sv.items() if k != "segments"},
+        offline_gate_baselines=_ld("offline_gate.json"),
+        decision="G1 FAILED (64.3% < 70%; 71% of feasible) -> STOP before collection/training as instructed; G2-G4 passed "
+                 "(hybrid +7.8 pp is the privileged teacher rescuing, NOT a learned EC-Diffuser improvement)",
+        gpu_h=round(16.4414 - 16.2903, 4))
 json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
 print("wrote results/ledger_v2.json")
