@@ -3392,7 +3392,30 @@
     "PASS": false
    }
   },
-  "offline_gate_baselines": null,
+  "offline_gate_baselines": {
+   "canonical_s42_400k": {
+    "model": "flow:400000",
+    "n_policy_ws_states": 2287,
+    "n_policy_ws_edge_states": 466,
+    "pol_ws_all_p_into": 0.43616090948841274,
+    "pol_ws_edge_p_into": 0.40772532188841204,
+    "pol_ws_all_teacher_cos": -0.333028866812818,
+    "pol_ws_edge_teacher_cos": -0.36118728056086996,
+    "expert_ws_p_into": 0.05810546875,
+    "expert_cs_p_into": 0.5224609375
+   },
+   "ctl10k": {
+    "model": "uwm_ctl_ext:final",
+    "n_policy_ws_states": 2287,
+    "n_policy_ws_edge_states": 466,
+    "pol_ws_all_p_into": 0.4429383471797114,
+    "pol_ws_edge_p_into": 0.4157725321888412,
+    "pol_ws_all_teacher_cos": -0.3421174987084364,
+    "pol_ws_edge_teacher_cos": -0.3736699771157092,
+    "expert_ws_p_into": 0.06103515625,
+    "expert_cs_p_into": 0.52685546875
+   }
+  },
   "decision": "G1 FAILED (64.3% < 70%; 71% of feasible) -> STOP before collection/training as instructed; G2-G4 passed (hybrid +7.8 pp is the privileged teacher rescuing, NOT a learned EC-Diffuser improvement)",
   "gpu_h": 0.1511
  }
