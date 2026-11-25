@@ -1,0 +1,14 @@
+{
+ "expert": {
+  "n_wrong_side_pushes": 1136,
+  "p_next_push_also_wrong_side": 0.1056338028169014,
+  "next_ee_move_away_from_cube_cos_mean": -0.25793592457869885,
+  "p_cube_pushed_again_immediately": 0.3265845070422535
+ },
+ "policy_s42": {
+  "n_wrong_side_pushes": 985,
+  "p_next_push_also_wrong_side": 0.31573604060913707,
+  "next_ee_move_away_from_cube_cos_mean": -0.353814104664555,
+  "p_cube_pushed_again_immediately": 0.5593908629441624
+ }
+}

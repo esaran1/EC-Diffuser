@@ -2,7 +2,7 @@
  "program": "looped_ecdiffuser_v2",
  "metric": "rendered_goal_v3",
  "stats": "paired McNemar + 90% bootstrap CI",
- "gpu_h_spent": 14.823,
+ "gpu_h_spent": 16.062,
  "gpu_h_cap": 20.0,
  "A_state_first": {
   "offline_act0_l1_heldout": {
@@ -1603,12 +1603,1519 @@
  },
  "attention_program_gpu_h": {
   "spent_at_start": 6.3081,
-  "spent_now": 14.823,
+  "spent_now": 16.062,
   "split_from_lease_logs": {
    "train": 4.33,
    "eval": 4.17,
    "latency": 0.01
   },
   "note": "train includes 0.27 GPU-h of the ctl_s43 leg lost to the disk-full crash"
+ },
+ "S5_failure_driven_control": {
+  "action_semantics": "policy a (3, unnormalised) -> env clamp [-1,1] -> OSC dpos = 0.125 m * a (per axis) relative to the CURRENT measured EE, re-anchored each control step (no accumulation); z pinned by table limits to a 1.5 cm band; 1 control step = 1/3 s = 20 physics substeps (60 Hz), OSC kp 150",
+  "determinism": {
+   "finding": "first non-matching quantity is the rendered GOAL physical state (median 0.6 mm, max 5-8 mm between runs; GPU PhysX nondeterminism during goal construction). In the 5/96 episodes whose rendered goal was bitwise equal, the step-0 action was bitwise equal -> render/DLP/keyed noise/network deterministic given the sim state.",
+   "outcome_flip_rate_same_noise": {
+    "probe_vs_canonical": "51/288",
+    "plain_rerun_vs_canonical_E0": "11/96"
+   },
+   "outcome_flip_rate_R1_vs_R2_s42": 0.163,
+   "consequence": "episode pairing (scenario, goal, noise keys) is intact; physics jitter alone flips ~12-18% of outcomes, so 'fails under one noise draw, succeeds under another' is NOT evidence of noise-specific bad samples",
+   "real_model_cpu_check": "candidate 0 of a K=8 batch == K=1 sample to 5.9e-6 (fp32), candidates differ, keyed noise order-invariant"
+  },
+  "data_audit": {
+   "n_episodes": 2000,
+   "horizon": 100,
+   "info_goal_success_frac_mean": 0.988,
+   "demo_final_all_cubes_within_4cm": 0.975,
+   "action_cmd_m_quantiles_all": [
+    0.0027,
+    0.0954,
+    0.1393
+   ],
+   "action_cmd_m_quantiles_first30": [
+    0.0671,
+    0.1273,
+    0.1511
+   ],
+   "action_cmd_m_quantiles_last20": [
+    0.001,
+    0.0039,
+    0.03
+   ],
+   "frac_steps_any_cube_jump_ge4cm": 0.08074242424242424,
+   "frac_episodes_with_cube_jump_ge4cm": 1.0,
+   "cube_step_disp_quantiles_when_moving": [
+    0.0356,
+    0.0961,
+    0.1194,
+    0.1361
+   ],
+   "frac_states_t_ge20_any_cube_gt15cm_from_goal": 0.00766875,
+   "frac_episodes_any_cube_gt15cm_after_t20": 0.0835,
+   "frac_states_any_cube_off_table": 0.00177,
+   "frac_episodes_any_cube_off_table": 0.003,
+   "frac_episodes_with_knock_away_ge4cm": 0.1235,
+   "frac_knocked_episodes_ending_solved": 0.9635627530364372,
+   "n_knocked_episodes": 247,
+   "init_max_dist_quantiles": [
+    0.2781,
+    0.3609,
+    0.416
+   ]
+  },
+  "expert_recovery": {
+   "source": "expert_demos_3C",
+   "n_episodes": 2000,
+   "episode_success": 0.975,
+   "dist_bins_m": [
+    0.04,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    1.0
+   ],
+   "t_bins": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "P_cube_solved_given_dist_t": [
+    [
+     0.974,
+     0.878,
+     0.253,
+     0.039,
+     0.008
+    ],
+    [
+     0.985,
+     0.884,
+     0.039,
+     0.0,
+     0.0
+    ],
+    [
+     0.986,
+     0.752,
+     0.033,
+     0.0,
+     0.0
+    ],
+    [
+     0.991,
+     0.872,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.984,
+     0.656,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "n_given_dist_t": [
+    [
+     27059,
+     9024,
+     1500,
+     1185,
+     1149
+    ],
+    [
+     14658,
+     1201,
+     127,
+     121,
+     120
+    ],
+    [
+     11663,
+     484,
+     122,
+     100,
+     100
+    ],
+    [
+     17835,
+     289,
+     40,
+     40,
+     40
+    ],
+    [
+     6914,
+     125,
+     40,
+     40,
+     40
+    ]
+   ],
+   "near_edge_cube_episodes": 60,
+   "near_edge_cube_solved": 0.8333333333333334,
+   "n_adverse_events": 352,
+   "adverse": {
+    "d_after_quantiles": [
+     0.092,
+     0.14,
+     0.211,
+     0.297
+    ],
+    "jump_quantiles": [
+     0.045,
+     0.053,
+     0.064,
+     0.079
+    ],
+    "t_quantiles": [
+     7.0,
+     10.0,
+     14.0
+    ],
+    "frac_recovered": 0.9772727272727273,
+    "frac_cube_ok_end": 0.9715909090909091,
+    "steps_to_recover_median": 9.0,
+    "ee_toward_pushpt_cos5_median": 0.31623666850206467,
+    "ee_reaches_cube_within5": 0.8607954545454546,
+    "progress_10_median": 0.08803079471513932,
+    "by_d_after": [
+     {
+      "d_bin": [
+       0.04,
+       0.1
+      ],
+      "n": 111,
+      "cube_ok_end": 0.963963963963964
+     },
+     {
+      "d_bin": [
+       0.1,
+       0.15
+      ],
+      "n": 84,
+      "cube_ok_end": 1.0
+     },
+     {
+      "d_bin": [
+       0.15,
+       0.2
+      ],
+      "n": 59,
+      "cube_ok_end": 1.0
+     },
+     {
+      "d_bin": [
+       0.2,
+       0.3
+      ],
+      "n": 63,
+      "cube_ok_end": 1.0
+     },
+     {
+      "d_bin": [
+       0.3,
+       1.0
+      ],
+      "n": 32,
+      "cube_ok_end": 0.90625
+     }
+    ]
+   }
+  },
+  "expert_contact": {
+   "n_pushes": 25353,
+   "frac_pushes_from_goal_side": 0.041336331006192564,
+   "frac_pushes_away_from_goal": 0.0718652624935905,
+   "frac_episodes_with_wrong_side_push": 0.3695,
+   "frac_episodes_cube_within_5cm_of_edge": 0.092,
+   "frac_episodes_cube_off_table": 0.003,
+   "policy_reference": {
+    "successful_pushes_goal_side": 0.067,
+    "escape_sequence_goal_side": 0.36,
+    "note": "probe R1+R2, s42"
+   },
+   "wrong_side_run_length_hist": [
+    849,
+    61,
+    20,
+    3,
+    1
+   ]
+  },
+  "probe_R1_ejection": {
+   "ckpt": "s42_400k",
+   "sets": [
+    "E0",
+    "E1s",
+    "E2s"
+   ],
+   "n_episodes": 288,
+   "n_fail": 32,
+   "reproduces_canonical": {
+    "E0": {
+     "success_identical": false,
+     "actions_identical": false,
+     "max_abs_action_diff": 1.9817280769348145
+    },
+    "E1s": {
+     "success_identical": false,
+     "actions_identical": false,
+     "max_abs_action_diff": 1.92816162109375
+    },
+    "E2s": {
+     "success_identical": false,
+     "actions_identical": false,
+     "max_abs_action_diff": 2.0
+    }
+   },
+   "thresholds_m": {
+    "jump": 0.04,
+    "push": 0.005
+   },
+   "command_vs_execution": {
+    "exe_over_cmd_quantiles_for_cmd_gt_2cm": [
+     0.6398,
+     0.8635,
+     0.9281,
+     1.0509
+    ],
+    "corr_cmd_exe": 0.9456261055464057,
+    "cmd_quantiles_success_eps": [
+     0.0009,
+     0.0043,
+     0.0968,
+     0.1361
+    ],
+    "cmd_quantiles_fail_eps": [
+     0.0034,
+     0.0501,
+     0.1111,
+     0.137
+    ],
+    "exe_quantiles_success_eps": [
+     0.0008,
+     0.0038,
+     0.0815,
+     0.1173
+    ],
+    "exe_quantiles_fail_eps": [
+     0.0016,
+     0.0355,
+     0.0895,
+     0.1174
+    ],
+    "cmd_quantiles_success_early_near_cube": [
+     0.0141,
+     0.0725,
+     0.126,
+     0.1465
+    ]
+   },
+   "JUMP_all": {
+    "n": 2911,
+    "disp": [
+     0.0455,
+     0.0697,
+     0.1025,
+     0.1209
+    ],
+    "cmd": [
+     0.069,
+     0.1101,
+     0.1347,
+     0.1516
+    ],
+    "cmd_prev": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "tgt": [
+     0.0688,
+     0.1101,
+     0.1347,
+     0.1515
+    ],
+    "exe": [
+     0.0563,
+     0.0909,
+     0.1146,
+     0.1307
+    ],
+    "ee_peak_v": [
+     0.2817,
+     0.4465,
+     0.5663,
+     0.6553
+    ],
+    "cube_peak_v": [
+     0.2732,
+     0.4331,
+     0.5882,
+     0.7544
+    ],
+    "ee_cube_dist0": [
+     0.0302,
+     0.0397,
+     0.0648,
+     0.1045
+    ],
+    "cos_ee_cube": [
+     0.9313,
+     0.991,
+     0.9998,
+     1.0
+    ],
+    "goal_gain": [
+     -0.0135,
+     0.052,
+     0.0935,
+     0.1129
+    ],
+    "cube_z_end": [
+     1.0425,
+     1.0457,
+     1.0483,
+     1.0515
+    ]
+   },
+   "JUMP_in_fail_eps": {
+    "n": 492,
+    "disp": [
+     0.0447,
+     0.0627,
+     0.0963,
+     0.1171
+    ],
+    "cmd": [
+     0.0589,
+     0.0998,
+     0.1299,
+     0.1462
+    ],
+    "cmd_prev": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "tgt": [
+     0.0587,
+     0.0993,
+     0.1299,
+     0.1462
+    ],
+    "exe": [
+     0.0468,
+     0.079,
+     0.1097,
+     0.1265
+    ],
+    "ee_peak_v": [
+     0.238,
+     0.3872,
+     0.545,
+     0.6262
+    ],
+    "cube_peak_v": [
+     0.2316,
+     0.3953,
+     0.5697,
+     0.8718
+    ],
+    "ee_cube_dist0": [
+     0.0307,
+     0.0404,
+     0.0717,
+     0.1223
+    ],
+    "cos_ee_cube": [
+     0.8867,
+     0.9872,
+     0.9997,
+     1.0
+    ],
+    "goal_gain": [
+     -0.0541,
+     0.0327,
+     0.0841,
+     0.1082
+    ],
+    "cube_z_end": [
+     0.8864,
+     1.0449,
+     1.0479,
+     1.0501
+    ]
+   },
+   "JUMP_in_success_eps": {
+    "n": 2419,
+    "disp": [
+     0.0457,
+     0.0713,
+     0.1034,
+     0.121
+    ],
+    "cmd": [
+     0.0716,
+     0.1122,
+     0.1353,
+     0.1524
+    ],
+    "cmd_prev": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "tgt": [
+     0.0716,
+     0.1122,
+     0.1353,
+     0.1524
+    ],
+    "exe": [
+     0.0587,
+     0.0926,
+     0.1155,
+     0.131
+    ],
+    "ee_peak_v": [
+     0.2933,
+     0.4548,
+     0.5687,
+     0.6571
+    ],
+    "cube_peak_v": [
+     0.2867,
+     0.4416,
+     0.5916,
+     0.7461
+    ],
+    "ee_cube_dist0": [
+     0.0302,
+     0.0396,
+     0.0633,
+     0.1003
+    ],
+    "cos_ee_cube": [
+     0.9374,
+     0.9914,
+     0.9999,
+     1.0
+    ],
+    "goal_gain": [
+     0.0087,
+     0.0558,
+     0.095,
+     0.1132
+    ],
+    "cube_z_end": [
+     1.0425,
+     1.0458,
+     1.0484,
+     1.0515
+    ]
+   },
+   "PUSH_in_success_eps": {
+    "n": 3088,
+    "disp": [
+     0.0063,
+     0.0164,
+     0.0333,
+     0.0393
+    ],
+    "cmd": [
+     0.0282,
+     0.0615,
+     0.1112,
+     0.1364
+    ],
+    "cmd_prev": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "tgt": [
+     0.0282,
+     0.0615,
+     0.1112,
+     0.1364
+    ],
+    "exe": [
+     0.0217,
+     0.0495,
+     0.0936,
+     0.1168
+    ],
+    "ee_peak_v": [
+     0.1129,
+     0.2479,
+     0.472,
+     0.5911
+    ],
+    "cube_peak_v": [
+     0.0852,
+     0.1779,
+     0.3111,
+     0.4888
+    ],
+    "ee_cube_dist0": [
+     0.031,
+     0.0413,
+     0.0797,
+     0.1389
+    ],
+    "cos_ee_cube": [
+     0.6975,
+     0.9307,
+     0.9944,
+     1.0
+    ],
+    "goal_gain": [
+     -0.0133,
+     0.0028,
+     0.0217,
+     0.0358
+    ],
+    "cube_z_end": [
+     1.0425,
+     1.0429,
+     1.0477,
+     1.0516
+    ]
+   },
+   "PUSH_in_fail_eps": {
+    "n": 705,
+    "disp": [
+     0.0067,
+     0.017,
+     0.0328,
+     0.0387
+    ],
+    "cmd": [
+     0.0362,
+     0.0672,
+     0.112,
+     0.1345
+    ],
+    "cmd_prev": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "tgt": [
+     0.0362,
+     0.0669,
+     0.1113,
+     0.134
+    ],
+    "exe": [
+     0.0211,
+     0.0501,
+     0.0891,
+     0.1139
+    ],
+    "ee_peak_v": [
+     0.1109,
+     0.2561,
+     0.4413,
+     0.5924
+    ],
+    "cube_peak_v": [
+     0.0976,
+     0.1784,
+     0.321,
+     0.4914
+    ],
+    "ee_cube_dist0": [
+     0.0307,
+     0.0431,
+     0.087,
+     0.1533
+    ],
+    "cos_ee_cube": [
+     0.6858,
+     0.9412,
+     0.9974,
+     0.9999
+    ],
+    "goal_gain": [
+     -0.0208,
+     -0.0041,
+     0.0187,
+     0.0322
+    ],
+    "cube_z_end": [
+     1.0425,
+     1.043,
+     1.0483,
+     1.0547
+    ]
+   },
+   "P_jump_given_cmd_bin_among_cube_moving_steps": [
+    {
+     "cmd_bin_m": [
+      0,
+      0.03
+     ],
+     "n": 390,
+     "p_jump": 0.007692307692307693
+    },
+    {
+     "cmd_bin_m": [
+      0.03,
+      0.06
+     ],
+     "n": 1507,
+     "p_jump": 0.08759124087591241
+    },
+    {
+     "cmd_bin_m": [
+      0.06,
+      0.09
+     ],
+     "n": 1864,
+     "p_jump": 0.3776824034334764
+    },
+    {
+     "cmd_bin_m": [
+      0.09,
+      0.125
+     ],
+     "n": 2041,
+     "p_jump": 0.6506614404703577
+    },
+    {
+     "cmd_bin_m": [
+      0.125,
+      0.2
+     ],
+     "n": 902,
+     "p_jump": 0.8248337028824834
+    }
+   ],
+   "episodes": {
+    "fail_with_jump": 1.0,
+    "success_with_jump": 1.0,
+    "fail_first_jump_t_quantiles": [
+     1.75,
+     2.0,
+     3.0
+    ],
+    "fail_cube_off_table_end": 0.78125,
+    "success_cube_off_table_end": 0.0
+   }
+  },
+  "cap_discrimination": {
+   "cap_discrimination": {
+    "0.06": {
+     "frac_successful_contact_pushes_capped": 0.669,
+     "frac_escape_pushes_capped": 0.767,
+     "frac_escape_sequence_steps_capped": 0.692
+    },
+    "0.08": {
+     "frac_successful_contact_pushes_capped": 0.481,
+     "frac_escape_pushes_capped": 0.4,
+     "frac_escape_sequence_steps_capped": 0.375
+    },
+    "0.1": {
+     "frac_successful_contact_pushes_capped": 0.339,
+     "frac_escape_pushes_capped": 0.2,
+     "frac_escape_sequence_steps_capped": 0.183
+    }
+   },
+   "n_successful_contact_pushes": 4436,
+   "n_escape": 30
+  },
+  "matched_pairs": {
+   "n_matched": 43,
+   "n_escape_events": 54,
+   "mean_fail_wrong_side_pushes": 2.6744186046511627,
+   "mean_succ_wrong_side_pushes": 0.7209302325581395,
+   "mean_fail_away_pushes": 3.744186046511628,
+   "mean_succ_away_pushes": 1.069767441860465,
+   "frac_succ_run_no_wrong_side_push": 0.46511627906976744,
+   "succ_min_edge_d_median": 0.08708887100219725,
+   "onset_fail_quantiles": [
+    7.75,
+    14.0,
+    19.0
+   ],
+   "t_escape_quantiles": [
+    13.5,
+    19.0,
+    31.0
+   ]
+  },
+  "candidate_availability": {
+   "definition": "candidate 0 executed = baseline policy). ONE-STEP DIRECTIONAL PROXY, not an outcome label.",
+   "unnorm_fit_max_abs_residual": 0.07854800396430228,
+   "wrong_side_steps": {
+    "n_steps": 447,
+    "mean_frac_candidates_into": 0.6641498881431768,
+    "frac_steps_all_8_into": 0.5346756152125279,
+    "frac_steps_majority_into": 0.6554809843400448,
+    "frac_steps_any_alternative": 0.465324384787472,
+    "frac_steps_any_reposition": 0.7986577181208053,
+    "frac_candidate0_into": 0.6890380313199105,
+    "medoid_full_picks_into": 0.6465324384787472,
+    "medoid_first_action_picks_into": 0.668903803131991,
+    "candidate_spread_cm_median": 0.5966822069609129,
+    "in_failed_episodes": 185
+   },
+   "correct_side_pushes_in_successes": {
+    "n_steps": 3030,
+    "mean_frac_candidates_into": 0.9512788778877888,
+    "frac_steps_all_8_into": 0.9201320132013201,
+    "frac_steps_majority_into": 0.9511551155115512,
+    "frac_steps_any_alternative": 0.07986798679867987,
+    "frac_steps_any_reposition": 0.3075907590759076,
+    "frac_candidate0_into": 0.9570957095709571,
+    "medoid_full_picks_into": 0.9531353135313532,
+    "medoid_first_action_picks_into": 0.9547854785478548,
+    "candidate_spread_cm_median": 0.3309650317284395,
+    "in_failed_episodes": 0
+   },
+   "wrong_side_steps_in_failed_episodes": {
+    "n_steps": 185,
+    "mean_frac_candidates_into": 0.725,
+    "frac_steps_all_8_into": 0.5891891891891892,
+    "frac_steps_majority_into": 0.7189189189189189,
+    "frac_steps_any_alternative": 0.41081081081081083,
+    "frac_steps_any_reposition": 0.8054054054054054,
+    "frac_candidate0_into": 0.7621621621621621,
+    "medoid_full_picks_into": 0.7081081081081081,
+    "medoid_first_action_picks_into": 0.7405405405405405,
+    "candidate_spread_cm_median": 0.8412375796153466,
+    "in_failed_episodes": 185
+   }
+  },
+  "continuation": {
+   "expert": {
+    "n_wrong_side_pushes": 1136,
+    "p_next_push_also_wrong_side": 0.1056338028169014,
+    "next_ee_move_away_from_cube_cos_mean": -0.25793592457869885,
+    "p_cube_pushed_again_immediately": 0.3265845070422535
+   },
+   "policy_s42": {
+    "n_wrong_side_pushes": 985,
+    "p_next_push_also_wrong_side": 0.31573604060913707,
+    "next_ee_move_away_from_cube_cos_mean": -0.353814104664555,
+    "p_cube_pushed_again_immediately": 0.5593908629441624
+   }
+  },
+  "ws_state_rate": {
+   "expert": {
+    "n_states": 17343,
+    "p_push_away": 0.06550193161506083
+   },
+   "policy_s42": {
+    "n_states": 5532,
+    "p_push_away": 0.1789587852494577
+   },
+   "demo_windows_starting_in_ws_state": 16597,
+   "demo_windows_total": 192000,
+   "frac_windows": 0.08644270833333334,
+   "window_start_t_quantiles": [
+    17.0,
+    31.0,
+    55.0
+   ]
+  },
+  "offline_ws_check": {
+   "canonical_s42_400k": {
+    "model": "flow:400000",
+    "n_ws_windows_total": 15302,
+    "n_cs_windows_total": 46216,
+    "wrong_side": {
+     "n": 1024,
+     "p_into_model": 0.0654296875,
+     "p_into_expert": 0.0615234375,
+     "first_action_l1": 0.014210198063665302
+    },
+    "correct_side": {
+     "n": 1024,
+     "p_into_model": 0.51220703125,
+     "p_into_expert": 0.5068359375,
+     "first_action_l1": 0.01882731009997466
+    }
+   }
+  },
+  "ws_shift": {
+   "policy_ws_states": {
+    "n": 2510,
+    "frac_mid_sequence": 0.4406374501992032,
+    "side": [
+     0.525,
+     0.738,
+     0.915
+    ],
+    "d_ee": [
+     0.035,
+     0.042,
+     0.053
+    ],
+    "edge_d": [
+     0.11,
+     0.138,
+     0.163
+    ],
+    "goal_d": [
+     0.011,
+     0.02,
+     0.051
+    ],
+    "t": [
+     17.0,
+     31.0,
+     53.0
+    ],
+    "model_p_into": 0.16354581673306773,
+    "model_p_into_mid_seq": 0.20569620253164558,
+    "model_p_into_not_mid_seq": 0.13034188034188035,
+    "model_p_into_edge_lt_8cm": 0.4635416666666667
+   },
+   "expert_ws_states": {
+    "n": 15302,
+    "frac_mid_sequence": 0.34054371977519277,
+    "side": [
+     0.508,
+     0.749,
+     0.924
+    ],
+    "d_ee": [
+     0.038,
+     0.047,
+     0.053
+    ],
+    "edge_d": [
+     0.119,
+     0.147,
+     0.176
+    ],
+    "goal_d": [
+     0.007,
+     0.012,
+     0.019
+    ],
+    "t": [
+     17.0,
+     32.0,
+     56.0
+    ]
+   },
+   "expert_ws_model_p_into_offline": 0.0654296875,
+   "expert_coverage": {
+    "expert_ws_states": 15302,
+    "with_unsolved_cube_gt4cm": 1655,
+    "unsolved_and_edge_lt8cm": 86,
+    "total_windows": 192000
+   }
+  },
+  "failure_events_R1": {
+   "Rs": [
+    1
+   ],
+   "sets": [
+    "E0",
+    "E1s",
+    "E2s"
+   ],
+   "n_fail_episodes": 32,
+   "n_failing_cubes": 45,
+   "frac_failing_cubes_escaped": 0.6666666666666666,
+   "frac_failing_cubes_fell_off": 0.6666666666666666,
+   "frac_fail_episodes_with_escape": 0.78125,
+   "escape": {
+    "n": 30,
+    "t_escape": [
+     12.25,
+     19.0,
+     30.75
+    ],
+    "pusher_ee_frac": 0.8333333333333334,
+    "overshoot_frac": 0.06666666666666667,
+    "cmd": [
+     0.0542,
+     0.0722,
+     0.1029
+    ],
+    "exe": [
+     0.0397,
+     0.0554,
+     0.0836
+    ],
+    "ee_peak_v": [
+     0.2168,
+     0.2684,
+     0.415
+    ],
+    "disp": [
+     0.0276,
+     0.0517,
+     0.0788
+    ],
+    "cube_peak_v": [
+     0.1869,
+     0.258,
+     0.3325
+    ],
+    "edge_d0": [
+     0.003,
+     0.0214,
+     0.0422
+    ],
+    "ee_cube_d0": [
+     0.0285,
+     0.0355,
+     0.0656
+    ],
+    "cos_push_goal": [
+     -0.9853,
+     -0.4178,
+     0.0446
+    ],
+    "cos_push_out": [
+     0.8778,
+     0.963,
+     0.9994
+    ],
+    "goal_d0": [
+     0.1315,
+     0.1972,
+     0.392
+    ],
+    "goal_edge_d": [
+     0.0366,
+     0.1164,
+     0.1613
+    ],
+    "cmd_prev3_mean": [
+     0.0456,
+     0.0751,
+     0.0986
+    ],
+    "prev_pushes_toward_goal_frac": 0.08108108108108109
+   },
+   "near_edge_outward_pushes_in_successes": {
+    "n": 51,
+    "cmd": [
+     0.0424,
+     0.0628,
+     0.0839
+    ],
+    "exe": [
+     0.0253,
+     0.0517,
+     0.0701
+    ],
+    "ee_peak_v": [
+     0.1462,
+     0.2505,
+     0.3666
+    ],
+    "disp": [
+     0.012,
+     0.0202,
+     0.0492
+    ],
+    "cube_peak_v": [
+     0.1077,
+     0.2105,
+     0.3461
+    ],
+    "edge_d0": [
+     0.0449,
+     0.0641,
+     0.0769
+    ],
+    "t": [
+     7.0,
+     15.0,
+     55.0
+    ]
+   },
+   "after_escape": {
+    "n": 30,
+    "steps_left": [
+     34.4,
+     80.0,
+     92.1
+    ],
+    "frac_ee_at_limit": [
+     0.0,
+     0.0118,
+     0.8759
+    ],
+    "ee_min_dist_to_cube_after": [
+     0.0585,
+     0.0956,
+     0.1617
+    ],
+    "cmd_mean_after": [
+     0.0189,
+     0.0465,
+     0.0835
+    ],
+    "other_cubes_ok": [
+     0.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "escape_geometry_R1": {
+   "Rs": "1",
+   "escape_seq": {
+    "n": 197,
+    "side_cos": [
+     -0.835,
+     -0.556,
+     0.136,
+     0.808,
+     0.969
+    ],
+    "frac_ee_on_goal_side": 0.4365482233502538,
+    "approach_cos": [
+     0.399,
+     0.695,
+     0.912,
+     0.981,
+     0.997
+    ]
+   },
+   "successful_pushes": {
+    "n": 3768,
+    "side_cos": [
+     -0.995,
+     -0.973,
+     -0.867,
+     -0.586,
+     -0.039
+    ],
+    "frac_ee_on_goal_side": 0.06581740976645435,
+    "approach_cos": [
+     0.483,
+     0.759,
+     0.939,
+     0.991,
+     0.999
+    ]
+   },
+   "escaped_cube_history": {
+    "init_edge_d": [
+     0.104,
+     0.112,
+     0.126,
+     0.149,
+     0.182
+    ],
+    "init_goal_d": [
+     0.08,
+     0.137,
+     0.203,
+     0.258,
+     0.296
+    ],
+    "t_first_within_5cm_of_edge": [
+     5.0,
+     7.0,
+     15.0,
+     22.0,
+     39.5
+    ],
+    "t_escape": [
+     6.9,
+     12.25,
+     19.0,
+     30.75,
+     64.6
+    ],
+    "outward_travel": [
+     0.126,
+     0.145,
+     0.175,
+     0.225,
+     0.284
+    ],
+    "outward_share_ee": [
+     0.567,
+     0.785,
+     0.917,
+     0.991,
+     1.0
+    ],
+    "goal_edge_d": [
+     0.037,
+     0.058,
+     0.116,
+     0.146,
+     0.161
+    ]
+   },
+   "frac_escaped_started_within_5cm_of_edge": 0.0
+  },
+  "failure_events_R12": {
+   "Rs": [
+    1,
+    2
+   ],
+   "sets": [
+    "E0",
+    "E1s",
+    "E2s"
+   ],
+   "n_fail_episodes": 64,
+   "n_failing_cubes": 89,
+   "frac_failing_cubes_escaped": 0.6067415730337079,
+   "frac_failing_cubes_fell_off": 0.6067415730337079,
+   "frac_fail_episodes_with_escape": 0.734375,
+   "escape": {
+    "n": 54,
+    "t_escape": [
+     13.0,
+     19.5,
+     37.0
+    ],
+    "pusher_ee_frac": 0.8518518518518519,
+    "overshoot_frac": 0.1111111111111111,
+    "cmd": [
+     0.047,
+     0.0719,
+     0.1027
+    ],
+    "exe": [
+     0.0296,
+     0.0503,
+     0.0837
+    ],
+    "ee_peak_v": [
+     0.1858,
+     0.2768,
+     0.4119
+    ],
+    "disp": [
+     0.0235,
+     0.0509,
+     0.0807
+    ],
+    "cube_peak_v": [
+     0.1869,
+     0.2536,
+     0.3706
+    ],
+    "edge_d0": [
+     0.0024,
+     0.0176,
+     0.0447
+    ],
+    "ee_cube_d0": [
+     0.0281,
+     0.0357,
+     0.067
+    ],
+    "cos_push_goal": [
+     -0.9837,
+     -0.4617,
+     0.345
+    ],
+    "cos_push_out": [
+     0.5047,
+     0.9695,
+     0.9998
+    ],
+    "goal_d0": [
+     0.0976,
+     0.1813,
+     0.402
+    ],
+    "goal_edge_d": [
+     0.0367,
+     0.1165,
+     0.1677
+    ],
+    "cmd_prev3_mean": [
+     0.0445,
+     0.0738,
+     0.0983
+    ],
+    "prev_pushes_toward_goal_frac": 0.10294117647058823
+   },
+   "near_edge_outward_pushes_in_successes": {
+    "n": 94,
+    "cmd": [
+     0.046,
+     0.062,
+     0.0844
+    ],
+    "exe": [
+     0.0322,
+     0.0494,
+     0.0705
+    ],
+    "ee_peak_v": [
+     0.1554,
+     0.2505,
+     0.3656
+    ],
+    "disp": [
+     0.012,
+     0.0195,
+     0.0403
+    ],
+    "cube_peak_v": [
+     0.106,
+     0.201,
+     0.3116
+    ],
+    "edge_d0": [
+     0.042,
+     0.064,
+     0.0775
+    ],
+    "t": [
+     6.0,
+     15.0,
+     38.7
+    ]
+   },
+   "after_escape": {
+    "n": 54,
+    "steps_left": [
+     32.9,
+     79.5,
+     92.0
+    ],
+    "frac_ee_at_limit": [
+     0.0,
+     0.0,
+     0.1833
+    ],
+    "ee_min_dist_to_cube_after": [
+     0.0579,
+     0.1026,
+     0.1604
+    ],
+    "cmd_mean_after": [
+     0.017,
+     0.0404,
+     0.0768
+    ],
+    "other_cubes_ok": [
+     0.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "escape_geometry_R12": {
+   "Rs": "1,2",
+   "escape_seq": {
+    "n": 361,
+    "side_cos": [
+     -0.901,
+     -0.667,
+     -0.109,
+     0.687,
+     0.956
+    ],
+    "frac_ee_on_goal_side": 0.3628808864265928,
+    "approach_cos": [
+     0.336,
+     0.695,
+     0.907,
+     0.986,
+     0.997
+    ]
+   },
+   "successful_pushes": {
+    "n": 7618,
+    "side_cos": [
+     -0.995,
+     -0.971,
+     -0.863,
+     -0.581,
+     -0.019
+    ],
+    "frac_ee_on_goal_side": 0.06681543712260436,
+    "approach_cos": [
+     0.494,
+     0.756,
+     0.941,
+     0.99,
+     0.999
+    ]
+   },
+   "escaped_cube_history": {
+    "init_edge_d": [
+     0.104,
+     0.109,
+     0.128,
+     0.149,
+     0.178
+    ],
+    "init_goal_d": [
+     0.11,
+     0.188,
+     0.248,
+     0.292,
+     0.348
+    ],
+    "t_first_within_5cm_of_edge": [
+     6.0,
+     10.0,
+     17.0,
+     22.0,
+     41.8
+    ],
+    "t_escape": [
+     7.0,
+     13.0,
+     19.5,
+     37.0,
+     66.1
+    ],
+    "outward_travel": [
+     0.127,
+     0.149,
+     0.18,
+     0.236,
+     0.307
+    ],
+    "outward_share_ee": [
+     0.634,
+     0.826,
+     0.938,
+     0.993,
+     1.0
+    ],
+    "goal_edge_d": [
+     0.037,
+     0.077,
+     0.116,
+     0.15,
+     0.168
+    ]
+   },
+   "frac_escaped_started_within_5cm_of_edge": 0.0
+  },
+  "medoid8_s42_c3": {
+   "n": 960,
+   "units": 10,
+   "paired": {
+    "sA": 0.8822916666666667,
+    "sB": 0.8895833333333333,
+    "d_pp": -0.7291666666666585,
+    "ci90": [
+     -3.0208333333333335,
+     1.4583333333333333
+    ],
+    "disc": [
+     83,
+     90
+    ],
+    "p": 0.6483930753373636,
+    "n": 960
+   },
+   "transitions": {
+    "both_succ": 764,
+    "base_succ_treat_fail": 90,
+    "base_fail_treat_succ": 83,
+    "both_fail": 23
+   },
+   "escape_rate": {
+    "base": 0.075,
+    "treat": 0.08333333333333333
+   },
+   "rescued_base_failures_that_were_escapes": 54,
+   "harmed_treat_failures_that_are_escapes": 61,
+   "near_miss": {
+    "base": 17,
+    "treat": 13
+   },
+   "completion_step_median_both_succ": {
+    "base": 23.0,
+    "treat": 22.5
+   },
+   "completion_step_p90_both_succ": {
+    "base": 38.0,
+    "treat": 37.0
+   },
+   "definition": "K=8 candidates (cand 0 = baseline noise, k>0 realization 1000k+R), medoid = argmin_k sum_l ||A_k - A_l||_2 over normalised planned actions t=0..3 (12-dim, terminal-step action and all states excluded); execute medoid first action",
+   "latency_ms_per_step": 276.4,
+   "baseline_latency_ms_per_step_b16": 34.3,
+   "gpu_h": 0.75,
+   "verdict": "NULL"
+  },
+  "global_cap": "SKIPPED: escape pushes are ordinary-sized; no threshold separates them from successful contact pushes",
+  "cand8_log_only_vs_canonical_R1": {
+   "n": 288,
+   "units": 3,
+   "paired": {
+    "sA": 0.8819444444444444,
+    "sB": 0.8923611111111112,
+    "d_pp": -1.041666666666674,
+    "ci90": [
+     -4.861111111111112,
+     2.7777777777777777
+    ],
+    "disc": [
+     22,
+     25
+    ],
+    "p": 0.7708669945730264,
+    "n": 288
+   },
+   "transitions": {
+    "both_succ": 232,
+    "base_succ_treat_fail": 25,
+    "base_fail_treat_succ": 22,
+    "both_fail": 9
+   },
+   "escape_rate": {
+    "base": 0.0798611111111111,
+    "treat": 0.0798611111111111
+   },
+   "rescued_base_failures_that_were_escapes": 15,
+   "harmed_treat_failures_that_are_escapes": 16,
+   "near_miss": {
+    "base": 3,
+    "treat": 6
+   },
+   "completion_step_median_both_succ": {
+    "base": 22.0,
+    "treat": 23.0
+   },
+   "completion_step_p90_both_succ": {
+    "base": 38.0,
+    "treat": 35.0
+   },
+   "note": "executes candidate 0 (baseline); validity check"
+  },
+  "decision": {
+   "bottleneck": "closed-loop covariate shift into wrong-side contact with UNSOLVED cubes, worst near the table edge: on the policy's own wrong-side states the model drives into the cube 16.4% (46% within 8 cm of the edge) vs 6.5% on expert wrong-side states (expert 6.2%); only 86/192000 demo windows cover unsolved-cube wrong-side contact within 8 cm of the edge",
+   "closed": [
+    "global movement cap (non-discriminative)",
+    "K=8 medoid selection (null; bad push is the dominant mode)",
+    "reweighting expert wrong-side windows (model already matches the expert there)"
+   ],
+   "next_experiment": "on-policy corrective data (DAgger-style, privileged scripted corrector used ONLY to label states the policy visits when it enters wrong-side contact with an unsolved cube), fine-tune 5k+5k vs ctl10k",
+   "cost_gpu_h": {
+    "per_seed_screen": 2.0,
+    "three_seed_confirmation_incl_s44_control": 7.5,
+    "remaining": 3.94
+   }
+  }
  }
 }

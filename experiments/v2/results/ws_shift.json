@@ -1,0 +1,71 @@
+{
+ "policy_ws_states": {
+  "n": 2510,
+  "frac_mid_sequence": 0.4406374501992032,
+  "side": [
+   0.525,
+   0.738,
+   0.915
+  ],
+  "d_ee": [
+   0.035,
+   0.042,
+   0.053
+  ],
+  "edge_d": [
+   0.11,
+   0.138,
+   0.163
+  ],
+  "goal_d": [
+   0.011,
+   0.02,
+   0.051
+  ],
+  "t": [
+   17.0,
+   31.0,
+   53.0
+  ],
+  "model_p_into": 0.16354581673306773,
+  "model_p_into_mid_seq": 0.20569620253164558,
+  "model_p_into_not_mid_seq": 0.13034188034188035,
+  "model_p_into_edge_lt_8cm": 0.4635416666666667
+ },
+ "expert_ws_states": {
+  "n": 15302,
+  "frac_mid_sequence": 0.34054371977519277,
+  "side": [
+   0.508,
+   0.749,
+   0.924
+  ],
+  "d_ee": [
+   0.038,
+   0.047,
+   0.053
+  ],
+  "edge_d": [
+   0.119,
+   0.147,
+   0.176
+  ],
+  "goal_d": [
+   0.007,
+   0.012,
+   0.019
+  ],
+  "t": [
+   17.0,
+   32.0,
+   56.0
+  ]
+ },
+ "expert_ws_model_p_into_offline": 0.0654296875,
+ "expert_coverage": {
+  "expert_ws_states": 15302,
+  "with_unsolved_cube_gt4cm": 1655,
+  "unsolved_and_edge_lt8cm": 86,
+  "total_windows": 192000
+ }
+}

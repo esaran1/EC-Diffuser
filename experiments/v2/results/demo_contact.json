@@ -1,0 +1,20 @@
+{
+ "n_pushes": 25353,
+ "frac_pushes_from_goal_side": 0.041336331006192564,
+ "frac_pushes_away_from_goal": 0.0718652624935905,
+ "frac_episodes_with_wrong_side_push": 0.3695,
+ "frac_episodes_cube_within_5cm_of_edge": 0.092,
+ "frac_episodes_cube_off_table": 0.003,
+ "policy_reference": {
+  "successful_pushes_goal_side": 0.067,
+  "escape_sequence_goal_side": 0.36,
+  "note": "probe R1+R2, s42"
+ },
+ "wrong_side_run_length_hist": [
+  849,
+  61,
+  20,
+  3,
+  1
+ ]
+}

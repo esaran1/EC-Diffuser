@@ -39,7 +39,7 @@ def unit_cost_h(g, cfg):
     neps = g.get("max_episodes") or 96; b = g["num_envs"]; nb = -(-neps // b)
     ms_call = {96: 55.0, 16: 9.5, 4: 7.0, 1: 6.0}.get(b, 55.0) * (2.0 if p == "fp32" else 1.0)
     hd = cfg.split(":")[3] if len(cfg.split(":")) > 3 else ""
-    k = max([int(t[3:]) for t in hd.split("-") if t.startswith("med")] or [1])
+    k = max([int(t[3:]) for t in hd.split("-") if t.startswith("med")] + [int(t[4:]) for t in hd.split("-") if t.startswith("cand")] or [1])
     if k > 1:                     # K-sample consensus: policy batch b*K (linear in batch above 96, conservative)
         ms_call = 55.0 * max(1.0, b * k / 96.0) * (2.0 if p == "fp32" else 1.0)
     sim_s_step = {96: 0.36, 16: 0.14, 4: 0.08, 1: 0.12}.get(b, 0.36)       # measured b16: 83 s / 600 steps

@@ -1,0 +1,19 @@
+{
+ "canonical_s42_400k": {
+  "model": "flow:400000",
+  "n_ws_windows_total": 15302,
+  "n_cs_windows_total": 46216,
+  "wrong_side": {
+   "n": 1024,
+   "p_into_model": 0.0654296875,
+   "p_into_expert": 0.0615234375,
+   "first_action_l1": 0.014210198063665302
+  },
+  "correct_side": {
+   "n": 1024,
+   "p_into_model": 0.51220703125,
+   "p_into_expert": 0.5068359375,
+   "first_action_l1": 0.01882731009997466
+  }
+ }
+}

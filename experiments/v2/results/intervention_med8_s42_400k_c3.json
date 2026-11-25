@@ -1,0 +1,56 @@
+{
+ "ckpts": [
+  "s42_400k"
+ ],
+ "head": "med8",
+ "num_entity": 3,
+ "Rs": [
+  "1",
+  "2"
+ ],
+ "per_ckpt": {
+  "s42_400k": {
+   "n": 960,
+   "units": 10,
+   "paired": {
+    "sA": 0.8822916666666667,
+    "sB": 0.8895833333333333,
+    "d_pp": -0.7291666666666585,
+    "ci90": [
+     -3.0208333333333335,
+     1.4583333333333333
+    ],
+    "disc": [
+     83,
+     90
+    ],
+    "p": 0.6483930753373636,
+    "n": 960
+   },
+   "transitions": {
+    "both_succ": 764,
+    "base_succ_treat_fail": 90,
+    "base_fail_treat_succ": 83,
+    "both_fail": 23
+   },
+   "escape_rate": {
+    "base": 0.075,
+    "treat": 0.08333333333333333
+   },
+   "rescued_base_failures_that_were_escapes": 54,
+   "harmed_treat_failures_that_are_escapes": 61,
+   "near_miss": {
+    "base": 17,
+    "treat": 13
+   },
+   "completion_step_median_both_succ": {
+    "base": 23.0,
+    "treat": 22.5
+   },
+   "completion_step_p90_both_succ": {
+    "base": 38.0,
+    "treat": 37.0
+   }
+  }
+ }
+}

@@ -104,5 +104,55 @@ if lat:
 L["attention_program_gpu_h"] = dict(spent_at_start=6.3081, spent_now=round(spend.spent(), 3),
                                     split_from_lease_logs=dict(train=4.33, eval=4.17, latency=0.01),
                                     note="train includes 0.27 GPU-h of the ctl_s43 leg lost to the disk-full crash")
+# ---------------- failure-driven control program (branch failure-driven-control) ----------------
+F = {}
+F["action_semantics"] = ("policy a (3, unnormalised) -> env clamp [-1,1] -> OSC dpos = 0.125 m * a (per axis) relative to the "
+                         "CURRENT measured EE, re-anchored each control step (no accumulation); z pinned by table limits to a "
+                         "1.5 cm band; 1 control step = 1/3 s = 20 physics substeps (60 Hz), OSC kp 150")
+F["determinism"] = dict(
+    finding="first non-matching quantity is the rendered GOAL physical state (median 0.6 mm, max 5-8 mm between runs; GPU "
+            "PhysX nondeterminism during goal construction). In the 5/96 episodes whose rendered goal was bitwise equal, the "
+            "step-0 action was bitwise equal -> render/DLP/keyed noise/network deterministic given the sim state.",
+    outcome_flip_rate_same_noise=dict(probe_vs_canonical="51/288", plain_rerun_vs_canonical_E0="11/96"),
+    outcome_flip_rate_R1_vs_R2_s42=0.163,
+    consequence="episode pairing (scenario, goal, noise keys) is intact; physics jitter alone flips ~12-18% of outcomes, so "
+                "'fails under one noise draw, succeeds under another' is NOT evidence of noise-specific bad samples",
+    real_model_cpu_check="candidate 0 of a K=8 batch == K=1 sample to 5.9e-6 (fp32), candidates differ, keyed noise order-invariant")
+for k, fn in (("data_audit", "data_audit.json"), ("expert_recovery", "recovery_demo.json"), ("expert_contact", "demo_contact.json"),
+              ("probe_R1_ejection", "ejection_probe.json"), ("cap_discrimination", "cap_discrimination.json"),
+              ("matched_pairs", "matched_pairs.json"), ("candidate_availability", "candidate_availability.json"),
+              ("continuation", "continuation.json"), ("ws_state_rate", "ws_state_rate.json"),
+              ("offline_ws_check", "offline_ws_check.json"), ("ws_shift", "ws_shift.json")):
+    v = _ld(fn)
+    if v is not None:
+        F[k] = {kk: vv for kk, vv in v.items() if kk not in ("pairs",)}
+for R in ("R1", "R12"):
+    v = _ld("failure_events_%s.json" % R)
+    if v:
+        F["failure_events_" + R] = {kk: vv for kk, vv in v.items() if kk not in ("escape_events", "non_escape_failures")}
+    v = _ld("escape_geometry_%s.json" % R)
+    if v:
+        F["escape_geometry_" + R] = v
+v = _ld("intervention_med8_s42_400k_c3.json")
+if v:
+    F["medoid8_s42_c3"] = dict(v["per_ckpt"]["s42_400k"], definition="K=8 candidates (cand 0 = baseline noise, k>0 realization "
+                               "1000k+R), medoid = argmin_k sum_l ||A_k - A_l||_2 over normalised planned actions t=0..3 "
+                               "(12-dim, terminal-step action and all states excluded); execute medoid first action",
+                               latency_ms_per_step=276.4, baseline_latency_ms_per_step_b16=34.3, gpu_h=0.75, verdict="NULL")
+F["global_cap"] = "SKIPPED: escape pushes are ordinary-sized; no threshold separates them from successful contact pushes"
+v = _ld("intervention_cand8-probe_s42_400k_c3.json")
+if v:
+    F["cand8_log_only_vs_canonical_R1"] = dict(v["per_ckpt"]["s42_400k"], note="executes candidate 0 (baseline); validity check")
+F["decision"] = dict(
+    bottleneck="closed-loop covariate shift into wrong-side contact with UNSOLVED cubes, worst near the table edge: on the "
+               "policy's own wrong-side states the model drives into the cube 16.4% (46% within 8 cm of the edge) vs 6.5% "
+               "on expert wrong-side states (expert 6.2%); only 86/192000 demo windows cover unsolved-cube wrong-side "
+               "contact within 8 cm of the edge",
+    closed=["global movement cap (non-discriminative)", "K=8 medoid selection (null; bad push is the dominant mode)",
+            "reweighting expert wrong-side windows (model already matches the expert there)"],
+    next_experiment="on-policy corrective data (DAgger-style, privileged scripted corrector used ONLY to label states the "
+                    "policy visits when it enters wrong-side contact with an unsolved cube), fine-tune 5k+5k vs ctl10k",
+    cost_gpu_h=dict(per_seed_screen=2.0, three_seed_confirmation_incl_s44_control=7.5, remaining=round(20 - spend.spent(), 2)))
+L["S5_failure_driven_control"] = F
 json.dump(L, open(os.path.join(HERE, "results/ledger_v2.json"), "w"), indent=1)
 print("wrote results/ledger_v2.json")

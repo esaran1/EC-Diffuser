@@ -60,7 +60,7 @@ def install_precision(model):
     model._prec, model._prec_wrapped = "fp32", True
 
 
-def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, tau=1.0, cap_m=None, probe=None, med_k=1):
+def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, tau=1.0, cap_m=None, probe=None, med_k=1, cand_k=1):
     """Success is scored against the RENDERED goal (env.goal_pos, the state the goal
     image shows; official EC-Diffuser semantics). Goal construction moves the arm two
     steps and can knock a cube several cm (3/16 E0 episodes, 4-6 cm), so the intended
@@ -71,9 +71,13 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
     dtr = np.zeros((n_ep, T), np.float32); lat = []
     g_rend = np.zeros((n_ep, n_obj, 2), np.float32); g_int = np.zeros((n_ep, n_obj, 2), np.float32)
     fxy = np.zeros((n_ep, n_obj, 2), np.float32)
-    extra = cap_m is not None or probe is not None or med_k > 1   # extra per-step records only for cap/probe/consensus units
+    extra = cap_m is not None or probe is not None or med_k > 1 or cand_k > 1   # extra per-step records only for non-canonical units
     if med_k > 1:
         pick = np.zeros((n_ep, T), np.int8)
+    assert not (med_k > 1 and cand_k > 1)
+    KK = max(med_k, cand_k)
+    if cand_k > 1:
+        cand = np.zeros((n_ep, T, cand_k, H - 1, diff.action_dim), np.float32)     # normalised planned actions
     if extra:
         acts_raw = np.zeros_like(acts); ent = np.zeros((n_ep, T, n_obj + 1, 3), np.float32)
     if probe is not None:
@@ -104,10 +108,10 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
             x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
             if tau != 1.0:           # source-noise scale diagnostic: same draw, scaled (tau=0 -> zeros)
                 x0 = x0 * tau
-            if med_k > 1:            # K-sample plan consensus: sample 0 = the baseline draw, others from derived realizations
+            if KK > 1:               # K candidates: sample 0 = the baseline draw, others from derived realizations
                 x0 = torch.cat([x0] + [batch_noise(consensus_noise_realization(R, k), set_id, idx, t, (H, diff.transition_dim), dev)
-                                       for k in range(1, med_k)], 0)
-                c = {kk: v.repeat(med_k, 1) for kk, v in c.items()}
+                                       for k in range(1, KK)], 0)
+                c = {kk: v.repeat(KK, 1) for kk, v in c.items()}
             torch.cuda.synchronize(); t0 = time.perf_counter()
             with torch.no_grad():
                 s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False)
@@ -116,6 +120,10 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
                     mi = medoid_index(tr[:, :, :H - 1, :diff.action_dim].reshape(med_k, nE, -1))
                     s = types.SimpleNamespace(trajectories=tr[mi, torch.arange(nE, device=tr.device)])
                     pick[bs:bs + na, t] = mi.cpu().numpy()[:na]
+                elif cand_k > 1:     # log all candidates, execute the baseline candidate 0
+                    tr = s.trajectories.view(cand_k, nE, H, -1)
+                    cand[bs:bs + na, t] = tr[:, :na, :H - 1, :diff.action_dim].permute(1, 0, 2, 3).float().cpu().numpy()
+                    s = types.SimpleNamespace(trajectories=tr[0])
             torch.cuda.synchronize(); lat.append((time.perf_counter() - t0) * 1e3)
             if head is None:
                 a_n = s.trajectories[:, 0, :diff.action_dim]
@@ -144,6 +152,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
         more.update(actions_policy=acts_raw, ent_xyz=ent)
     if med_k > 1:
         more.update(medoid_pick=pick)
+    if cand_k > 1:
+        more.update(candidates_norm=cand.astype(np.float16))
     if probe is not None:
         more.update({"probe_" + k: v for k, v in PK.items()})
     return dict(**more, success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd,
@@ -251,12 +261,12 @@ def main():
         pr = SimProbe(env.env) if opt["probe"] else None
         try:
             out, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), R,
-                                                 nfe, solver, dev, norm, heads.get(idh), tau, opt["cap_m"], pr, opt["med_k"]))
+                                                 nfe, solver, dev, norm, heads.get(idh), tau, opt["cap_m"], pr, opt["med_k"], opt["cand_k"]))
         finally:
             if pr is not None:
                 pr.uninstall()
         rec = dict(meta, unit=name, set=s, set_file=fn, set_sha256=ep["sha256"], realization=R,
-                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head=idh or "joint", noise_scale=tau, cap_xy_m=opt["cap_m"], probe=opt["probe"], consensus_k=opt["med_k"],
+                   nfe=nfe, solver=solver, calls_per_plan=nfe * CALLS[solver], precision=prec, action_head=idh or "joint", noise_scale=tau, cap_xy_m=opt["cap_m"], probe=opt["probe"], consensus_k=opt["med_k"], candidates_logged=opt["cand_k"],
                    wall_s=time.time() - t0, **val)
         if out is not None:
             succ, lat = out["success"], out["lat_ms"]

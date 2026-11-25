@@ -1,0 +1,43 @@
+{
+ "definition": "candidate 0 executed = baseline policy). ONE-STEP DIRECTIONAL PROXY, not an outcome label.",
+ "unnorm_fit_max_abs_residual": 0.07854800396430228,
+ "wrong_side_steps": {
+  "n_steps": 447,
+  "mean_frac_candidates_into": 0.6641498881431768,
+  "frac_steps_all_8_into": 0.5346756152125279,
+  "frac_steps_majority_into": 0.6554809843400448,
+  "frac_steps_any_alternative": 0.465324384787472,
+  "frac_steps_any_reposition": 0.7986577181208053,
+  "frac_candidate0_into": 0.6890380313199105,
+  "medoid_full_picks_into": 0.6465324384787472,
+  "medoid_first_action_picks_into": 0.668903803131991,
+  "candidate_spread_cm_median": 0.5966822069609129,
+  "in_failed_episodes": 185
+ },
+ "correct_side_pushes_in_successes": {
+  "n_steps": 3030,
+  "mean_frac_candidates_into": 0.9512788778877888,
+  "frac_steps_all_8_into": 0.9201320132013201,
+  "frac_steps_majority_into": 0.9511551155115512,
+  "frac_steps_any_alternative": 0.07986798679867987,
+  "frac_steps_any_reposition": 0.3075907590759076,
+  "frac_candidate0_into": 0.9570957095709571,
+  "medoid_full_picks_into": 0.9531353135313532,
+  "medoid_first_action_picks_into": 0.9547854785478548,
+  "candidate_spread_cm_median": 0.3309650317284395,
+  "in_failed_episodes": 0
+ },
+ "wrong_side_steps_in_failed_episodes": {
+  "n_steps": 185,
+  "mean_frac_candidates_into": 0.725,
+  "frac_steps_all_8_into": 0.5891891891891892,
+  "frac_steps_majority_into": 0.7189189189189189,
+  "frac_steps_any_alternative": 0.41081081081081083,
+  "frac_steps_any_reposition": 0.8054054054054054,
+  "frac_candidate0_into": 0.7621621621621621,
+  "medoid_full_picks_into": 0.7081081081081081,
+  "medoid_first_action_picks_into": 0.7405405405405405,
+  "candidate_spread_cm_median": 0.8412375796153466,
+  "in_failed_episodes": 185
+ }
+}

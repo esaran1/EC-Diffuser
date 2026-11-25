@@ -1,0 +1,55 @@
+{
+ "ckpts": [
+  "s42_400k"
+ ],
+ "head": "cand8-probe",
+ "num_entity": 3,
+ "Rs": [
+  "1"
+ ],
+ "per_ckpt": {
+  "s42_400k": {
+   "n": 288,
+   "units": 3,
+   "paired": {
+    "sA": 0.8819444444444444,
+    "sB": 0.8923611111111112,
+    "d_pp": -1.041666666666674,
+    "ci90": [
+     -4.861111111111112,
+     2.7777777777777777
+    ],
+    "disc": [
+     22,
+     25
+    ],
+    "p": 0.7708669945730264,
+    "n": 288
+   },
+   "transitions": {
+    "both_succ": 232,
+    "base_succ_treat_fail": 25,
+    "base_fail_treat_succ": 22,
+    "both_fail": 9
+   },
+   "escape_rate": {
+    "base": 0.0798611111111111,
+    "treat": 0.0798611111111111
+   },
+   "rescued_base_failures_that_were_escapes": 15,
+   "harmed_treat_failures_that_are_escapes": 16,
+   "near_miss": {
+    "base": 3,
+    "treat": 6
+   },
+   "completion_step_median_both_succ": {
+    "base": 22.0,
+    "treat": 23.0
+   },
+   "completion_step_p90_both_succ": {
+    "base": 38.0,
+    "treat": 35.0
+   }
+  }
+ }
+}

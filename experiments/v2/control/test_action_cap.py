@@ -59,8 +59,8 @@ def test_batch_consistency_and_per_env():
 
 
 def test_parse_head():
-    assert parse_head("joint") == dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=None, med_k=1)
-    assert parse_head("rep1") == dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=1, med_k=1)
+    assert parse_head("joint") == dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=None, med_k=1, cand_k=1)
+    assert parse_head("rep1") == dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=1, med_k=1, cand_k=1)
     assert parse_head("cap3.0")["cap_m"] == 0.03 and parse_head("cap3.0-probe")["probe"]
     assert parse_head("med8")["med_k"] == 8 and parse_head("med8-probe")["probe"]
     assert parse_head("tau0.5")["tau"] == 0.5 and parse_head("id1")["id_head"] == "id1"
@@ -128,7 +128,7 @@ def _mock_rollout(hd):
     ep = dict(keys=None, init=np.zeros((nE, n_obj, 2)), goal=np.zeros((nE, n_obj, 2)))
     args = types.SimpleNamespace(horizon=H)
     opt = parse_head(hd)
-    out = se.rollout(Diff(), Env(), args, ep, 123, 1, 4, "euler", "cpu", Norm(), None, opt["tau"], opt["cap_m"], None, opt["med_k"])
+    out = se.rollout(Diff(), Env(), args, ep, 123, 1, 4, "euler", "cpu", Norm(), None, opt["tau"], opt["cap_m"], None, opt["med_k"], opt["cand_k"])
     return out, log
 
 
@@ -162,6 +162,18 @@ def test_mock_rollout_consensus():
         want = tr.view(3, nE, 5, -1)[mi, torch.arange(nE), 0, :3].numpy()
         assert np.allclose(np.asarray(ex), want) and np.array_equal(o1["medoid_pick"][:, t], mi.numpy().astype(np.int8))
     assert all(n == 4 for n in l1["nsteps"])
+
+
+def test_mock_rollout_candidate_logging():
+    o0, l0 = _mock_rollout("joint")
+    o1, l1 = _mock_rollout("cand3")
+    nE = l0["noise"][0].shape[0]
+    for a, b in zip(l0["noise"], l1["noise"]):
+        assert torch.equal(b[:nE], a)
+    for e0, e1 in zip(l0["exec"], l1["exec"]):
+        assert np.array_equal(np.asarray(e0), np.asarray(e1)), "executes candidate 0 == baseline action"
+    assert o1["candidates_norm"].shape[2] == 3 and np.allclose(o1["candidates_norm"][:, :, 0, 0], o0["actions"], rtol=2e-3, atol=1e-3)
+    assert np.array_equal(o1["actions"], o0["actions"])
 
 
 if __name__ == "__main__":

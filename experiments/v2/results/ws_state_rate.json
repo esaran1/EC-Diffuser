@@ -1,0 +1,18 @@
+{
+ "expert": {
+  "n_states": 17343,
+  "p_push_away": 0.06550193161506083
+ },
+ "policy_s42": {
+  "n_states": 5532,
+  "p_push_away": 0.1789587852494577
+ },
+ "demo_windows_starting_in_ws_state": 16597,
+ "demo_windows_total": 192000,
+ "frac_windows": 0.08644270833333334,
+ "window_start_t_quantiles": [
+  17.0,
+  31.0,
+  55.0
+ ]
+}

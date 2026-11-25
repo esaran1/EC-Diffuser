@@ -34,7 +34,7 @@ def cap_xy(a, d_max_m):
 
 def parse_head(hd):
     """4th config field tokens joined by '-': 'joint' | 'tau0.5' | 'cap3.0' (cm) | 'probe' | 'rep1' (no-op label) | 'med8' (8-plan medoid) | combos, or an ID head name."""
-    opts = dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=None, med_k=1)
+    opts = dict(tau=1.0, cap_m=None, probe=False, id_head=None, rep=None, med_k=1, cand_k=1)
     if hd in (None, "joint"):
         return opts
     for tok in hd.split("-"):
@@ -46,6 +46,8 @@ def parse_head(hd):
             opts["probe"] = True
         elif tok.startswith("med"):              # K-sample plan consensus (medoid), see medoid_index
             opts["med_k"] = int(tok[3:])
+        elif tok.startswith("cand"):             # log K candidates, EXECUTE candidate 0 (baseline action)
+            opts["cand_k"] = int(tok[4:])
         elif tok.startswith("rep"):              # replicate label only: identical code path (determinism checks)
             opts["rep"] = int(tok[3:])
         else:
