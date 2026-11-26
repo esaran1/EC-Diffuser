@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); V2 = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(V2, "corrective"), os.path.join(HERE, "tasks/pandapush"), os.path.join(V2, "../submission")]
 from v3_validation import score  # noqa: E402
 from dev_feedback import classify, edge  # noqa: E402
+from verify_segments import verify  # noqa: E402
 import analyze as A  # noqa: E402
 SETS = ["W4", "W5", "W6", "W7"]; OUT = os.path.join(V2, "results/corrective")
 
@@ -21,7 +22,7 @@ def wilson(k, n, z=1.645):
 
 def arm(tag):
     res, rows = score(tag, SETS, "cw47off")
-    geo = []
+    geo, ver, nbr = [], [], []
     for r in rows:
         Z = np.load(os.path.join(OUT, "%s_%s_teacheron_R1.npz" % (tag, r["set"])))
         st, gr = Z["states"].astype(np.float64), Z["goal_rendered"].astype(np.float64); j = None
@@ -29,6 +30,8 @@ def arm(tag):
         sg = [s for s in J["segments"] if s["set_ep"] == r["ep"] and s["t0"] == r["t0"]][0]; j = sg["cube"]
         esc = any(edge(st[r["ep"], min(t, 100), 1 + j]) < 0 for t in range(r["t0"], r["t0"] + 3))
         geo.append(classify(st[r["ep"], r["t0"], 1:], gr[r["ep"]], j, esc))
+        ver.append(verify(st[r["ep"]], gr[r["ep"]], j, r["t0"], r["t1"]))
+        nbr.append(max(float(np.linalg.norm(st[r["ep"], r["t1"], 1 + k] - st[r["ep"], r["t0"], 1 + k])) for k in range(3) if k != j))
     n = len(rows); P1 = [r["goal_gain"] >= 0.02 and not r["escape"] and not r["harm"] for r in rows]
     ib = [r["status"] in ("infeasible", "blocked") for r in rows]
     feas = [g == "geometrically_feasible" for g in geo]
@@ -40,6 +43,12 @@ def arm(tag):
                feasible_only=dict(n=sum(feas), P1=float(np.mean([p for p, f in zip(P1, feas) if f])) if any(feas) else None,
                                   reach12=float(np.mean([r["reach"] for r, f in zip(rows, feas) if f])) if any(feas) else None,
                                   infeasible_or_blocked=float(np.mean([b for b, f in zip(ib, feas) if f])) if any(feas) else None),
+               reported_not_gating_added_before_W47=dict(
+                   physically_verified_productive_contact=float(np.mean([v["verified"] for v in ver])),
+                   productive_contact=float(np.mean([v["productive"] and v["contact"] for v in ver])),
+                   from_behind_detour=float(np.mean([v["detour"] for v in ver])),
+                   neighbour_displaced_gt_1cm=float(np.mean([d > 0.01 for d in nbr])), neighbour_displaced_gt_3cm=float(np.mean([d > 0.03 for d in nbr])),
+                   false_infeasible_on_feasible_geometry=float(np.mean([b for b, f in zip(ib, feas) if f])) if any(feas) else None),
                goal_gain_median_all=float(np.median([r["goal_gain"] for r in rows])), intervention_steps_median=res["steps_median"])
     return res, rows
 
