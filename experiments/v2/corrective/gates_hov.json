@@ -1,0 +1,79 @@
+{
+ "registered": "2026-11-26 ~17:00 EST, before ANY rollout on the H sets (H00-H99, seeds 20281000-20281099, never used before), before any hover collection, buffer or training",
+ "experiment": "hov: hover-targeted corrective data. Corrections are triggered on the stalled near-edge configurations the corr3 student produces (it disengages safely but hovers beside an unsolved cube) instead of the original risk trigger; verified segments only; quantity/mixture/updates/init matched to corr3 and corr4; ONE student (seed 42) + existing controls",
+ "prior_evidence": {
+  "corr4_offline_failure": "results/corr4_offline_failure.json (+ results/corr4_offline_diagnosis.json): corr4 failed OG near-edge P(into) by 0.003 beyond the margin and the hover cos criterion by 0.087",
+  "corr4_fit_diagnostic": "results/offline_fit.json: on rows it trained on corr4 cos to its gen-r1 labels 0.566 vs corr3 0.475; on held-out verified round-2 rows 0.521 vs 0.513; corr3 already matched gen r1 on risk-trigger states about as well as corr4 -> the risk-trigger corrections covered states corr3 handled, not the hover states (edge 8.4 vs 4.3 cm)",
+  "design_calibration_D0_D7": "the trigger definition was checked on the D0-D7 corr3/ctl teacher-off traces (already-seen diagnostic data, NOT confirmation): corr3 fires in 40/53 on-table failures and 20/688 successes, 0.21 events/episode, 17-step no-progress precision 0.755, target edge median 3.7 cm. D0-D7 are not used for any gate, collection, training or confirmation.",
+  "risk_acknowledged": "corr4's held-out generalisation at a 2.45% dose was ~0; if hov also fails offline, the bottleneck is localised to learning/dose rather than state targeting (recorded as such; no threshold changes)"
+ },
+ "trigger": {
+  "module": "corrective/hover_trigger.py (W=8, R_NEAR=0.10, EDGE_MAX=0.10, STALL_MOVE=0.01, STALL_GAIN=0.005, SOLVED=0.04)",
+  "definition": "at step t >= 8, cube j: unsolved (> 4 cm), on table, edge distance < 10 cm, EE within 10 cm of it at every step t-8..t, cube net motion < 1 cm and goal-distance decrease < 5 mm over t-8..t, and every executed step in t-8..t-1 a policy step; nearest qualifying cube to the EE. Causal (history up to the current step only). Privileged positions are used ONLY for training-time state selection and scoring; the deployed policy never receives them",
+  "collector": "collect.py --trigger hover (opt-in; risk/uniform paths unchanged); teacher segment cap 17 steps, cooldown 5 (unchanged); teacher-off runs observe 17 steps"
+ },
+ "stage_F_feasibility": {
+  "sets": "H00-H03, seeds 20281000-20281003, 96 episodes each, 32 envs; NEVER trained on; used for trigger statistics, teacher feasibility and (teacher-off run only) the offline hover gate states",
+  "rollouts": "hvo: corr3_ext seed42@final teacher OFF; hvg: same + generated controller agentic/runs/gen1/round_1/controller.py (unchanged); hvv: same + teacher v3 (ShortTeacherV3, unchanged)",
+  "scorer": "corrective/hover_feasibility.py (all triggered segments in every denominator: declined, infeasible, blocked, timeout included; nothing silently excluded)",
+  "reported": "events/episode; episodes with an event by outcome; precision (no >= 1 cm goal progress within 17 steps without intervention); target unsolved at episode end; overlap with the risk trigger at the same step; coarse-box coverage by corr3/corr4 training teacher rows; per teacher: status counts, kept (build filter + verify_segments) fraction with Wilson 90%, verified/contact/productive/detour, escape, harm, net gain, 17-step progress vs the policy-only 17-step progress after the same trigger (unpaired: rollouts are not deterministic across runs), 17-step from-behind productive contact, target off-table at 17 steps, hybrid success (reported only, not an EC-Diffuser result)"
+ },
+ "stage_F_gates": {
+  "TG1_min_events": 80,
+  "TG2_precision_min": 0.60,
+  "TG3_success_episode_event_frac_max": 0.10,
+  "TG4": "collector-logged trigger events identical to the offline replay of hover_trigger on the teacher-off traces",
+  "HG1_kept_frac_min": 0.35,
+  "HG2_escape_max": 0.05,
+  "HG2_harm_max": 0.05,
+  "HG3_progress_gain_min_m": 0.01,
+  "HG3_note": "mean 17-step target goal progress after a teacher-on hover trigger minus that after a teacher-off hover trigger >= 1 cm AND bootstrap 90% CI lower bound > 0",
+  "selection": "trigger gates TG1-TG4 must pass. Then gen r1 iff HG1-HG3 pass; else v3 iff HG1-HG3 pass; else STOP: no collection, no student, failure recorded"
+ },
+ "collection": {
+  "teacher": "the selected teacher, unchanged code",
+  "rollout_policy": "corr3_ext seed42@final (the student whose hover failures are being corrected)",
+  "sets": "N sets H04..H(3+N), seeds 20281004.., N = clip(ceil(1.3 * 2556 / (kept teacher windows per stage-F set with the selected teacher)), 8, 64); if the buffer is short, ONE extension of N more sets; if still short: STOP (never a smaller buffer)",
+  "tag": "hvc"
+ },
+ "buffer": {
+  "builder": "PREREG=gates_hov.json corrective/build_buffer_corr4.py hvc <sets> hov (the corr4 rule, unchanged)",
+  "composition": "hover verified segments (collection order) up to 50% of corr3's 5112 teacher windows, remainder filled with corr3's VERIFIED segments (collection order, as in corr4); EXACTLY 5112 teacher windows x dup 2; original demonstrations unchanged; same windowing (max_start), goal and terminal-row semantics, normaliser on the original buffer",
+  "contrast_with_corr4": "corr4 has the identical structure with risk-trigger round-2 segments in the new half -> hov vs corr4 isolates the trigger at matched teacher, verification, quantity and compute (offline only; corr4 has no closed loop)",
+  "checks": "test_buffer.py PASS; audit_corr4_windows.py hov: 0 row mismatches and 0 unverified segments (descriptive composition recorded next to corr3/corr4)"
+ },
+ "training": "diffuser/config/pandapush_hov_seed42(+_ext).py: identical to corr3/corr4 except the buffer path (canonical s42@400k warm start, LR 1e-5, warmup 100, EMA from 0, batch 32, dataloader seeds 20260916/20260917, 5k + 5k)",
+ "offline_gate": {
+  "hover_states": "corrective/offline_hov.py on hvo H00-H03 (held out): every step of each observed 17-step span with the target unsolved and the EE within 10 cm; reference = the SELECTED teacher's first action from a fresh controller at that state (privileged, scoring only)",
+  "other_states": "offline_gate.py STATES=v3 (policy wrong-side states V0-V5, W0/W1) and expert windows, as for corr3/corr4",
+  "thresholds": {
+   "OG1_cos_gain_min": 0.10,
+   "OG2_p_into_margin": 0.02,
+   "OG3_hover_p_into_margin": 0.05,
+   "OG4_cs_p_into_margin": 0.03,
+   "OG4_cs_cos_margin": 0.02
+  },
+  "pass_requires": [
+   "OG1 learned the targeted behaviour: hover-state mean cos(student, selected teacher) >= corr3 + 0.10",
+   "OG2 no more outward pushing: near-edge wrong-side P(into) <= corr3 + 0.02",
+   "OG3 no harmful pushing at hover states: goal-side hover-state P(into) <= corr3 + 0.05",
+   "OG4 normal pushing kept: expert correct-side P(into) >= ctl10k - 0.03 and demo cos >= ctl10k - 0.02"
+  ],
+  "decision": "corrective/hov_offline_decision.py; if fail: no closed loop, record which criterion failed and by how much",
+  "reported": "same metrics for ctl10k, corr3 and corr4; cos to v3; move magnitude; P(goal-side close next)"
+ },
+ "closed_loop": {
+  "main": "corrected evaluator E0, E1s-E4s c3 R1,R2 (n=960) + c4 R1 (n=480), NFE4 euler fp16 (plans/s16_hov_s42.json), paired vs ctl10k and vs corr3",
+  "contact": "fresh teacher-off rollouts D8-D15 (seeds 20276008-15, never run) for hov, corr3, ctl10k (tags x5h/x5c/x5k): hover-trigger events per episode (replay of hover_trigger), hover steps near the unsolved failing cube, productive recontact, recontact gap, on-table failures by category, off-table, success (diag_contact.py, stuck = worst final cube)",
+  "hypotheses": {
+   "H1_hover": "D8-D15 hover-trigger events per episode hov < corr3 (paired by scenario, bootstrap 90% CI upper bound < 0); hover steps reported",
+   "H2_on_table_failures": "hov on-table failures < corr3 on the c3 episodes (paired count + McNemar)",
+   "H3_offtable_retained": "hov - ctl10k off-table episode paired 90% CI upper bound < 0 (c3)",
+   "H4_success": "hov - corr3 and hov - ctl10k c3/c4 success, paired CIs; no success claim unless the lower bound > 0"
+  },
+  "replication": "seeds 43/44 (canonical source seed changed exactly as pandapush_corr3_seed43/44; same hov buffer) only if H1 and H3 hold and (H2 holds or the hov - ctl10k c3 success lower bound > 0); no robust success claim before replication",
+  "metrics_reported": "productive contact steps, hover steps, recontact gap, on-table failures by category, off-table (episode, paired CI), success (paired CI), latency"
+ },
+ "rules": "thresholds, definitions and set assignments above are fixed; H00-H03 are evaluated once for stage F; no tuning against frozen confirmation sets; no teacher development in this experiment (gen r1 and v3 code unchanged)",
+ "budget": "stage F ~0.15 GPU-h; collection ~0.02 GPU-h/set (N sets); train ~0.6; offline ~0.1; closed loop + D8-D15 ~1.0; total est. 2.5-3.5 GPU-h within the 46.44 ceiling, leaving the remainder for full-pose PushT"
+}

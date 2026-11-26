@@ -25,6 +25,7 @@ from sub_eval import install_precision, monitored, sha256, DATASET, SUCCESS_THRE
 from teacher import Teacher, trigger, PHASES  # noqa: E402
 from teacher_short import ShortTeacher  # noqa: E402
 import teacher_v3  # noqa: E402
+from hover_trigger import hover_trigger, W as HW  # noqa: E402
 KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES, gen=[])   # gen: phases of a generated controller, appended as seen
 GEN_CLS = None   # --kind gen: Controller class from --controller (agentic/ framework; static-checked by agentic/core/sandbox.py)
 
@@ -84,8 +85,11 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
             for i in range(na):
                 ee, cubes = st[i, 0], st[i, 1:]
                 if teach[i] is None and cool[i] <= 0:
-                    j = (trigger(ee, cubes, gp[i], on_table_only=(kind in ("v3", "gen"))) if trig == "risk"
-                         else uniform_trigger(ee, cubes, gp[i].astype(np.float64), set_id, idx[i], t, q))
+                    if trig == "hover":   # gates_hov.json: causal stall trigger over steps t-W..t, policy-only window
+                        j = (hover_trigger(st_a[bs + i, t - HW:t + 1], gp[i]) if t >= HW and (mode_a[bs + i, t - HW:t] == 0).all() else None)
+                    else:
+                        j = (trigger(ee, cubes, gp[i], on_table_only=(kind in ("v3", "gen"))) if trig == "risk"
+                             else uniform_trigger(ee, cubes, gp[i].astype(np.float64), set_id, idx[i], t, q))
                     if j is not None:
                         seg_id[i] = len(segs)
                         segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
@@ -141,7 +145,7 @@ def main():
     ap.add_argument("--kind", choices=("full", "short", "v3", "gen"), default="full"); ap.add_argument("--controller", default=None)
     ap.add_argument("--loadpath", default="canon/seed42"); ap.add_argument("--epoch", default="400000")   # policy under test (default: canonical s42)
     ap.add_argument("--envs", type=int, default=16)
-    ap.add_argument("--trigger", choices=("risk", "uniform"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
+    ap.add_argument("--trigger", choices=("risk", "uniform", "hover"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     if cli.kind == "gen":
         global GEN_CLS

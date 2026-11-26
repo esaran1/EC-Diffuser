@@ -6,7 +6,7 @@ m = 0.125*clip(a)_xy (the deployed action path). Ground truth is used only to se
   P(into)     : |m| > 1.5 cm and cos(m, cube - EE) > 0.5   (drives into the cube from the goal side)
   teacher_cos : cos(m, teacher v2 first action) at the same state (teacher evaluated fresh from ground truth)
   expert ws / cs windows (offline_ws_check selection, same seed): P(into) on wrong-/correct-side expert states
-Usage: [STATES=v3] offline_gate.py PREFIX:EPOCH NAME  -> results/offline_gate.json (merged)
+Usage: [STATES=v3] [DUMP=1] offline_gate.py PREFIX:EPOCH NAME  -> results/offline_gate.json (merged)
   STATES=v3 adds the frozen teacher-v3 validation rollouts W0/W1 (held out from all training) to the policy states"""
 import json, os, pickle, sys
 DEV = os.environ.get("DEVICE", "cpu")
@@ -61,7 +61,7 @@ for tag, sets, mode in SRC:
                     rel = ee - cu[j]; r = np.linalg.norm(rel)
                     if np.linalg.norm(gr[e, j] - cu[j]) > 0.04 and 1e-6 < r < 0.06 and (rel / r) @ unit(gr[e, j] - cu[j]) > 0.3:
                         S.append(dict(obs=Z["obs"][e, t].reshape(-1).astype(np.float32), goal=Z["goal_obs"][e].reshape(-1).astype(np.float32),
-                                      ee=ee, cube=cu[j], cubes=cu, goals=gr[e], j=j, edge=edge_dist(cu[j]), src="%s_%s_%s" % (tag, s, mode)))
+                                      ee=ee, cube=cu[j], cubes=cu, goals=gr[e], j=j, edge=edge_dist(cu[j]), src="%s_%s_%s" % (tag, s, mode), ep=e))
                         break
 res_all = json.load(open(os.path.join(V2, "results/offline_gate.json"))) if os.path.exists(os.path.join(V2, "results/offline_gate.json")) else {}
 out = dict(model=spec, n_policy_ws_states=len(S), n_policy_ws_edge_states=int(sum(x["edge"] < 0.10 for x in S)))
@@ -86,6 +86,9 @@ out.update(pol_ws_all_p_into=float(into.mean()), pol_ws_edge_p_into=float(into[E
            pol_ws_all_teacher_v3_cos=float(np.nanmean(t3cos)), pol_ws_edge_teacher_v3_cos=float(np.nanmean(t3cos[E])),
            pol_ws_all_move_m=float(mag.mean()), pol_ws_edge_move_m=float(mag[E].mean()),
            pol_ws_all_p_away=float(away.mean()), pol_ws_edge_p_away=float(away[E].mean()), states=os.environ.get("STATES", "v1"))
+if os.environ.get("DUMP"):   # optional per-state dump for paired CIs (aggregates unchanged)
+    np.savez(os.path.join(V2, "results/offline_gate_states_%s.npz" % NAME), into=into, edge=edge, t3cos=t3cos, away=away, mag=mag,
+             cluster=np.array(["%s_%d" % (x["src"], x["ep"]) for x in S]))
 # expert states (same selection as offline_ws_check)
 raw = pickle.load(open(dsc._dict["dataset_path"], "rb"))
 so = raw["state_observations"][..., :2].astype(np.float64); gg = raw["state_goals"][:, 0, 1:, :2].astype(np.float64); act = raw["actions"]
