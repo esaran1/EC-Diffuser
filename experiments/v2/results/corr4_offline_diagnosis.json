@@ -1,0 +1,148 @@
+{
+ "registered_decision": "results/corr4_offline_decision.json: FAIL (near_edge_p_into, hover_teacher_cos); thresholds unchanged",
+ "criteria": {
+  "near_edge_p_into": {
+   "rule": "corr4 <= corr3 + 0.02",
+   "corr4": 0.36477272727272725,
+   "corr3": 0.34204545454545454,
+   "ctl10k": 0.4746212121212121,
+   "threshold": 0.362,
+   "missed_by": 0.0027,
+   "PASS": false
+  },
+  "hover_teacher_cos": {
+   "rule": "corr4 >= corr3 + 0.10",
+   "corr4": 0.013739947319341647,
+   "corr3": 0.0004968537083970901,
+   "ctl10k": -0.011520644332045568,
+   "threshold": 0.1005,
+   "missed_by": 0.0868,
+   "PASS": false
+  },
+  "expert_cs_p_into": {
+   "rule": "corr4 >= ctl10k - 0.03",
+   "corr4": 0.525390625,
+   "corr3": 0.52587890625,
+   "ctl10k": 0.52685546875,
+   "PASS": true
+  },
+  "expert_cs_demo_cos": {
+   "rule": "corr4 >= ctl10k - 0.02",
+   "corr4": 0.9209371478646062,
+   "corr3": 0.9199776485620532,
+   "ctl10k": 0.9278382353222696,
+   "PASS": true
+  }
+ },
+ "dump_reproduces_registered": {
+  "corr4": {
+   "near_edge_p_into": 0.3648
+  },
+  "corr3": {
+   "near_edge_p_into": 0.342
+  },
+  "ctl10k": {
+   "near_edge_p_into": 0.4746
+  }
+ },
+ "paired_near_edge_p_into": {
+  "corr4_minus_corr3": {
+   "diff": 0.0227,
+   "ci90": [
+    0.0106,
+    0.0361
+   ],
+   "n_states": 660,
+   "n_episodes": 194
+  },
+  "corr4_minus_ctl10k": {
+   "diff": -0.1098,
+   "ci90": [
+    -0.145,
+    -0.0742
+   ],
+   "n_states": 660,
+   "n_episodes": 194
+  },
+  "corr3_minus_ctl10k": {
+   "diff": -0.1326,
+   "ci90": [
+    -0.1703,
+    -0.0951
+   ],
+   "n_states": 660,
+   "n_episodes": 194
+  }
+ },
+ "paired_all_wrong_side_p_into": {
+  "corr4_minus_corr3": {
+   "diff": 0.0061,
+   "ci90": [
+    0.0024,
+    0.0098
+   ],
+   "n_states": 3400,
+   "n_episodes": 970
+  }
+ },
+ "paired_near_edge_p_away": {
+  "corr4_minus_corr3": {
+   "diff": -0.0307,
+   "ci90": [
+    -0.044,
+    -0.0192
+   ],
+   "n_states": 660,
+   "n_episodes": 194
+  }
+ },
+ "fit_to_own_labels": {
+  "train": {
+   "corr4_10k": 0.5658,
+   "corr3_10k": 0.4747,
+   "ctl10k": 0.4349
+  },
+  "heldout_ver": {
+   "corr4_10k": 0.5205,
+   "corr3_10k": 0.5126,
+   "ctl10k": 0.4835
+  },
+  "heldout_unver": {
+   "corr4_10k": 0.49,
+   "corr3_10k": 0.4655,
+   "ctl10k": 0.3734
+  },
+  "tr3_fill": {
+   "corr4_10k": 0.558,
+   "corr3_10k": 0.5569,
+   "ctl10k": 0.4777
+  }
+ },
+ "hover_state_behaviour": {
+  "corr4_10k": {
+   "p_into": 0.449185552407932,
+   "p_goal_side_close_next": 0.21689093484419264,
+   "move_m": 0.03500583628215217,
+   "frac_cos_gt_05": 0.2958883994126285
+  },
+  "corr3_10k": {
+   "p_into": 0.45555949008498586,
+   "p_goal_side_close_next": 0.2669971671388102,
+   "move_m": 0.03444434110013895,
+   "frac_cos_gt_05": 0.276798825256975
+  },
+  "ctl10k": {
+   "p_into": 0.6607648725212465,
+   "p_goal_side_close_next": 0.12128186968838527,
+   "move_m": 0.0677311505639458,
+   "frac_cos_gt_05": 0.302496328928047
+  }
+ },
+ "answers": {
+  "a_failed_to_learn_intended_behaviour": "YES at the targeted (hover) states: hover cos to v3 +0.013 vs corr3 (needed +0.10), hover P(goal-side close next) 0.217 vs 0.267, move 0.035 vs 0.034. corr4 partly fit the round-2 rows it trained on (cos to gen-r1 labels 0.566 vs corr3 0.475) but not held-out round-2 rows of the same distribution (0.521 vs 0.513); corr3 was already as aligned with gen r1 on risk-trigger states as corr4",
+  "b_increased_harmful_pushes": "near-edge wrong-side P(into) +0.023 vs corr3, episode-cluster 90% CI [0.011, 0.036]: a measurable increase; still far below ctl10k",
+  "c_lost_normal_pushing": "NO: expert correct-side P(into) 0.525 vs ctl10k 0.527, demo cos 0.921 vs 0.928 (both within margins; same as corr3)",
+  "d_improved_something": "only in-sample fit to its own round-2 rows; no held-out offline improvement over corr3 on any criterion",
+  "implication": "the risk trigger sampled states (median edge 8.4 cm) where corr3 already acted like the teacher; the hover states (4.3 cm) were not targeted -> motivates the hover-targeted trigger (gates_hov.json); the null held-out generalisation at a 2.45% dose is a recorded risk for that experiment"
+ }
+}
