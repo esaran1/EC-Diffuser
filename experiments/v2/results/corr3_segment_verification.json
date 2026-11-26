@@ -1,0 +1,9 @@
+{
+ "n": 600,
+ "source": "corr3 kept segments (tr3 T00-T31)",
+ "detour": 0.682,
+ "contact": 0.967,
+ "productive": 0.945,
+ "safe": 0.99,
+ "verified": 0.66
+}

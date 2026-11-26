@@ -28,7 +28,7 @@ N0 = O.n_episodes; raw = A.fields
 seg = man["segments"][0]; n_t = seg["t1"] - seg["t0"]
 idxs = [k for k, (i, s, e) in enumerate(A.indices) if i == N0]
 assert len(idxs) == n_t and [A.indices[k][1] for k in idxs] == list(range(n_t)), "windows start only at teacher steps"
-Z = np.load("experiments/v2/results/corrective/%s_%s_teacheron_R1.npz" % (man["tag"], seg["set"]))
+Z = np.load("experiments/v2/results/corrective/%s_%s_teacheron_R1.npz" % (seg.get("src", man["tag"]), seg["set"]))
 Ad = A.action_dim
 for st in range(n_t):
     b = A[idxs[st]]; tr = b.trajectories

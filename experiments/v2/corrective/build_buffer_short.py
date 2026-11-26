@@ -17,8 +17,9 @@ TARGET_FRAC, T, EXT = float(os.environ.get("TARGET_FRAC", "0.05")), 100, 4
 MAX_DUP = int(os.environ.get("MAX_DUP", "4"))
 
 
-def main(tag, sets, name):
-    keep, stats = [], dict(n=0, not_reached=0, escape=0, harm=0, no_progress=0, too_short=0, kept=0)
+def select(tag, sets, verify_fn=None):
+    """filtered segments of one collection (optionally also physically verified) -> keep, stats"""
+    keep, stats = [], dict(n=0, not_reached=0, escape=0, harm=0, no_progress=0, too_short=0, unverified=0, kept=0)
     for s in sets:
         J = json.load(open(os.path.join(OUT, "%s_%s_teacheron_R1.json" % (tag, s))))
         Z = np.load(os.path.join(OUT, "%s_%s_teacheron_R1.npz" % (tag, s)))
@@ -36,11 +37,20 @@ def main(tag, sets, name):
                 stats["no_progress"] += 1; continue
             if t1 - t0 < 2 or not (Z["mode"][e, t0:t1] == 1).all():
                 stats["too_short"] += 1; continue
+            if verify_fn is not None:
+                vr = verify_fn(st[e], gr[e], j, t0, t1)
+                if not vr["verified"]:
+                    stats["unverified"] += 1; continue
             tend = min(t1 + EXT, T)                               # last observation index kept
             keep.append(dict(set=s, ep=e, t0=t0, t1=t1, cube=j, obs=Z["obs"][e, t0:tend + 1].astype(np.float32),
                              act=Z["actions"][e, t0:tend].astype(np.float32), goal=Z["goal_obs"][e].astype(np.float32),
-                             state=st[e, t0:tend + 1].astype(np.float32), n_teacher=t1 - t0))
+                             state=st[e, t0:tend + 1].astype(np.float32), n_teacher=t1 - t0, src=tag))
             stats["kept"] += 1
+    return keep, stats
+
+
+def main(tag, sets, name):
+    keep, stats = select(tag, sets)
     mw = int(os.environ.get("MATCH_WINDOWS", "0"))           # window-matched baseline: keep segments in collection order
     if mw:                                                    # until teacher_windows * MAX_DUP >= MATCH_WINDOWS
         acc, cut = 0, len(keep)
@@ -49,9 +59,14 @@ def main(tag, sets, name):
             if acc * MAX_DUP >= mw:
                 cut = i + 1; break
         stats["match_windows_target"] = mw; stats["match_windows_cut"] = cut; keep = keep[:cut]
+    write(keep, stats, name, dict(tag=tag, sets=sets))
+
+
+def write(keep, stats, name, meta, dup=None):
     orig = pickle.load(open(ORIG, "rb")); N0 = orig["observations"].shape[0]
     n_orig_windows = N0 * (T - 1); w1 = int(sum(k["n_teacher"] for k in keep))
-    dup = int(np.clip(np.ceil(TARGET_FRAC * n_orig_windows / max(w1, 1) / (1 - TARGET_FRAC)), 1, MAX_DUP))
+    if dup is None:
+        dup = int(np.clip(np.ceil(TARGET_FRAC * n_orig_windows / max(w1, 1) / (1 - TARGET_FRAC)), 1, MAX_DUP))
     n_new = len(keep) * dup; out = {}
     for key, v in orig.items():
         if key in ("observations", "goals", "actions", "state_observations", "state_goals", "rewards", "terminals"):
@@ -71,11 +86,11 @@ def main(tag, sets, name):
             out["path_lengths"][n] = P; out["max_start"][n] = k["n_teacher"] - 1
     d = os.path.join(ROOT, "ecdiffuser-data/push_cubes/3C_randcolor_corrective"); os.makedirs(d, exist_ok=True)
     path = os.path.join(d, name + ".pkl"); pickle.dump(out, open(path, "wb"), protocol=4)
-    man = dict(name=name, path=path, original=ORIG, tag=tag, sets=sets, filter_stats=stats, n_segments_kept=len(keep),
+    man = dict(name=name, path=path, original=ORIG, **meta, filter_stats=stats, n_segments_kept=len(keep),
                teacher_windows=w1, dup=dup, n_corrective_episodes=n_new, n_original_windows=n_orig_windows,
                corrective_window_fraction=w1 * dup / (n_orig_windows + w1 * dup),
                teacher_steps_quantiles=np.quantile([k["n_teacher"] for k in keep], [.1, .5, .9]).tolist() if keep else None,
-               segments=[dict(set=k["set"], ep=k["ep"], t0=k["t0"], t1=k["t1"], cube=k["cube"]) for k in keep],
+               segments=[dict(set=k["set"], ep=k["ep"], t0=k["t0"], t1=k["t1"], cube=k["cube"], src=k["src"]) for k in keep],
                sha256=hashlib.sha256(open(path, "rb").read()).hexdigest())
     json.dump(man, open(os.path.join(OUT, name + "_manifest.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in man.items() if k != "segments"}, indent=1))

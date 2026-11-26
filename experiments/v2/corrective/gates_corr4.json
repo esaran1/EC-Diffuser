@@ -1,0 +1,41 @@
+{
+ "registered": "2026-11-26 ~00:30 EST, before any round-1 controller exists, any W4-W7 rollout, any corr4 collection or training",
+ "experiment": "corr4: near-edge detour-completion corrective data -- on-policy round 2 (corrections collected on the corr3 student's own state distribution), physically verified segments, quantity/mixture/updates/init matched to corr3",
+ "evidence": ["results/diag_contact_D_summary.json (corr3 new on-table failures: goal-side hover at near-edge cubes, 37 vs 8.5 steps)",
+              "corr3 hover states of new failures: teacher v3 acts (DEPART 66%, PATH 29%, BLOCKED 3.5%) but cos(corr3 action, v3 action) median 0.04 (0.65 in hover states of successes) -> correctable states the student did not learn",
+              "results/corr3_segment_verification.json: only 66% of corr3 kept segments physically contain detour -> productive from-behind contact"],
+ "teacher_selection": {
+  "rule": "gen round 1 iff it passes ALL of agentic/gates_gen2.json required_for_data_collection on W4-W7. Otherwise hand-written v3 iff the v3 arm on the SAME W4-W7 rollouts passes its own predefined gates (corrective/gates_v3.json G1-G6, unchanged thresholds). Otherwise: no collection, failure recorded, corr4 not run.",
+  "no_gate_changes": "thresholds, denominators (all triggered segments) and definitions are those already registered; W4-W7 are evaluated once"
+ },
+ "collection": {
+  "rollout_policy": "corr3_ext seed42 @ final (the student whose failures are being corrected); deployed policy never receives privileged information",
+  "trigger": "unchanged risk trigger (amendment 2, on-table); unchanged max segment (17 teacher steps)",
+  "sets": "C00-C15, seeds 20278000-20278015 (fresh; never evaluation); if verified teacher windows < 2556 after C00-C15, C16-C31 (seeds 20278016-31) once; no further",
+  "envs": 32
+ },
+ "segment_verification": "corrective/verify_segments.py (definition fixed on corr3 TRAINING segments only, before any round-2 data): build_buffer_short filter AND detour (at the first productive contact the EE has left the goal side, cube moves goal-ward and away from the hand) AND contact AND productive (>= 1.5 cm goal gain accumulated during contact steps and >= 2 cm net) AND safe (no escape, no unsafe disengage > 1 cm edge loss before contact, no harm)",
+ "buffer_matched_to_corr3": {
+  "total_teacher_windows": 5112, "dup": 2, "corrective_window_fraction": 0.0491,
+  "composition": "round-2 verified segments (collection order) up to 50% of the 5112 teacher windows, remainder filled with corr3's VERIFIED segments (collection order); original demonstrations unchanged; same windowing (max_start), goal semantics and normaliser",
+  "check": "test_buffer.py PASS; per-window audit that every corrective window's executed first action is a teacher label and its segment passed verify_segments"
+ },
+ "training_matched_to_corr3": "pandapush_corr3 config with ONLY dataset_path changed: canonical s42@400k warm start, LR 1e-5, warmup 100, EMA from 0, batch 32, dataloader seed 20260916, 5k + 5k ext legs (10k updates)",
+ "offline_gate_stop_condition": {
+  "held_out_states": ["policy wrong-side states V0-V5, W0/W1 (STATES=v3, as for corr3)", "corr3 hover states from D0-D7 new on-table failures (diagnostic rollouts, never trained on)"],
+  "pass_requires": ["near-edge P(into) <= corr3 + 0.02 (corr3 10k: 0.342)",
+                    "hover-state cos(student first action, v3 teacher action) mean > corr3's by >= 0.10",
+                    "expert correct-side P(into) >= ctl10k - 0.03 and expert cs demo cos >= ctl10k - 0.02 (no regression of normal pushing)"],
+  "if_fail": "no closed loop; record"
+ },
+ "closed_loop": {
+  "main": "corrected evaluator E0-E4s c3 R1,R2 (n=960) + c4 R1 (n=480), NFE4 euler fp16, paired vs ctl10k and vs corr3",
+  "contact": "fresh state-logged standalone rollouts D8-D15 (seeds 20276008-15) for corr4, corr3, ctl10k: recontact, productive pushing, hover duration on failing cube, off-table, failure categories (diag_contact.py, stuck = worst final cube)",
+  "hypotheses": {"H1_offtable_retained": "corr4 - ctl10k off-table episode paired 90% CI upper bound < 0 (c3)",
+                 "H2_on_table_failures": "corr4 on-table (non-off-table) failures < corr3's on the same c3 episodes (paired count + McNemar on the on-table-failure indicator)",
+                 "H3_success": "corr4 - corr3 c3 success, paired CI reported (no claim unless lower bound > 0)",
+                 "H4_hover": "D8-D15 mean hover steps near unsolved failing cube (per failure and per episode) corr4 < corr3"},
+  "replication": "seeds 43/44 only if H1 and H2 hold at seed 42"
+ },
+ "budget": "est. collection 0.6-1.2 GPU-h, train+eval ~1.1, D8-D15 x3 ~0.9; within the 46.44 ceiling after queued jobs"
+}
