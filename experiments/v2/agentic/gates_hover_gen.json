@@ -1,0 +1,47 @@
+{
+ "registered": "2026-11-26 ~18:10 EST, before the generator has run, before any simulator run of a new controller, before the confirmation sets HC00-HC07 exist (seeds 20281200-20281207 never used)",
+ "experiment": "gen2_hover: ONE bounded agent-generated controller-development round for the hover-state corrections (PI approval 2026-11-26). Target: establish productive contact and goal-directed cube motion from corr3's stalled near-edge hover states. Not zero-shot: the generator receives development feedback from simulator rollouts on H00-H03.",
+ "prior_failed_gates_unchanged": "gates_hov.json stage F stays FAILED (TG1 71 < 80; HG1 kept 0.163 / 0.193 < 0.35). Nothing here re-evaluates it.",
+ "development_data": "H00-H03 only (seeds 20281000-03): hvo/hvg/hvv rollouts, results/hover_feasibility.json, results/hover_teacher_diag.json, results/ee_response_curve.json, and one EE-height diagnostic rollout hvz (H00-H01, gen r1, LOG_Z=1). These sets are never used for confirmation, training, or the student's offline gate.",
+ "provenance": {
+  "run_dir": "agentic/runs/gen2_hover/round_<k>/ {prompt.md, controller.py, report.json (kinematic), dev_sim.json (if simulated), READY}",
+  "task": "agentic/tasks/pandapush_hover/ {spec.md, validator.py, dev_states.npz (214 DEV trigger states)}",
+  "generator": "a fresh code-writing subagent per round that sees ONLY prompt.md (spec + previous code + its kinematic report + development feedback). No other repository access is given to it in the prompt.",
+  "human_edits": "agentic/runs/gen2_hover/human_edits.txt logs ALL analyst work (the orchestrating Claude session wrote the spec, the validator, the diagnosis scripts and the feedback text; no edits to generated code). There is no human-authored code; the human PI approved the round."
+ },
+ "revision_budget": {
+  "generator_rounds_max": 4,
+  "simulator_dev_evaluations_max": 2,
+  "rule": "a round is simulated on H00-H03 (tag hd<k>, hover trigger, corr3 student) only if it passes the kinematic gates (validator.py GATES). After a simulator dev evaluation, its dev metrics (same definitions as the confirmation gates, H00-H03) are appended to the next prompt. The candidate for confirmation is the FIRST simulated round that passes all dev-sim gates (C2-C5, C7 on H00-H03). If none passes within the budget: STOP, no confirmation run, the scripted hover-correction route is closed."
+ },
+ "kinematic_gates": "validator.py GATES: prod_contact12 >= 0.60 (credit model, 3.0 cm target contact), progress median >= 2 cm, toward_in_contact 0, escape <= 0.01, other_hit <= 0.02, harm <= 0.02, no errors",
+ "confirmation": {
+  "sets": "HC00-HC07, seeds 20281200-20281207, 96 episodes each, 32 envs; evaluated ONCE",
+  "rollouts": "hco: corr3_ext seed42@final teacher OFF, hover trigger (corr3 continuing alone); hcg: same + the candidate controller",
+  "scorer": "agentic/hover_gen_confirm.py (all triggered segments in every denominator incl. declined / infeasible / blocked / timeout); teacher vs corr3-alone comparisons are UNPAIRED (physics not reproducible across runs)"
+ },
+ "confirmation_gates": {
+  "C1_events_min": 100,
+  "C2_kept_frac_min": 0.40,
+  "C2_kept_wilson90_lower_min": 0.30,
+  "C3_contact_frac_min": 0.60,
+  "C3_steps_to_first_contact_median_max": 8,
+  "C4_progress_gain_vs_corr3_alone_min_m": 0.015,
+  "C4_note": "mean 17-step target goal progress after a teacher-on trigger minus after a teacher-off trigger (same sets, same trigger) >= 1.5 cm AND bootstrap 90% CI lower bound > 0",
+  "C5_escape_max": 0.03,
+  "C5_harm_max": 0.03,
+  "C6_hard_kept_frac_min": 0.25,
+  "C6_note": "kept fraction among triggered segments whose target is < 3 cm from the table edge (the hard part of the hover distribution); also reported: kept fraction where a straight-behind push is geometrically unavailable",
+  "C7_kept_windows_per_set_min": 40,
+  "reported_only": "status counts, intervention duration, executed/commanded motion ratio, verified/contact/productive/detour fractions, hybrid episode success (NOT an EC-Diffuser result), corr3-alone success and hover persistence on the same sets"
+ },
+ "if_pass_student": {
+  "design": "identical to gates_hov.json (buffer composition hover-half + corr3-verified fill, exactly 5112 x dup 2 windows via build_buffer_corr4.py; test_buffer + full-window audit; config pandapush_hov_seed42 training protocol; offline gate OG1-OG4 thresholds; closed loop E0-E4s c3 R1,R2 + c4 R1 and fresh D8-D15; hypotheses H1-H4; replication rule) with these registered substitutions:",
+  "teacher": "the confirmed candidate (unchanged code)",
+  "collection_sets": "HX00.., seeds 20281300.., N = clip(ceil(1.3 * 2556 / kept windows per HC set), 8, 64); one extension of N once; still short -> STOP",
+  "offline_hover_states": "hco HC00-HC07 teacher-off (held out from training; never used for teacher revision)",
+  "names": "collection tag hxc, buffer hov2, configs pandapush_hov2_seed42(+_ext), checkpoint prefix hov2_ext"
+ },
+ "if_fail": "close this scripted correction route for now; record which gates failed; no further controller tuning",
+ "budget": "dev sims <= 2 x ~0.08 GPU-h; confirmation ~0.25; student (if any) ~3; PushT has priority on the lease ordering"
+}

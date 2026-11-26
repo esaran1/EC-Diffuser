@@ -1,0 +1,149 @@
+{
+ "source": "r2c C00..C30 even sets, all steps with |cmd|>0.1 mm and no cube within 6 cm of the EE (free motion)",
+ "table": [
+  {
+   "cmd": [
+    0,
+    0.01
+   ],
+   "n": 66744,
+   "executed_median": 0.0013,
+   "ratio_median": 0.91,
+   "ratio_q25_q75": [
+    0.9,
+    0.92
+   ],
+   "lateral_median": 0.0,
+   "ratio_if_moving_before": 0.94,
+   "ratio_if_at_rest_before": 0.91
+  },
+  {
+   "cmd": [
+    0.01,
+    0.02
+   ],
+   "n": 4344,
+   "executed_median": 0.0122,
+   "ratio_median": 0.91,
+   "ratio_q25_q75": [
+    0.89,
+    0.91
+   ],
+   "lateral_median": 0.0001,
+   "ratio_if_moving_before": 0.91,
+   "ratio_if_at_rest_before": 0.79
+  },
+  {
+   "cmd": [
+    0.02,
+    0.03
+   ],
+   "n": 2431,
+   "executed_median": 0.0213,
+   "ratio_median": 0.9,
+   "ratio_q25_q75": [
+    0.86,
+    0.91
+   ],
+   "lateral_median": 0.0004,
+   "ratio_if_moving_before": 0.91,
+   "ratio_if_at_rest_before": 0.65
+  },
+  {
+   "cmd": [
+    0.03,
+    0.04
+   ],
+   "n": 1918,
+   "executed_median": 0.0303,
+   "ratio_median": 0.9,
+   "ratio_q25_q75": [
+    0.85,
+    0.91
+   ],
+   "lateral_median": 0.0006,
+   "ratio_if_moving_before": 0.91,
+   "ratio_if_at_rest_before": 0.64
+  },
+  {
+   "cmd": [
+    0.04,
+    0.05
+   ],
+   "n": 1583,
+   "executed_median": 0.0393,
+   "ratio_median": 0.9,
+   "ratio_q25_q75": [
+    0.86,
+    0.91
+   ],
+   "lateral_median": 0.001,
+   "ratio_if_moving_before": 0.91,
+   "ratio_if_at_rest_before": 0.71
+  },
+  {
+   "cmd": [
+    0.05,
+    0.06
+   ],
+   "n": 1244,
+   "executed_median": 0.048,
+   "ratio_median": 0.9,
+   "ratio_q25_q75": [
+    0.83,
+    0.91
+   ],
+   "lateral_median": 0.0013,
+   "ratio_if_moving_before": 0.9,
+   "ratio_if_at_rest_before": 0.77
+  },
+  {
+   "cmd": [
+    0.06,
+    0.08
+   ],
+   "n": 1959,
+   "executed_median": 0.0602,
+   "ratio_median": 0.9,
+   "ratio_q25_q75": [
+    0.84,
+    0.91
+   ],
+   "lateral_median": 0.0019,
+   "ratio_if_moving_before": 0.9,
+   "ratio_if_at_rest_before": 0.8
+  },
+  {
+   "cmd": [
+    0.08,
+    0.1
+   ],
+   "n": 1996,
+   "executed_median": 0.079,
+   "ratio_median": 0.89,
+   "ratio_q25_q75": [
+    0.84,
+    0.91
+   ],
+   "lateral_median": 0.0027,
+   "ratio_if_moving_before": 0.9,
+   "ratio_if_at_rest_before": 0.85
+  },
+  {
+   "cmd": [
+    0.1,
+    0.13
+   ],
+   "n": 3400,
+   "executed_median": 0.1012,
+   "ratio_median": 0.89,
+   "ratio_q25_q75": [
+    0.85,
+    0.91
+   ],
+   "lateral_median": 0.0026,
+   "ratio_if_moving_before": 0.9,
+   "ratio_if_at_rest_before": 0.86
+  }
+ ]
+}

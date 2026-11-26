@@ -30,6 +30,7 @@ KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES, gen=[])   # 
 GEN_CLS = None   # --kind gen: Controller class from --controller (agentic/ framework; static-checked by agentic/core/sandbox.py)
 
 MAX_SEG, COOLDOWN = 30, 5
+LOG_Z = os.environ.get("LOG_Z") == "1"   # opt-in: also store entity heights (diagnostic)
 OUT = os.path.join(ROOT, "experiments/v2/results/corrective")
 
 
@@ -50,6 +51,7 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
     obs_a = np.zeros((n_ep, T + 1, 48, 10), np.float32); goal_a = np.zeros((n_ep, 48, 10), np.float32)   # exact (training data)
     act_a = np.zeros((n_ep, T, 3), np.float32); mode_a = np.zeros((n_ep, T), np.int8); ph_a = np.full((n_ep, T), -1, np.int8)
     seg_a = np.full((n_ep, T), -1, np.int16); st_a = np.zeros((n_ep, T + 1, n_obj + 1, 2), np.float32)
+    z_a = np.zeros((n_ep, T + 1, n_obj + 1), np.float32)   # entity heights, only filled/returned with LOG_Z=1 (opt-in diagnostic)
     g_rend = np.zeros((n_ep, n_obj, 2), np.float32); fxy = np.zeros((n_ep, n_obj, 2), np.float32)
     segs = []
     for bs in range(0, n_ep, nE):
@@ -74,7 +76,9 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
         for t in range(T):
             o = np.asarray(obs["achieved_goal"]).reshape(nE, -1); g = np.asarray(obs["desired_goal"]).reshape(nE, -1)
             obs_a[bs:bs + na, t] = o.reshape(nE, 48, 10)[:na]
-            st = entity_positions(env)[:, :, :2].astype(np.float64); st_a[bs:bs + na, t] = st[:na]
+            P3 = entity_positions(env); st = P3[:, :, :2].astype(np.float64); st_a[bs:bs + na, t] = st[:na]
+            if LOG_Z:
+                z_a[bs:bs + na, t] = P3[:na, :, 2]
             c = {0: torch.as_tensor(norm.normalize(o, "observations"), device=dev, dtype=torch.float32),
                  H - 1: torch.as_tensor(norm.normalize(g, "observations"), device=dev, dtype=torch.float32)}
             x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
@@ -126,7 +130,9 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
             obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
             if pcond:
                 prev[:, :diff.action_dim] = norm.normalize(a, "actions"); prev[:, diff.action_dim] = 1.0
-        st = entity_positions(env)[:, :, :2]; st_a[bs:bs + na, T] = st[:na]
+        P3 = entity_positions(env); st = P3[:, :, :2]; st_a[bs:bs + na, T] = st[:na]
+        if LOG_Z:
+            z_a[bs:bs + na, T] = P3[:na, :, 2]
         obs_a[bs:bs + na, T] = np.asarray(obs["achieved_goal"]).reshape(nE, 48, 10)[:na]
         for i in range(na):
             if teach[i] is not None:
@@ -134,7 +140,7 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
         fxy[bs:bs + na] = st[:na, 1:]
     fd = np.linalg.norm(fxy - g_rend, axis=-1).max(1)
     return dict(success=(fd <= SUCCESS_THRESH).astype(np.int8), final_d=fd, final_xy=fxy, goal_rendered=g_rend,
-                obs=obs_a, goal_obs=goal_a, actions=act_a, mode=mode_a, phase=ph_a, seg=seg_a, states=st_a), segs
+                obs=obs_a, goal_obs=goal_a, actions=act_a, mode=mode_a, phase=ph_a, seg=seg_a, states=st_a, **(dict(z=z_a) if LOG_Z else {})), segs
 
 
 def main():
