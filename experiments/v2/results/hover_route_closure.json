@@ -1,0 +1,13 @@
+{
+ "date": "2026-11-26",
+ "route": "scripted hover-state corrections (gates_hov.json stage F FAILED; gates_hover_gen.json round NOT run)",
+ "why_existing_teachers_fail": {
+  "dominant": "kinematic dead zone at the robot-base (-x) table edge: EE motion toward -x executes 0-1% beyond x=-0.19, 20% at [-0.19,-0.17), 43% at [-0.17,-0.15); 58/71 hover events there; verified 7% (gen r1) / 14% (v3) on that edge vs 50-78% on other edges; both teachers assume reach to x=-0.2675",
+  "workspace_feasibility": "goal-directed push contact reachable (x >= -0.17) for 32% of hover states (corr3 alone), 37% / 30% of gen r1 / v3 segments; verified 34-41% when reachable vs 7-12% when not",
+  "secondary_planner_weaknesses": "gen r1 re-issues blocked commands (stalls on repeated same-direction commands: 85% stalled) and reports 'pushed' without contact; v3 first disengages (median 4 steps away) then times out",
+  "not_the_cause": "intervention budget (shortest feasible path 1-3 steps at 5.4 cm/step) and free-motion control (0.9 of every command size executed)"
+ },
+ "consequence_for_corr3": "corr3 failures with an unsolved on-table cube ending at x < -0.17: 45% (36/80, D0-D7) vs ctl10k 20% (18/91); corr3 alone on H00-H03 38% (18/48). corr3's escape reduction partly converts off-table escapes into cubes trapped where no pushing controller can recover them; goals inside x < -0.17 are 3.6-4.6% of goals",
+ "decision": "close the scripted hover-correction route; gates unchanged; no generator round, no confirmation run, no student",
+ "suggested_next_mechanism": "prevention rather than recovery: supervision at the moment a cube is about to enter the base-side dead zone (cube moving toward x < -0.17 while its goal lies outside it), i.e. before the unrecoverable state; requires a new pre-registration and PI approval"
+}

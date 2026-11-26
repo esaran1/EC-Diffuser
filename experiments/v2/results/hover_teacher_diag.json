@@ -2449,5 +2449,70 @@
     "detour,productive": 1
    }
   }
+ },
+ "measured_workspace": {
+  "finding": "EE cannot move toward the robot base beyond x ~ -0.19 at table height (commands toward -x execute 0-1%% for x < -0.19, 20%% at [-0.19,-0.17), 43%% at [-0.17,-0.15), 70%% at [-0.15,-0.10), 83%% elsewhere; EE rises ~2 cm there). 58/71 hover events are at the -x (base-side) edge; teachers verify 7%% (gen r1) / 14%% (v3) there vs 50-78%% on other edges. Teachers assume reach to x = -0.2675.",
+  "feasibility_with_workspace_limit": {
+   "x_min_-0.15": {
+    "hvo": {
+     "n": 71,
+     "frac_push_contact_in_workspace": 0.225
+    },
+    "hvg": {
+     "n": 86,
+     "frac_push_contact_in_workspace": 0.233,
+     "verified_if_feasible": 0.5,
+     "verified_if_infeasible": 0.076,
+     "n_feasible": 20
+    },
+    "hvv": {
+     "n": 57,
+     "frac_push_contact_in_workspace": 0.158,
+     "verified_if_feasible": 0.667,
+     "verified_if_infeasible": 0.125,
+     "n_feasible": 9
+    }
+   },
+   "x_min_-0.17": {
+    "hvo": {
+     "n": 71,
+     "frac_push_contact_in_workspace": 0.324
+    },
+    "hvg": {
+     "n": 86,
+     "frac_push_contact_in_workspace": 0.372,
+     "verified_if_feasible": 0.344,
+     "verified_if_infeasible": 0.074,
+     "n_feasible": 32
+    },
+    "hvv": {
+     "n": 57,
+     "frac_push_contact_in_workspace": 0.298,
+     "verified_if_feasible": 0.412,
+     "verified_if_infeasible": 0.125,
+     "n_feasible": 17
+    }
+   },
+   "x_min_-0.19": {
+    "hvo": {
+     "n": 71,
+     "frac_push_contact_in_workspace": 0.465
+    },
+    "hvg": {
+     "n": 86,
+     "frac_push_contact_in_workspace": 0.477,
+     "verified_if_feasible": 0.317,
+     "verified_if_infeasible": 0.044,
+     "n_feasible": 41
+    },
+    "hvv": {
+     "n": 57,
+     "frac_push_contact_in_workspace": 0.439,
+     "verified_if_feasible": 0.32,
+     "verified_if_infeasible": 0.125,
+     "n_feasible": 25
+    }
+   }
+  }
  }
 }

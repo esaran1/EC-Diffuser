@@ -1,0 +1,10 @@
+gen2_hover (gates_hover_gen.json, registered 2026-11-26 ~18:10): NO generator round was run.
+Analyst work (orchestrating Claude session; no human code): hover_teacher_diag.py, ee_response_curve.json, the
+pandapush_hover validator + dev_states.npz, and one LOG_Z development rollout (hvz, H00-H01, gen r1).
+Before the generator ran, the development analysis showed the target state distribution is dominated by a kinematic
+dead zone (results/hover_teacher_diag.json -> measured_workspace): the EE cannot move toward the robot base beyond
+x ~ -0.19 at table height; 58/71 hover events are at the base-side edge; a goal-directed push contact lies inside the
+reachable workspace for only ~32% of hover states (x >= -0.17; 44-48% at the optimistic x >= -0.19). The registered
+confirmation gate C2 (kept >= 0.40 of ALL triggered states) is therefore unreachable by any pushing controller, so
+running the round would only spend compute on a predictable failure. The route is closed as PHYSICALLY INFEASIBLE
+for the dominant states (not a planner-weakness result); no gate was changed, no confirmation set (HC00-HC07) was created.
