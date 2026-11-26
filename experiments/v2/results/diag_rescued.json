@@ -1,0 +1,231 @@
+{
+ "note": "A=corr3_10k, B=ctl10k, c3 R1+R2 n=960 paired",
+ "new_failures": {
+  "A": {
+   "final_d": 0.2235,
+   "d_min": 0.1533,
+   "t_last_improve": 27.4776,
+   "still_progressing": 0.14925373134328357,
+   "act_mag_last30": 0.2205,
+   "act_mag_all": 0.3214,
+   "n_cubes_failed": 1.4478,
+   "off_table": 0.4626865671641791,
+   "d_at": [
+    0.3011,
+    0.2233,
+    0.2238,
+    0.2278,
+    0.2235
+   ],
+   "n": 67
+  },
+  "B_same_eps": {
+   "final_d": 0.0189,
+   "d_min": 0.0184,
+   "t_last_improve": 35.6418,
+   "still_progressing": 0.014925373134328358,
+   "act_mag_last30": 0.0324,
+   "act_mag_all": 0.2468,
+   "n_cubes_failed": 0.0,
+   "off_table": 0.0,
+   "d_at": [
+    0.301,
+    0.0793,
+    0.0251,
+    0.0194,
+    0.0189
+   ],
+   "n": 67
+  }
+ },
+ "rescued": {
+  "A_same_eps": {
+   "final_d": 0.019,
+   "d_min": 0.0188,
+   "t_last_improve": 42.0385,
+   "still_progressing": 0.0641025641025641,
+   "act_mag_last30": 0.0404,
+   "act_mag_all": 0.2437,
+   "n_cubes_failed": 0.0,
+   "off_table": 0.0,
+   "d_at": [
+    0.2909,
+    0.1023,
+    0.0467,
+    0.0255,
+    0.019
+   ],
+   "n": 78
+  },
+  "B": {
+   "final_d": 0.3035,
+   "d_min": 0.1823,
+   "t_last_improve": 13.6282,
+   "still_progressing": 0.01282051282051282,
+   "act_mag_last30": 0.2644,
+   "act_mag_all": 0.3996,
+   "n_cubes_failed": 1.3462,
+   "off_table": 0.7435897435897436,
+   "d_at": [
+    0.2911,
+    0.2728,
+    0.2892,
+    0.294,
+    0.3035
+   ],
+   "n": 78
+  }
+ },
+ "both_fail": {
+  "A": {
+   "final_d": 0.2557,
+   "d_min": 0.1828,
+   "t_last_improve": 16.8,
+   "still_progressing": 0.03333333333333333,
+   "act_mag_last30": 0.2504,
+   "act_mag_all": 0.3527,
+   "n_cubes_failed": 1.5667,
+   "off_table": 0.36666666666666664,
+   "d_at": [
+    0.3282,
+    0.2582,
+    0.2433,
+    0.2489,
+    0.2557
+   ],
+   "n": 30
+  },
+  "B": {
+   "final_d": 0.2761,
+   "d_min": 0.172,
+   "t_last_improve": 21.3667,
+   "still_progressing": 0.1,
+   "act_mag_last30": 0.2886,
+   "act_mag_all": 0.4186,
+   "n_cubes_failed": 1.4,
+   "off_table": 0.6666666666666666,
+   "d_at": [
+    0.3269,
+    0.2653,
+    0.2823,
+    0.2762,
+    0.2761
+   ],
+   "n": 30
+  }
+ },
+ "both_success": {
+  "A": {
+   "final_d": 0.0176,
+   "d_min": 0.0173,
+   "t_last_improve": 33.1554,
+   "still_progressing": 0.017834394904458598,
+   "act_mag_last30": 0.0253,
+   "act_mag_all": 0.2083,
+   "n_cubes_failed": 0.0,
+   "off_table": 0.0,
+   "d_at": [
+    0.2746,
+    0.0618,
+    0.0237,
+    0.0184,
+    0.0176
+   ],
+   "n": 785
+  },
+  "B": {
+   "final_d": 0.018,
+   "d_min": 0.0177,
+   "t_last_improve": 32.9669,
+   "still_progressing": 0.017834394904458598,
+   "act_mag_last30": 0.0241,
+   "act_mag_all": 0.2125,
+   "n_cubes_failed": 0.0,
+   "off_table": 0.0,
+   "d_at": [
+    0.2746,
+    0.0532,
+    0.0219,
+    0.019,
+    0.018
+   ],
+   "n": 785
+  }
+ },
+ "all": {
+  "A": {
+   "final_d": 0.0395,
+   "d_min": 0.0321,
+   "t_last_improve": 32.9698,
+   "still_progressing": 0.03125,
+   "act_mag_last30": 0.0472,
+   "act_mag_all": 0.2236,
+   "n_cubes_failed": 0.15,
+   "off_table": 0.04375,
+   "d_at": [
+    0.2795,
+    0.0825,
+    0.0464,
+    0.0408,
+    0.0395
+   ],
+   "n": 960
+  },
+  "B": {
+   "final_d": 0.0493,
+   "d_min": 0.0359,
+   "t_last_improve": 31.2198,
+   "still_progressing": 0.019791666666666666,
+   "act_mag_last30": 0.0525,
+   "act_mag_all": 0.2366,
+   "n_cubes_failed": 0.1531,
+   "off_table": 0.08125,
+   "d_at": [
+    0.2794,
+    0.0795,
+    0.0519,
+    0.0494,
+    0.0493
+   ],
+   "n": 960
+  }
+ },
+ "all_failures": {
+  "A": {
+   "final_d": 0.2335,
+   "d_min": 0.1625,
+   "t_last_improve": 24.1753,
+   "still_progressing": 0.1134020618556701,
+   "act_mag_last30": 0.2298,
+   "act_mag_all": 0.3311,
+   "n_cubes_failed": 1.4845,
+   "off_table": 0.4329896907216495,
+   "d_at": [
+    0.3094,
+    0.2341,
+    0.2298,
+    0.2343,
+    0.2335
+   ],
+   "n": 97
+  },
+  "B": {
+   "final_d": 0.2959,
+   "d_min": 0.1794,
+   "t_last_improve": 15.7778,
+   "still_progressing": 0.037037037037037035,
+   "act_mag_last30": 0.2711,
+   "act_mag_all": 0.4048,
+   "n_cubes_failed": 1.3611,
+   "off_table": 0.7222222222222222,
+   "d_at": [
+    0.301,
+    0.2707,
+    0.2873,
+    0.2891,
+    0.2959
+   ],
+   "n": 108
+  }
+ }
+}

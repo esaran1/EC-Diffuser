@@ -42,6 +42,8 @@ dataset_config = utils.Config(
     # corrective-data arm: normaliser fitted on the ORIGINAL dataset (forwarded only when configured)
     **({'normalizer_dataset_path': args.normalizer_dataset_path}
        if getattr(args, 'normalizer_dataset_path', None) else {}),
+    # previous-action conditioning arm (experiments/v2/prevact): forwarded only when ON
+    **({'prev_action_cond': True} if getattr(args, 'prev_action_cond', False) else {}),
 )
 
 
@@ -82,6 +84,9 @@ model_config = utils.Config(
     **{k: getattr(args, k) for k in ('loop_start', 'loop_end', 'n_loops', 'loop_xsa',
                                      'rope_mode', 'rope_base', 'qk_norm')
        if getattr(args, k, None) is not None},
+    # previous-action conditioning arm: forwarded only when ON (model_config.pkl of
+    # every existing run is unchanged); the flow wrapper reads it off the model
+    **({'prev_action_cond': True} if getattr(args, 'prev_action_cond', False) else {}),
 )
 
 diffusion_config = utils.Config(

@@ -67,6 +67,9 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
         gp = np.asarray(env.goal_pos, dtype=np.float32)[:, :n_obj, :2]; g_rend[bs:bs + na] = gp[:na]
         goal_a[bs:bs + na] = np.asarray(obs["desired_goal"]).reshape(nE, 48, 10)[:na]
         teach = [None] * nE; cool = [0] * nE; seg_id = [-1] * nE
+        pcond = bool(getattr(diff, "prev_action_cond", False))   # prev-action-conditioned models only; else unchanged
+        if pcond:   # [normalized previously EXECUTED action (policy or teacher), valid]; zeros + invalid at t=0
+            prev = np.zeros((nE, diff.action_dim + 1), np.float32)
         for t in range(T):
             o = np.asarray(obs["achieved_goal"]).reshape(nE, -1); g = np.asarray(obs["desired_goal"]).reshape(nE, -1)
             obs_a[bs:bs + na, t] = o.reshape(nE, 48, 10)[:na]
@@ -74,8 +77,9 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
             c = {0: torch.as_tensor(norm.normalize(o, "observations"), device=dev, dtype=torch.float32),
                  H - 1: torch.as_tensor(norm.normalize(g, "observations"), device=dev, dtype=torch.float32)}
             x0 = batch_noise(R, set_id, idx, t, (H, diff.transition_dim), dev)
+            pkw = {"prev_action": torch.as_tensor(prev, device=dev, dtype=torch.float32)} if pcond else {}
             with torch.no_grad():
-                s = diff.conditional_sample(c, n_steps=4, noise=x0, solver="euler", verbose=False)
+                s = diff.conditional_sample(c, n_steps=4, noise=x0, solver="euler", verbose=False, **pkw)
             a = norm.unnormalize(s.trajectories[:, 0, :diff.action_dim].cpu().numpy(), "actions").astype(np.float32)
             for i in range(na):
                 ee, cubes = st[i, 0], st[i, 1:]
@@ -116,6 +120,8 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
                     cool[i] -= 1
             act_a[bs:bs + na, t] = a[:na]
             obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
+            if pcond:
+                prev[:, :diff.action_dim] = norm.normalize(a, "actions"); prev[:, diff.action_dim] = 1.0
         st = entity_positions(env)[:, :, :2]; st_a[bs:bs + na, T] = st[:na]
         obs_a[bs:bs + na, T] = np.asarray(obs["achieved_goal"]).reshape(nE, 48, 10)[:na]
         for i in range(na):
@@ -133,6 +139,7 @@ def main():
     ap.add_argument("--teacher", choices=("on", "off"), required=True); ap.add_argument("--R", type=int, default=1)
     ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
     ap.add_argument("--kind", choices=("full", "short", "v3", "gen"), default="full"); ap.add_argument("--controller", default=None)
+    ap.add_argument("--loadpath", default="canon/seed42"); ap.add_argument("--epoch", default="400000")   # policy under test (default: canonical s42)
     ap.add_argument("--envs", type=int, default=16)
     ap.add_argument("--trigger", choices=("risk", "uniform"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
@@ -144,7 +151,8 @@ def main():
     os.chdir(ROOT)
     args = Args(); utils.set_global_device(args.device); args.num_entity = 3; args.num_envs = cli.envs
     env = setup_isaac_env(args); env.horizon = args.max_episode_length
-    exp = utils.load_diffusion("data", args.dataset, "canon/seed42", epoch="400000", seed=args.seed, is_diffusion=True,
+    os.environ["EC_LOAD_WEIGHTS_ONLY"] = "1"   # rollouts only: weights/EMA; no data-stream replay
+    exp = utils.load_diffusion("data", args.dataset, cli.loadpath, epoch=cli.epoch, seed=args.seed, is_diffusion=True,
                                override_dataset_path=DATASET)
     dev = args.device; norm = exp.dataset.normalizer; diff = exp.ema; diff.eval(); install_precision(diff.model); diff.model._prec = "fp16"
     for name, seed in zip(cli.sets.split(","), [int(x) for x in cli.seeds.split(",")]):
@@ -158,7 +166,7 @@ def main():
         t0 = time.time()
         res, val = monitored(lambda: rollout(diff, env, args, ep, set_key(ep["sha256"]), cli.R, dev, norm, cli.teacher == "on", cli.kind, cli.trigger, cli.q))
         meta = dict(unit=unit, set=name, set_seed=seed, set_sha256=ep["sha256"], teacher=cli.teacher, R=cli.R, nfe=4, precision="fp16",
-                    ckpt="canon/seed42@400000", ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push/canon/seed42/state_400000.pt"))),
+                    ckpt="%s@%s" % (cli.loadpath, cli.epoch), ckpt_sha256=sha256(os.path.realpath(os.path.join(ROOT, "data/panda_push", cli.loadpath, "state_%s.pt" % cli.epoch))),
                     max_seg=MAX_SEG if cli.kind == "full" else 15 if cli.kind == "short" else 17, controller=cli.controller, controller_sha256=sha256(cli.controller) if cli.controller else None, phases=list(KIND_PHASES[cli.kind]), num_envs=cli.envs, trigger=cli.trigger, q=cli.q, cooldown=COOLDOWN, kind=cli.kind, wall_s=time.time() - t0, **val)
         if res is not None:
             out, segs = res

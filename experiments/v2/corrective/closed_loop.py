@@ -30,6 +30,7 @@ def main(a, b, name, ne=3, Rs=("1", "2")):
     res = dict(A=a, B=b, num_entity=ne, R=list(Rs), sets=list(SETS), success=A.pair(X["s"], Y["s"]),
                offtable_episode=[float(X["off"].any(1).mean()), float(Y["off"].any(1).mean())],
                offtable_cube=[float(X["off"].mean()), float(Y["off"].mean())],
+               offtable_episode_paired=A.pair(X["off"].any(1), Y["off"].any(1)),   # paired McNemar/bootstrap on off-table EPISODE indicator (A-B; negative = fewer escapes)
                offtable_paired_disc=[int((X["off"].any(1) & ~Y["off"].any(1)).sum()), int((~X["off"].any(1) & Y["off"].any(1)).sum())],
                fail_categories=dict(A=cc(~X["s"], X["cat"]), B=cc(~Y["s"], Y["cat"])),
                rescued=int(resc.sum()), rescued_B_category=cc(resc, Y["cat"]), rescued_B_offtable=int(Y["off"][resc].any(1).sum()),

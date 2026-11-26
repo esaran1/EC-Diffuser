@@ -76,6 +76,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
         pick = np.zeros((n_ep, T), np.int8)
     assert not (med_k > 1 and cand_k > 1)
     KK = max(med_k, cand_k)
+    ad = diff.action_dim
+    pcond = bool(getattr(diff, "prev_action_cond", False))   # prev-action-conditioned models only; else unchanged
     if cand_k > 1:
         cand = np.zeros((n_ep, T, cand_k, H - 1, diff.action_dim), np.float32)     # normalised planned actions
     if extra:
@@ -100,6 +102,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
             inner.random_obj_colors = rc
         gp = np.asarray(env.goal_pos, dtype=np.float32)[:, :n_obj, :2]
         g_rend[bs:bs + na] = gp[:na]; g_int[bs:bs + na] = np.asarray(ep["goal"][idx])[:na]
+        if pcond:   # [normalized previously EXECUTED action, valid]; zeros + invalid before the first step
+            prev = np.zeros((nE, ad + 1), np.float32)
         for t in range(T):
             o = np.asarray(obs["achieved_goal"]).reshape(nE, -1)
             g = np.asarray(obs["desired_goal"]).reshape(nE, -1)
@@ -112,9 +116,12 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
                 x0 = torch.cat([x0] + [batch_noise(consensus_noise_realization(R, k), set_id, idx, t, (H, diff.transition_dim), dev)
                                        for k in range(1, KK)], 0)
                 c = {kk: v.repeat(KK, 1) for kk, v in c.items()}
+            pkw = {}
+            if pcond:
+                pkw["prev_action"] = torch.as_tensor(prev, device=dev, dtype=torch.float32).repeat(KK, 1)
             torch.cuda.synchronize(); t0 = time.perf_counter()
             with torch.no_grad():
-                s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False)
+                s = diff.conditional_sample(c, n_steps=nfe, noise=x0, solver=solver, verbose=False, **pkw)
                 if med_k > 1:
                     tr = s.trajectories.view(med_k, nE, H, -1)
                     mi = medoid_index(tr[:, :, :H - 1, :diff.action_dim].reshape(med_k, nE, -1))
@@ -136,6 +143,8 @@ def rollout(diff, env, args, ep, set_id, R, nfe, solver, dev, norm, head=None, t
             if probe is not None:
                 probe.begin()
             obs, _, _, _ = env.step(torch.as_tensor(a, device=dev, dtype=torch.float32))
+            if pcond:
+                prev[:, :ad] = norm.normalize(np.asarray(a, np.float32), "actions"); prev[:, ad] = 1.0
             st = entity_positions(env)
             if extra:
                 acts_raw[bs:bs + na, t] = a_pol[:na]; ent[bs:bs + na, t] = st[:na]

@@ -72,12 +72,19 @@ class UWMConditionalFlowMatching(ConditionalFlowMatching):
         return xt
 
     def _call_two_time_model(self, x, cond, t_s, t_a):
+        if self._active_prev_action is None:
+            return self.model(x, cond, t_s * self.time_scale,
+                              time_action=t_a * self.time_scale)
         return self.model(x, cond, t_s * self.time_scale,
-                          time_action=t_a * self.time_scale)
+                          time_action=t_a * self.time_scale,
+                          prev_action=self._active_prev_action)
 
     # ------------------------------------------------ loss
-    def loss(self, x, cond):
-        return self._compute_two_time_loss(x, cond)
+    def loss(self, x, cond, prev_action=None):
+        if not self.prev_action_cond and prev_action is None:
+            return self._compute_two_time_loss(x, cond)
+        with self._prev_action_scope(prev_action):
+            return self._compute_two_time_loss(x, cond)
 
     def _compute_two_time_loss(self, x1, cond, x0=None, t_s=None, t_a=None,
                                return_details=False):
@@ -149,7 +156,7 @@ class UWMConditionalFlowMatching(ConditionalFlowMatching):
     def conditional_sample(self, cond, horizon=None, sort_by_value=True,
                            return_attention=False, n_steps=None,
                            return_chain=False, return_diffusion=None,
-                           verbose=True, **sample_kwargs):
+                           verbose=True, prev_action=None, **sample_kwargs):
         path = getattr(self, "inference_path", None)
         if path is None or path == "P0_diagonal":
             # exact inherited behaviour; P0 is analytically the same update
@@ -157,8 +164,12 @@ class UWMConditionalFlowMatching(ConditionalFlowMatching):
                 cond, horizon=horizon, sort_by_value=sort_by_value,
                 return_attention=return_attention, n_steps=n_steps,
                 return_chain=return_chain, return_diffusion=return_diffusion,
-                verbose=verbose, **sample_kwargs)
+                verbose=verbose, prev_action=prev_action, **sample_kwargs)
+        with self._prev_action_scope(prev_action):
+            return self._path_sample(cond, path, horizon, return_attention, n_steps,
+                                     return_chain)
 
+    def _path_sample(self, cond, path, horizon, return_attention, n_steps, return_chain):
         from .diffusion import Sample
         if return_attention:
             raise ValueError("UWMConditionalFlowMatching does not return attention maps")

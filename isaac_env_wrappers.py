@@ -233,6 +233,8 @@ class IsaacPandaPushGoalSB3Wrapper(GoalEnv, SB3VecEnvAdapter):
         self.goal_pos = goal_observation[:, 1:, :-(self.num_objects+1)]
         if self.push_t:
             self.goal_pos = self.goal_pos[:, :self.num_goal_objects]
+        if getattr(self.env, "full_pose", False):  # OPT-IN (fullPose): keep the goal state rows incl. EE for collectors
+            self.goal_state_obs = goal_observation
         self.goal_image = self._get_image_obs(goal_obs_dict)
 
         # create GoalEnv observation
@@ -318,6 +320,9 @@ class IsaacPandaPushGoalSB3Wrapper(GoalEnv, SB3VecEnvAdapter):
         vec_info["max_obj_dist"] = max_obj_dist
         if self.push_t:
             vec_info["ori_dist"] = ori_dist
+        if self.push_t and getattr(self.env, "full_pose", False):  # OPT-IN P5: full-pose fields from the hook
+            vec_info["fullpose_success_frac"] = self.fullpose_success_frac
+            vec_info["fullpose_pos_dist"] = self.fullpose_pos_dist
 
         # set done flag
         done = episode_done.cpu().numpy()  # shouldn't get done signal even if reached goal

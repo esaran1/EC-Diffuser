@@ -1,5 +1,6 @@
 """Conditional straight-path flow matching for trajectory generation."""
 
+import contextlib
 import math
 import numbers
 from collections.abc import Mapping
@@ -12,6 +13,12 @@ from .diffusion import Sample
 
 class ConditionalFlowMatching(nn.Module):
     """Train and sample a conditional velocity field with forward Euler integration."""
+
+    # Opt-in previous-action conditioning (experiments/v2/prevact). Mirrors the
+    # denoiser's `prev_action_cond`; when False every code path below is the
+    # unchanged canonical one (no prev_action kwarg ever reaches the model).
+    prev_action_cond = False
+    _active_prev_action = None
 
     def __init__(
         self,
@@ -66,6 +73,7 @@ class ConditionalFlowMatching(nn.Module):
             n_solver_steps, n_diffusion_steps, n_timesteps
         )
         self.model = model
+        self.prev_action_cond = bool(getattr(model, "prev_action_cond", False))
         self.horizon = horizon
         self.observation_dim = observation_dim
         self.action_dim = action_dim
@@ -278,8 +286,32 @@ class ConditionalFlowMatching(nn.Module):
             mask[:, self.horizon - 1, :self.action_dim] = False
         return mask
 
+    @contextlib.contextmanager
+    def _prev_action_scope(self, prev_action):
+        """Make `prev_action` ([B, action_dim+1]: normalized a_{t-1}, valid bit)
+        visible to every model call inside the block. Strict about the flag."""
+        if not self.prev_action_cond:
+            if prev_action is not None:
+                raise ValueError("prev_action given to a wrapper whose model has prev_action_cond=False")
+            yield
+            return
+        if prev_action is None:
+            raise ValueError("this model has prev_action_cond=True: pass prev_action "
+                             "([B, action_dim+1]; zeros with valid bit 0 at episode start)")
+        if not torch.is_tensor(prev_action) or prev_action.ndim != 2 \
+                or prev_action.shape[1] != self.action_dim + 1:
+            raise ValueError("prev_action must be a [B, action_dim+1] tensor")
+        saved, self._active_prev_action = self._active_prev_action, prev_action
+        try:
+            yield
+        finally:
+            self._active_prev_action = saved
+
     def _call_model(self, x, cond, model_time):
-        prediction = self.model(x, cond, model_time)
+        if self._active_prev_action is None:
+            prediction = self.model(x, cond, model_time)
+        else:
+            prediction = self.model(x, cond, model_time, prev_action=self._active_prev_action)
         if not torch.is_tensor(prediction):
             raise TypeError("velocity model must return a tensor")
         if prediction.shape != x.shape:
@@ -377,12 +409,24 @@ class ConditionalFlowMatching(nn.Module):
             return loss, info, details
         return loss, info
 
-    def loss(self, x, cond):
+    def loss(self, x, cond, prev_action=None):
         """Return scalar conditional flow-matching loss and detached metrics."""
-        return self._compute_flow_loss(x, cond)
+        if not self.prev_action_cond and prev_action is None:
+            return self._compute_flow_loss(x, cond)
+        with self._prev_action_scope(prev_action):
+            return self._compute_flow_loss(x, cond)
 
     @torch.no_grad()
-    def conditional_sample(
+    def conditional_sample(self, cond, *args, prev_action=None, **kwargs):
+        """See `_conditional_sample`. `prev_action` is required iff the model was
+        built with prev_action_cond=True; otherwise it must be None (canonical path)."""
+        if not self.prev_action_cond and prev_action is None:
+            return self._conditional_sample(cond, *args, **kwargs)
+        with self._prev_action_scope(prev_action):
+            return self._conditional_sample(cond, *args, **kwargs)
+
+    @torch.no_grad()
+    def _conditional_sample(
         self,
         cond,
         horizon=None,

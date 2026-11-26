@@ -34,10 +34,10 @@ class TwoTimePINTDenoiser(AdaLNPINTDenoiser):
         self.adaln_state_weight = float(adaln_state_weight)
 
     def forward(self, x, cond, time, time_action=None, return_attention=False,
-                *, interval=None):
+                *, interval=None, prev_action=None):
         if time_action is None:
             return super().forward(x, cond, time, return_attention=return_attention,
-                                   interval=interval)
+                                   interval=interval, prev_action=prev_action)
 
         bs, T, f = x.size()
         actions = x[:, :, :self.action_dim]
@@ -61,6 +61,12 @@ class TwoTimePINTDenoiser(AdaLNPINTDenoiser):
         # --- the two-time part: shared time_mlp, per-token-group injection ---
         e_state = self._time_embedding(time, interval)          # [bs, D]
         e_action = self._time_embedding(time_action, interval)  # [bs, D]
+        # opt-in prev-action conditioning: same additive injection as the parent
+        # (zero-init => exact no-op at warm start); flag-off never enters the branch
+        p_embed = self._prev_action_embedding(prev_action, e_state)
+        if p_embed is not None:
+            e_state = e_state + p_embed
+            e_action = e_action + p_embed
 
         x_proj = torch.empty_like(x_cat)
         x_proj[:, :, 0, :] = x_cat[:, :, 0, :] + e_action[:, None, :]

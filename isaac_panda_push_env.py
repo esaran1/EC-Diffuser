@@ -124,6 +124,11 @@ class IsaacPandaPush(IsaacVecEnv):
         self.adjacent_goals = self.cfg["env"].get("AdjacentGoals", False)
         self.ordered_push = self.cfg["env"].get("OrderedPush", False)
         self.push_t = self.cfg["env"].get("PushT", False)
+        # OPT-IN full-pose PushT mode (experiments/v2/pusht/fullpose_env_patch.md P1-P3, P5). Default False: every
+        # code path guarded by self.full_pose is skipped and legacy behaviour is unchanged.
+        self.full_pose = bool(self.cfg["env"].get("fullPose", False))
+        self.full_pose_min_dist_ee = float(self.cfg["env"].get("fullPoseMinDistEE", 0.11))  # EE-T spawn gap (m)
+        self.full_pose_min_dist_obj = float(self.cfg["env"].get("fullPoseMinDistObj", 0.17))  # T-T spawn gap (m)
 
         self.random_obj_colors = self.cfg["env"].get("RandColor", False)
         self.random_obj_num = self.cfg["env"].get("RandNumObj", False)
@@ -603,9 +608,12 @@ class IsaacPandaPush(IsaacVecEnv):
         })
         # Cubes
         for key in self._obj_state_dict:
+            obj_quat = self._obj_state_dict[key][:, 3:7]
+            if self.full_pose:  # P1: canonical sign w >= 0 -> angle in [0, pi], |aa_z| <= pi < clipObservations 3.15
+                obj_quat = obj_quat * torch.where(obj_quat[:, 3:4] < 0, -1.0, 1.0)  # new tensor; sim state untouched
             self.states.update({
                 f"{key}_pos": self._obj_state_dict[key][:, :3],
-                f"{key}_ori": quat2axisangle(self._obj_state_dict[key][:, 3:7]),
+                f"{key}_ori": quat2axisangle(obj_quat),
                 f"{key}_quat": self._obj_state_dict[key][:, 3:7],
             })
 
@@ -742,6 +750,13 @@ class IsaacPandaPush(IsaacVecEnv):
         assert not (self.goal_reset and (self.adjacent_goals or self.ordered_push or self.sort_push or self.random_obj_num))
         for key in self._init_obj_state_dict:
             init_states = torch.FloatTensor(states[key]).to(self.device)
+            if self.full_pose and init_states.shape[-1] >= 3:  # P2: (n, 3) [x, y, yaw] also sets a flat yaw pose
+                self._init_obj_state_dict[key][env_ids, :2] = init_states[:, :2]
+                self._init_obj_state_dict[key][env_ids, 2] = self._table_surface_pos[2] + self.cube_size / 2
+                self._init_obj_state_dict[key][env_ids, 3:7] = axisangle2quat(
+                    torch.nn.functional.pad(init_states[:, 2:3], (2, 0)))  # aa (0, 0, yaw) -> quat (x, y, z, w)
+                self._init_obj_state_dict[key][env_ids, 7:] = 0.0
+                continue
             self._init_obj_state_dict[key][env_ids, :2] = init_states
             # init_states = states[key]
             # if isinstance(init_states, torch.Tensor):
@@ -848,6 +863,9 @@ class IsaacPandaPush(IsaacVecEnv):
             min_dists = 4 * self.states[f"{cube}_size"][env_ids].unsqueeze(-1) * np.sqrt(2) / 2.0  # 6 was default
         else:
             min_dists = 2 * self.states[f"{cube}_size"][env_ids].unsqueeze(-1) * np.sqrt(2) / 2.0
+        if self.full_pose and self.push_t:  # P3: per-column minimum, column 0 = EE default pos, columns 1.. = earlier Ts
+            min_dists = torch.full((1, len(other_objs_state_list)), self.full_pose_min_dist_obj, device=self.device)
+            min_dists[:, 0] = self.full_pose_min_dist_ee
 
         # Sampling references and boundaries
         max_cube_x_state = torch.tensor((self.table_dims[0] / 2) - 0.1, device=self.device, dtype=torch.float32)

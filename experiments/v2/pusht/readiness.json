@@ -1,0 +1,54 @@
+{
+ "scope": "CPU-only readiness for a full-pose (x,y,yaw) PushT baseline. Nothing run on the GPU or in Isaac Gym.",
+ "checkpoint": {
+  "path": "ecdiffuser-data/pretrained_models/panda_push/diffusion/PushT_3C_dlp_pintlarge_H5_T5/state_1100000.pt (only PushT checkpoint; none under data/)",
+  "train_cmd": "acc_train.py --config config.pandapush_pint --push_t --num_entity 3 --exp_note pintlarge --seed 188 (mode 3C_dlp_pusht)",
+  "model": "models.AdaLNPINTDenoiser (12 layers, 8 heads, hidden 512) + GaussianDiffusion, n_diffusion_steps 5, horizon 5, predict_epsilon False, action_weight 10, l1, ema 0.995, lr 8e-5, bs 32x2 accum",
+  "obs": "DLP particles 40 (2 views x 20) x features_dim 12; action 3 (xyz, a_z used by demos); goal = DLP particles of the goal scene",
+  "trained_on": "3T demos (original path model_chkpts/3C_ECRL_State_PushT_.../panda_push_replay_buffer_dlp.pkl == ecdiffuser-data/push_t/3T), max_path_length 150",
+  "plan_config": "diffuser/config/plan_pandapush_pint.py mode dlp_pusht: env_config/push_n_t, override_dataset_path push_t/3T, PushT_entity_to_steps {1:50,2:100,3:150}"
+ },
+ "datasets": {
+  "1T": "ecdiffuser-data/push_t/1T/panda_push_replay_buffer_dlp.pkl: 4000 eps x 50 steps, particles [40,10], state [2,5]",
+  "2T": "ecdiffuser-data/push_t/2T/...: 2000 x 100, particles [40,12], state [3,6]",
+  "3T": "ecdiffuser-data/push_t/3T/...: 2000 x 150, particles [40,12], state [4,7]",
+  "full_pose_in_demos": "episode full-pose success (0.02 m, 0.3 rad): 1.1% / 0% / 0% (audit.json); demos are orientation-only"
+ },
+ "original_task_evaluates": "README: eval_agent.py --config config.plan_pandapush_pint --push_t --num_entity 3 --push_t_num_color 1 --planning_only -> eval_utils.evaluate_policy, 100 episodes, success = goal_success_frac==1 at the final step, ORIENTATION ONLY (|dyaw|<0.3 rad, position ignored). numGoalObjects=1, so a single goal yaw is tiled over all 3 Ts ('orient every T like the goal T'). eval_agent does not record fullpose_*.",
+ "baseline_a_existing_checkpoint": {
+  "script": "experiments/v2/pusht/eval_fullpose.py (new, py_compile OK, NOT run); official_eval protocol + full-pose hook + quaternion yaw + tiers",
+  "commands": [
+   "CUDA_VISIBLE_DEVICES=0 python experiments/v2/pusht/eval_fullpose.py --tag pusht3T_c3 --colors 3 --num_entity 3 --episode_length 150 --seeds 0,1,2   # PRIMARY: distinct goals, training distribution, full pose valid",
+   "CUDA_VISIBLE_DEVICES=0 python experiments/v2/pusht/eval_fullpose.py --tag pusht3T_c1_readme --colors 1 --num_entity 3 --episode_length 150 --seeds 0   # README mode: legacy number only (full pose infeasible by construction)",
+   "CUDA_VISIBLE_DEVICES=0 python experiments/v2/pusht/eval_fullpose.py --tag pusht1T_c1 --colors 1 --num_entity 1 --episode_length 50 --seeds 0,1,2   # optional: 1T, out of distribution in object count"
+  ],
+  "python": "/home/jren313/miniconda3/envs/ecdiffuser-linux/bin/python",
+  "gpu_cost_estimate": "about 4 min per 96 episodes at 150 steps (scaled from canon official_eval: 96 eps x 100 steps x NFE4 = 125 s; here x1.5 steps, x1.25 NFE) plus about 2 min startup/process; primary 3 seeds about 15 min, all three commands about 30-35 min (about 0.6 GPU-h). Check nvidia-smi for the RLinf job first.",
+  "expected": "legacy success well above 0; full-pose near 0 (demos never reach position). Still a valid lower-bound baseline. The 96-episode noise floor (3-11 points) is irrelevant near 0."
+ },
+ "baseline_b_fullpose_expert": {
+  "file": "experiments/v2/pusht/fullpose_expert.py",
+  "design": "privileged greedy-MPC pusher: 44 feasible contact points on the T outline x 3 push directions; quasi-static ellipsoidal-limit-surface model (COF = area centroid at x=+13.8 mm, c=29.5 mm, mu 0.3) ranks the first-order pose-error descent rate; the top 5 are line-searched over push lengths, score = cost drop/(1+transit steps) with commit hysteresis; collision-free orbit/approach transit; edge-keep rule; same action interface (a_xy = d/(0.125*0.87), a_z=0)",
+  "test": "experiments/v2/pusht/test_fullpose_expert.py (results: expert_test_results.json, held-out seeds 7/8; seed 0 used for development)",
+  "results_1T_n100_each": {
+   "nominal": {"success@50": 1.0, "steps_median": 20, "p90": 29},
+   "mu0.1_gain0.80_noise2mm": {"success@50": 1.0, "steps_median": 25, "p90": 37},
+   "mu0.8_gain0.95_noise2mm": {"success@50": 1.0, "steps_median": 20, "p90": 27},
+   "cof_shift_stem_mu0.5_noise3mm": {"success@50": 1.0, "steps_median": 22, "p90": 30},
+   "cof_shift_bar_mu0.2_noise3mm": {"success@50": 1.0, "steps_median": 22, "p90": 31},
+   "transit_disturbance": 0.0, "off_table": 0.0, "final_err_median": "about 5 mm / 0.035-0.045 rad"
+  },
+  "results_2T_n25": {"success@100": 0.28, "BLOCKED_step_frac": 0.65, "status": "FAIL (test_two_T_sequential asserts >= 0.6). Sequential multi-T gets stuck when the other T blocks orbit or approach. Not fixed."},
+  "unit_tests": "6/6 PASS (model sign/translation/frictionless, no penetration, candidate coverage, transit never cuts through the T)",
+  "model_limits": "planar quasi-static; EE = 2.45 cm rigid disc (real: two finger pads); no inertia or post-release sliding, tipping, T-T or table-edge contact, OSC transients, or yaw clamp; uniform-ish pressure; mismatch only via mu/COF/gain/noise. 1T kinematic results are an upper bound, not evidence for PhysX."
+ },
+ "env_changes_needed": "experiments/v2/pusht/fullpose_env_patch.md (opt-in, not applied): P1 quaternion sign canonicalisation (no 3.15 clamp), P2 _set_init_states writes yaw, P3 spawn min-dist 0.17 m T-T / 0.11 m EE-T, P4 episode length 1T 100 (2T 200, 3T 300), P5 fullpose keys in info, P6 distinct colours, P7 new collector + DLP encoding + analyze_demos gate",
+ "blockers": [
+  "No full-pose demonstrations exist. Baseline (b) needs a new collector script, the env patch and a GPU collection run; the expert is validated only in the kinematic stand-in.",
+  "The expert has never been run in PhysX: the real-sim acceptance gate (>=80% 1T full-pose demos, clamp 0, via analyze_demos.py) is untested.",
+  "Multi-T expert fails in the stand-in (28% 2T). Only 1T data is ready to be attempted.",
+  "The only checkpoint is 3T. A 1T full-pose study needs a 1T model trained from new data (README train cmd with --num_entity 1).",
+  "README eval mode (push_t_num_color 1) is degenerate for full pose with n>1: use --colors 3.",
+  "GPU leased/shared: the eval commands above need a GPU slot (about 0.6 GPU-h)."
+ ]
+}

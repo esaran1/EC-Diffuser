@@ -114,7 +114,33 @@ class SequenceDataset(torch.utils.data.Dataset):
         return batch
 
 
+PrevCondBatch = namedtuple('PrevCondBatch', 'trajectories conditions prev_action')
+
+
 class GoalDataset(SequenceDataset):
+
+    def __init__(self, *args, prev_action_cond=False, **kwargs):
+        # Opt-in previous-action conditioning (experiments/v2/prevact). False (the
+        # default, and every existing config) returns the unchanged Batch.
+        self.prev_action_cond = bool(prev_action_cond)
+        super().__init__(*args, **kwargs)
+
+    def prev_action_of(self, path_ind, start):
+        """[normalized a_{start-1}, valid] for a window starting at `start`.
+
+        Stored actions are the EXECUTED actions (actions[p, t] moved obs t -> t+1),
+        so a_{start-1} = normed_actions[path, start-1] whenever start > 0. At
+        start == 0 nothing earlier is stored: zeros + valid 0. That is the true
+        episode start for original demonstrations, and the TRIGGER step t0 for
+        corrective segments (build_buffer_short.py stores obs/actions from t0, so
+        a_{t0-1} exists in reality but is not in the buffer -> marked invalid).
+        """
+        ad = self.action_dim
+        out = np.zeros(ad + 1, dtype=np.float32)
+        if start > 0:
+            out[:ad] = self.fields.normed_actions[path_ind, start - 1]
+            out[ad] = 1.0
+        return out
 
     def make_indices(self, path_lengths, horizon):
         '''
@@ -171,6 +197,9 @@ class GoalDataset(SequenceDataset):
             trajectories = observations
         else:
             trajectories = np.concatenate([actions, observations], axis=-1)
+        if self.prev_action_cond:
+            return PrevCondBatch(trajectories, conditions,
+                                 self.prev_action_of(path_ind, start).astype(trajectories.dtype))
         batch = Batch(trajectories, conditions)
         return batch
 

@@ -61,7 +61,7 @@ class AdaLNPINTDenoiser(nn.Module):
                  n_head=8, n_layer=6, block_size=50, dropout=0.1,
                  predict_delta=False, positional_bias=True, max_particles=4,
                  learned_sinusoidal_cond=False, random_fourier_features=False,
-                 learned_sinusoidal_dim=16, multiview=False, **kwargs):
+                 learned_sinusoidal_dim=16, multiview=False, prev_action_cond=False, **kwargs):
         super(AdaLNPINTDenoiser, self).__init__()
 
         self.features_dim = features_dim
@@ -136,12 +136,44 @@ class AdaLNPINTDenoiser(nn.Module):
         # Learnable action encoding.
         self.action_encoding = nn.Parameter(0.02 * torch.randn(1, 1, projection_dim))
 
+        # Opt-in previous-executed-action conditioning (experiments/v2/prevact).
+        # Input [prev_action (normalized), valid bit] -> projection_dim, ADDED to the
+        # time embedding, i.e. to every token and to the AdaLN conditioning vector c.
+        # Output layer is ZERO-initialised, so a model warm-started from a checkpoint
+        # without these params is bit-identical at step 0 for any prev action. Built
+        # LAST so the flag-off construction (and its RNG stream) is untouched.
+        self.prev_action_cond = bool(prev_action_cond)
+        if self.prev_action_cond:
+            self.prev_action_mlp = nn.Sequential(
+                nn.Linear(action_dim + 1, hidden_dim),
+                nn.GELU(),
+                nn.Linear(hidden_dim, self.projection_dim),
+            )
+            nn.init.zeros_(self.prev_action_mlp[2].weight)
+            nn.init.zeros_(self.prev_action_mlp[2].bias)
+            self.warm_start_new_params = tuple(
+                "prev_action_mlp." + n for n, _ in self.prev_action_mlp.named_parameters())
+
+    def _prev_action_embedding(self, prev_action, like):
+        """[bs, action_dim+1] -> [bs, projection_dim]; strict about the flag."""
+        if not self.prev_action_cond:
+            if prev_action is not None:
+                raise ValueError("prev_action given but model was built with prev_action_cond=False")
+            return None
+        if prev_action is None:
+            raise ValueError("model built with prev_action_cond=True needs prev_action "
+                             "([bs, action_dim+1]: normalized a_{t-1}, valid bit)")
+        if prev_action.shape != (like.shape[0], self.action_dim + 1):
+            raise ValueError("prev_action must have shape {}, got {}".format(
+                (like.shape[0], self.action_dim + 1), tuple(prev_action.shape)))
+        return self.prev_action_mlp(prev_action.to(device=like.device, dtype=like.dtype))
+
     def _time_embedding(self, time, interval=None):
         if interval is not None:
             raise ValueError("AdaLNPINTDenoiser does not support interval conditioning")
         return self.time_mlp(time)
 
-    def forward(self, x, cond, time, return_attention=False, *, interval=None):
+    def forward(self, x, cond, time, return_attention=False, *, interval=None, prev_action=None):
         """
         Forward pass for the denoiser.
 
@@ -188,6 +220,9 @@ class AdaLNPINTDenoiser(nn.Module):
 
         # Time embedding: project time indices and add to all tokens.
         t_embed = self._time_embedding(time, interval)  # [bs, projection_dim]
+        p_embed = self._prev_action_embedding(prev_action, t_embed)
+        if p_embed is not None:  # flag-off: this branch never runs
+            t_embed = t_embed + p_embed
         x_proj = x_cat + t_embed[:, None, None, :]  # Broadcast addition.
 
         # Permute to match transformer input shape: [bs, n_tokens, T, projection_dim]

@@ -1,0 +1,20 @@
+{
+ "question": "does a realistic proprioceptive contact signal add information beyond the single-frame DLP observation?",
+ "held_out_test_states": 75264,
+ "metric": "AUROC/AP on held-out sets V4,V5,W0,W1; disp R2",
+ "ap_outward_next": {
+  "dlp": 0.3302225193609493,
+  "dlp_plus_proprio": 0.41288964630574276,
+  "vel_only": 0.3235871900465599,
+  "cmd_only": 0.35709128795593,
+  "resid_only": 0.23261043254830624
+ },
+ "r2_disp_next": {
+  "dlp": 0.2741568088531494,
+  "dlp_plus_proprio": 0.47122108936309814,
+  "vel_only": 0.4401578903198242,
+  "resid_only": 0.19650191068649292
+ },
+ "conclusion": "the added information is mostly motion/action HISTORY (vel_only, cmd_only ~ full proprio); the force-like kinematic tracking residual alone is the weakest arm. Evidence supports temporal (previous-action/EE-motion) conditioning; a true wrench estimate (needs env patch force/logging_patch.md) remains untested. No force-conditioned model trained.",
+ "limitation": "residual is a kinematic proxy computed from logged EE xy, not a measured joint torque/wrench"
+}
