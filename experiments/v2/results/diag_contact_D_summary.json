@@ -1,0 +1,22 @@
+{
+ "data": "D0-D7 state-logged standalone rollouts, 768 paired episodes, A=corr3_ext s42 (dxc) vs B=uwm_ctl_ext s42 (dxk), teacher off; privileged xy for diagnosis only",
+ "validation": {
+  "logger_timing": "corr(commanded dx_t, achieved EE dx over step t) = 0.976 at lag 0 vs 0.25/0.33 at lag -1/+1 -> states/actions aligned",
+  "goals": "goal_rendered used (rendered goal positions); success flags reproduce env success",
+  "artifact_fixed": "stuck cube originally = worst cube at t=25; trace inspection (D0:6) showed it can be solved later -> redefined as worst cube at end (20/80 corr3 failures changed); old choice kept as stuck_cube_t25",
+  "traces_inspected": ["D0:6", "D0:17"]
+ },
+ "headline": {"success_pp": [1.43, -1.04, 3.91], "offtable_pp": [-4.04, -5.86, -2.21], "offtable_p": 0.00045, "n": 768},
+ "failure_categories": {"corr3": {"offtable": 27, "no_contact_stuck": 19, "unproductive_contact": 20, "productive_not_sustained": 14},
+                        "ctl10k": {"offtable": 58, "no_contact_stuck": 18, "unproductive_contact": 8, "productive_not_sustained": 7}},
+ "paired_groups": {"both_success": 615, "both_fail": 18, "rescued_by_corr3": 73, "new_failures_of_corr3": 62,
+                   "rescued_ctl_failure_modes": {"offtable": 47, "no_contact_stuck": 15, "unproductive_contact": 6, "productive_not_sustained": 5},
+                   "new_failure_modes_corr3": {"offtable": 22, "unproductive_contact": 15, "no_contact_stuck": 13, "productive_not_sustained": 12}},
+ "hover_near_unsolved_failing_cube_late_steps_mean": {"corr3_fail": 26.4, "ctl_fail": 12.4, "successes": [0.85, 0.40]},
+ "late_action_reversal_rate": {"corr3_fail": 0.339, "ctl_fail": 0.356, "successes": [0.156, 0.151], "reading": "dithering marks failure generically, not corr3-specific"},
+ "new_on_table_failures_corr3_vs_ctl_same_episodes": {"n": 40, "failing_cube_edge_dist_median_m": [0.092, 0.121], "frac_failing_cube_within_10cm_of_edge": [0.57, 0.40],
+                   "hover_steps_median": [37, 8.5], "goal_side_fraction_of_hover": [0.50, 0.25]},
+ "post_handback_recontact_training_data": "tr3 T00-T31, 601 unsolved hand-backs: base policy recontacts within 10 steps in 96% after 'pushed', 78-85% after blocked/no_reach",
+ "bottleneck": "corr3 learned to avoid goal-side pushing near the edge (off-table -4.0pp) but in a subset of near-edge states it hovers on the goal side without completing the detour to an edge-safe push point (failed recontact / repeated repositioning). Not timeouts, not dithering-specific, not wrong-side contact (wrong_side_per_contact equal 0.20 vs 0.22).",
+ "implication": "the corrective buffer under-covers completed near-edge detours: kept segments under-represent near-edge triggers (11.7% vs 17.5% of triggers) because the teacher declined/failed to reach them (reach 71%)."
+}

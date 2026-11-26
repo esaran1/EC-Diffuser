@@ -58,7 +58,7 @@ def episode(st, gr, act):
     productive = contact & unsolved & (ddg < -0.005)
     wrong = contact & unsolved & (cosb > 0.3) & (ddg > 0)
     outward = contact & unsolved & (ded < -0.005)
-    stuck = int(np.argmax(dg[25])); fin = dg[-1]
+    fin = dg[-1]; stuck = int(np.argmax(fin)); stuck25 = int(np.argmax(dg[25]))
     off = bool((edge(c[-1]) < 0).any()); succ = bool((fin <= SOLVED).all())
     # per-cube bouts on unsolved cubes
     nb, gaps, ineff, prod_bouts = 0, [], 0, 0
@@ -74,7 +74,7 @@ def episode(st, gr, act):
     cat = "success" if succ else "offtable" if off else "no_contact_stuck" if sc == 0 else "unproductive_contact" if sp < 2 else "productive_not_sustained"
     # time with the hand near (< 10 cm) the stuck cube while it is unsolved but never contacting it
     near_no = int(((r[:-1, stuck] < 0.10) & ~contact[:, stuck] & unsolved[:, stuck])[late].sum())
-    return dict(success=succ, offtable=off, category=cat, stuck_cube=stuck, stuck_d25=float(dg[25, stuck]), final_maxd=float(fin.max()),
+    return dict(success=succ, offtable=off, category=cat, stuck_cube=stuck, stuck_cube_t25=stuck25, stuck_changed=bool(stuck != stuck25), stuck_d25=float(dg[25, stuck]), final_maxd=float(fin.max()),
                 approach_steps=int((approach & unsolved).sum()), close_steps=int((close & unsolved).sum()),
                 contact_steps=int((contact & unsolved).sum()), displace_steps=int((displace & unsolved).sum()),
                 productive_steps=int(productive.sum()), wrong_side_steps=int(wrong.sum()), outward_steps=int(outward.sum()),

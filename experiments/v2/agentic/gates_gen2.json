@@ -1,0 +1,12 @@
+{
+ "registered": "2026-11-25T21:00 EST, before any round-1 controller exists or any W4-W7 rollout",
+ "experiment": "gen1 round 1: ONE agent revision of the round-0 generated PandaPush controller from structured DEVELOPMENT feedback",
+ "round0_record": "results/frozen_gen1.json (W2/W3): FAILED G1 (reach12 0.656 < 0.70); kept as failed. W2/W3 are NOT used for feedback, tuning or training.",
+ "development_feedback_sets": "V0-V3 (gen r0 teacher-on rollouts, tag dg1) -> partition of blocked/infeasible + push-progress diagnostics; only these traces go into the revision prompt",
+ "confirmation_sets": {"names": ["W4", "W5", "W6", "W7"], "seeds": [20273004, 20273005, 20273006, 20273007], "note": "fresh; arms on identical scenarios: policy-only, gen r1, gen r0, hand-written v3"},
+ "denominator": "ALL triggered segments (on-table trigger rule, amendment 2). Feasible-only rates reported separately, never gating.",
+ "primary": {"P1_productive_correction": "fraction of triggered segments where the target cube ends >= 2 cm closer to its goal with no target escape and no harm to cubes solved at trigger time; gate >= 0.60 (hand-written v3 dev reference on V0-V3: 0.655, n=110); 90% Wilson interval reported"},
+ "required_for_data_collection": {"P1": ">= 0.60", "G1_reach_within_12_compat": ">= 0.70 (unchanged)", "G2_escape_in_segment": "<= 0.05", "G3_harm": "<= 0.10", "G5_safe_disengage": ">= 0.90", "G4_hybrid_vs_policy_only": "d_pp > 0"},
+ "reported_not_gating": ["reach within 17 steps", "infeasible/blocked fraction with Wilson CI", "median goal gain all-triggers and reached-only", "intervention length", "episodes where hybrid fails but policy-only succeeds", "off-table episodes end-of-episode"],
+ "if_fail": "record failure; no further revision against W4-W7; no data collection with this controller; switch to the best-supported alternative supervision"
+}

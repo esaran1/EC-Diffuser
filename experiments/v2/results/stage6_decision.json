@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-25",
+ "chosen_intervention": "near-edge detour completion data: corrective segments at near-edge (<10 cm) goal-side triggers in which the teacher completes the detour to an edge-safe push point AND a productive push (>=2 cm goal gain) before hand-back; added to the corr3 buffer composition at matched total corrective windows",
+ "why": "results/diag_contact_D_summary.json: corr3's distinctive failure is goal-side hovering at near-edge cubes without completing the detour; kept corr3 segments under-cover these states because the teacher failed to reach them",
+ "not_chosen": {"pacond": "dithering is a generic failure marker (equal in both models); pacond already queued as its own arm (s14), labelled previous COMMANDED action",
+                "more corrective volume": "directive: do not just add data; q8/q16 deferred",
+                "loss reweighting": "closed direction"},
+ "teacher_source": "generated controller round 1 IF it passes gates_gen2.json on W4-W7; otherwise frozen v3 (passed W0/W1) restricted to near-edge triggers with productive-push hand-back -- that rule is a semantics change and would need its own frozen safety check before collection",
+ "hypothesis": "vs corr3: fewer no_contact_stuck+unproductive_contact on-table failures, off-table not worse (paired CI upper bound <= +1pp), c3 success >= corr3",
+ "stop_condition": "offline gate on held-out near-edge goal-side states must improve P(reaches edge-safe push point within 12 steps) over corr3 without raising P(into); if not, no closed loop",
+ "controls": ["ctl10k (uwm_ctl_ext s42)", "corr3_ext s42"]
+}
