@@ -1,0 +1,20 @@
+{
+ "pacond": {
+  "closed": "2026-11-26",
+  "what": "previous-action conditioning: [normalized previous COMMANDED action a_{t-1}, valid bit] -> zero-init MLP added to the time embedding (not achieved motion)",
+  "evidence": {
+   "c3": "success 86.5 vs ctl10k 88.8, -2.3pp [-4.6,-0.1] p=0.105; off-table 10.4 vs 8.1, +2.3pp [0.4,4.2]",
+   "c4": "-0.2pp [-4.6,4.2]; off-table -0.8 [-4.4,2.7]",
+   "latency_ms": [
+    34.6,
+    34.5
+   ],
+   "files": [
+    "results/cl_pacond_vs_ctl10k_c3.json",
+    "results/cl_pacond_vs_ctl10k_c4.json"
+   ]
+  },
+  "related": "D0-D7: late action-reversal rate equal in corr3/ctl failures (0.34/0.36) -> dithering is not corr3-specific; proprio probe: motion/action history informative offline but this conditioning did not transfer",
+  "reopen_only_with": "new evidence (e.g. achieved-motion conditioning with a mechanism-specific diagnostic)"
+ }
+}

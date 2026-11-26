@@ -1,0 +1,4 @@
+[
+ {"start": "2026-11-25T18:11:00", "end": "2026-11-25T19:02:00", "cause": "own error: queue_main pgrep self-match deadlock (waiter cmdline matched the pattern); fixed by PID/marker waits"},
+ {"start": "2026-11-26T04:57:34", "end": "2026-11-26T12:43:14", "cause": "own error: chain_corr4 passed an incomplete --loadpath (corr3_ext, no run dir) -> collection crashed at model load, no later queued job; fixed + preflight.py added. 0 GPU-h consumed"}
+]
