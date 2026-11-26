@@ -1,0 +1,24 @@
+{
+ "corr3_10k": {
+  "model": "corr3_ext:final",
+  "n_states": 1412,
+  "teacher_v3_cos_mean": 0.0004968537083970901,
+  "teacher_v3_cos_median": -0.06092014339178041,
+  "frac_cos_gt_05": 0.276798825256975,
+  "p_into": 0.45555949008498586,
+  "p_goal_side_close_next": 0.2669971671388102,
+  "move_m": 0.03444434110013895,
+  "device": "cpu"
+ },
+ "ctl10k": {
+  "model": "uwm_ctl_ext:final",
+  "n_states": 1412,
+  "teacher_v3_cos_mean": -0.011520644332045568,
+  "teacher_v3_cos_median": -0.06950262009501275,
+  "frac_cos_gt_05": 0.302496328928047,
+  "p_into": 0.6607648725212465,
+  "p_goal_side_close_next": 0.12128186968838527,
+  "move_m": 0.0677311505639458,
+  "device": "cpu"
+ }
+}

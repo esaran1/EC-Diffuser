@@ -64,7 +64,7 @@ def main(tag, sets, name):
 
 def write(keep, stats, name, meta, dup=None):
     orig = pickle.load(open(ORIG, "rb")); N0 = orig["observations"].shape[0]
-    n_orig_windows = N0 * (T - 1); w1 = int(sum(k["n_teacher"] for k in keep))
+    n_orig_windows = N0 * (T - 1); w1 = int(sum(k.get("n_start", k["n_teacher"]) for k in keep))
     if dup is None:
         dup = int(np.clip(np.ceil(TARGET_FRAC * n_orig_windows / max(w1, 1) / (1 - TARGET_FRAC)), 1, MAX_DUP))
     n_new = len(keep) * dup; out = {}
@@ -83,14 +83,14 @@ def write(keep, stats, name, meta, dup=None):
             out["actions"][n, :P - 1] = k["act"]
             so = np.zeros((P, 4, 6), np.float32); so[:, :, :2] = k["state"]; so[:, np.arange(4), 2 + np.arange(4)] = 1
             out["state_observations"][n, :P] = so; out["state_observations"][n, P:] = so[-1]
-            out["path_lengths"][n] = P; out["max_start"][n] = k["n_teacher"] - 1
+            out["path_lengths"][n] = P; out["max_start"][n] = k.get("n_start", k["n_teacher"]) - 1
     d = os.path.join(ROOT, "ecdiffuser-data/push_cubes/3C_randcolor_corrective"); os.makedirs(d, exist_ok=True)
     path = os.path.join(d, name + ".pkl"); pickle.dump(out, open(path, "wb"), protocol=4)
     man = dict(name=name, path=path, original=ORIG, **meta, filter_stats=stats, n_segments_kept=len(keep),
                teacher_windows=w1, dup=dup, n_corrective_episodes=n_new, n_original_windows=n_orig_windows,
                corrective_window_fraction=w1 * dup / (n_orig_windows + w1 * dup),
                teacher_steps_quantiles=np.quantile([k["n_teacher"] for k in keep], [.1, .5, .9]).tolist() if keep else None,
-               segments=[dict(set=k["set"], ep=k["ep"], t0=k["t0"], t1=k["t1"], cube=k["cube"], src=k["src"]) for k in keep],
+               segments=[dict(set=k["set"], ep=k["ep"], t0=k["t0"], t1=k["t1"], cube=k["cube"], src=k["src"], n_start=k.get("n_start", k["n_teacher"])) for k in keep],
                sha256=hashlib.sha256(open(path, "rb").read()).hexdigest())
     json.dump(man, open(os.path.join(OUT, name + "_manifest.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in man.items() if k != "segments"}, indent=1))
