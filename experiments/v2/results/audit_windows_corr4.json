@@ -17,14 +17,13 @@
   "window_start_phase": {
    "DEPART": 0.165,
    "PATH": 0.158,
-   "PUSH": 0.165,
-   "RETREAT": 0.012,
-   "push": 0.224,
-   "reach": 0.276
+   "PUSH": 0.389,
+   "REACH": 0.276,
+   "RETREAT": 0.012
   },
   "teacher_rows_productive_frac": 0.325,
   "teacher_rows_from_behind_productive_frac": 0.316,
-  "teacher_rows_push_phase_frac": 0.165,
+  "teacher_rows_push_phase_frac": 0.389,
   "edge0_quantiles_m": [
    0.044,
    0.063,
@@ -45,12 +44,12 @@
   "windows_pre_contact_detour_only": 0.114,
   "windows_after_push_no_contact": 0.053,
   "window_start_phase": {
-   "push": 0.448,
-   "reach": 0.552
+   "PUSH": 0.448,
+   "REACH": 0.552
   },
   "teacher_rows_productive_frac": 0.356,
   "teacher_rows_from_behind_productive_frac": 0.34,
-  "teacher_rows_push_phase_frac": 0.0,
+  "teacher_rows_push_phase_frac": 0.448,
   "edge0_quantiles_m": [
    0.041,
    0.063,

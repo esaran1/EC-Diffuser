@@ -1,0 +1,51 @@
+{
+ "date": "2026-11-26",
+ "note": "post-build record (not a pre-registration change); counts from corr4_manifest.json and audit_windows_corr4.json; phase labels case-normalised in reporting only (gen controller uses lowercase phase names)",
+ "collection": {
+  "sets": "C00-C31 (pre-registered extra C16-C31 used after a 247-window shortfall on C00-C15)",
+  "rollout_policy": "corr3_ext s42 final",
+  "teacher": "gen1 round 1 (passed W4-W7)",
+  "round2_filter": {
+   "n": 1112,
+   "not_reached": 333,
+   "escape": 0,
+   "harm": 1,
+   "no_progress": 19,
+   "too_short": 0,
+   "unverified": 264,
+   "kept": 495
+  }
+ },
+ "corr3_verified_fill": {
+  "n": 972,
+  "not_reached": 344,
+  "escape": 2,
+  "harm": 26,
+  "no_progress": 0,
+  "too_short": 0,
+  "unverified": 204,
+  "kept": 396
+ },
+ "matched": {
+  "teacher_windows": 5112,
+  "dup": 2,
+  "corrective_windows": 10224,
+  "corr3_teacher_windows": 5112,
+  "corr3_dup": 2,
+  "training": "identical config/init/updates to corr3 except buffer path"
+ },
+ "unique_segments": {
+  "corr4": 715,
+  "corr4_round2": 409,
+  "corr4_corr3_verified": 306,
+  "corr3": 600
+ },
+ "confound": "corr4 differs from corr3 in (a) quality: only physically verified segments; (b) new corrections on corr3-visited states (round 2); (c) unique-segment diversity: 715 vs 600 unique segments at the same 5112 teacher windows x dup 2 (corr4 segments are shorter on average: 5112/715 = 7.1 vs 5112/600 = 8.5 teacher windows per segment). Total windows, duplication and training compute are matched; a corr4-vs-corr3 difference cannot be attributed to any one of (a)-(c). The registered corr4q control separates (b) from (a)+(c).",
+ "audit_full_windows": "results/audit_windows_corr4.json vs results/audit_windows_corr3.json",
+ "push_phase_share_of_teacher_rows": {
+  "corr3": 0.319,
+  "corr4": 0.389,
+  "corr4_round2": 0.448,
+  "corr4_corr3_verified": 0.329
+ }
+}

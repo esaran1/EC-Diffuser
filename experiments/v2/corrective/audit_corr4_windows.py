@@ -59,13 +59,13 @@ for r in range(man["dup"]):
         fp = next((k for k, x in enumerate(lab) if x[1]), None)
         seg_rows.append(dict(src=src, edge0=edge(st[t0, 1 + j]), n_teacher=t1 - t0, n_start=ns,
                              prod_teacher_rows=sum(x[1] for x in lab[:t1 - t0]), behind_teacher_rows=sum(x[2] for x in lab[:t1 - t0]),
-                             push_phase_rows=sum("PUSH" in str(PH[p]) for p in Z["phase"][e, t0:t1] if p >= 0)))
+                             push_phase_rows=sum("PUSH" in str(PH[p]).upper() for p in Z["phase"][e, t0:t1] if p >= 0)))
         for s in range(ns):
             rows = range(s, min(s + 4, P - 1))
             W.append(dict(src=src, teacher=sum(t0 + k < t1 for k in rows), policy=sum(t0 + k >= t1 for k in rows),
                           prod=any(lab[k][1] for k in rows), behind=any(lab[k][2] for k in rows),
                           pre=fp is None or max(rows) < fp, post=fp is not None and min(rows) > fp and not any(lab[k][1] for k in rows),
-                          start_phase=str(PH[Z["phase"][e, t0 + s]]) if Z["phase"][e, t0 + s] >= 0 else "none"))
+                          start_phase=str(PH[Z["phase"][e, t0 + s]]).upper() if Z["phase"][e, t0 + s] >= 0 else "none"))
 
 
 def summ(Wx, Sx):
