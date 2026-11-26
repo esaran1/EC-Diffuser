@@ -1,0 +1,148 @@
+{
+ "trigger": {
+  "n_events": 71,
+  "n_episodes": 384,
+  "events_per_episode": 0.1849,
+  "by_outcome": {
+   "success": {
+    "n_ep": 336,
+    "ep_with_event": 9,
+    "events": 10
+   },
+   "ontable_fail": {
+    "n_ep": 33,
+    "ep_with_event": 20,
+    "events": 53
+   },
+   "offtable": {
+    "n_ep": 15,
+    "ep_with_event": 5,
+    "events": 8
+   }
+  },
+  "success_episodes_with_event_frac": 0.0268,
+  "ontable_fail_episodes_with_event_frac": 0.6061,
+  "precision_no_1cm_progress_17": 0.8169,
+  "precision_wilson90": [
+   0.7303,
+   0.8803
+  ],
+  "target_unsolved_at_episode_end": 0.7606,
+  "policy_17step_progress_mean_m": 0.0075,
+  "policy_17step_from_behind_productive": 0.4085,
+  "policy_17step_target_offtable": 0.0423,
+  "edge_m_quantiles": [
+   0.0216,
+   0.0452,
+   0.0841
+  ],
+  "ee_goal_side_within_6cm": 0.2254,
+  "overlap_risk_trigger_same_step": 0.2676,
+  "collector_vs_replay_mismatch_episodes": 0,
+  "coverage_by_existing_corrective_rows": {
+   "corr3": {
+    "n_train_teacher_rows": 5112,
+    "covered_frac": 0.9577,
+    "train_rows_edge_median_m": 0.0871
+   },
+   "corr4": {
+    "n_train_teacher_rows": 5112,
+    "covered_frac": 0.9577,
+    "train_rows_edge_median_m": 0.0857
+   }
+  }
+ },
+ "trigger_gates": {
+  "TG1_events": false,
+  "TG2_precision": true,
+  "TG3_specificity": true,
+  "TG4_collector_replay_consistent": true
+ },
+ "trigger_PASS": false,
+ "teachers": {
+  "gen_r1": {
+   "metrics": {
+    "n_segments": 86,
+    "status_counts": {
+     "pushed": 36,
+     "solved": 1,
+     "no_reach": 27,
+     "None": 11,
+     "infeasible": 11
+    },
+    "kept_frac": 0.1628,
+    "kept_wilson90": [
+     0.1078,
+     0.2384
+    ],
+    "verified_frac": 0.1744,
+    "contact_frac": 0.2791,
+    "productive_frac": 0.186,
+    "detour_frac": 0.2209,
+    "escape_frac": 0.0,
+    "harm_frac": 0.0,
+    "net_gain_mean_m": 0.018,
+    "span17_progress_mean_m": 0.0274,
+    "span17_progress_minus_policy_m": 0.0199,
+    "span17_progress_diff_ci90": [
+     0.0044,
+     0.0355
+    ],
+    "span17_from_behind_productive_frac": 0.3488,
+    "span17_target_offtable_frac": 0.0,
+    "kept_teacher_windows": 75,
+    "hybrid_episode_success_REPORTED_ONLY": 0.8828
+   },
+   "gates": {
+    "HG1_kept": false,
+    "HG2_escape": true,
+    "HG2_harm": true,
+    "HG3_progress": true
+   },
+   "PASS": false
+  },
+  "v3": {
+   "metrics": {
+    "n_segments": 57,
+    "status_counts": {
+     "pushed": 11,
+     "no_reach": 32,
+     "blocked": 6,
+     "None": 7,
+     "solved": 1
+    },
+    "kept_frac": 0.193,
+    "kept_wilson90": [
+     0.1217,
+     0.2921
+    ],
+    "verified_frac": 0.2105,
+    "contact_frac": 0.3333,
+    "productive_frac": 0.2105,
+    "detour_frac": 0.2281,
+    "escape_frac": 0.0,
+    "harm_frac": 0.0,
+    "net_gain_mean_m": 0.0135,
+    "span17_progress_mean_m": 0.033,
+    "span17_progress_minus_policy_m": 0.0255,
+    "span17_progress_diff_ci90": [
+     0.0088,
+     0.0434
+    ],
+    "span17_from_behind_productive_frac": 0.4912,
+    "span17_target_offtable_frac": 0.0175,
+    "kept_teacher_windows": 84,
+    "hybrid_episode_success_REPORTED_ONLY": 0.9062
+   },
+   "gates": {
+    "HG1_kept": false,
+    "HG2_escape": true,
+    "HG2_harm": true,
+    "HG3_progress": true
+   },
+   "PASS": false
+  }
+ },
+ "selected_teacher": null,
+ "rule": "trigger gates TG1-TG4 must pass; then gen r1 iff HG1-HG3 pass, else v3 iff HG1-HG3 pass, else stop"
+}
