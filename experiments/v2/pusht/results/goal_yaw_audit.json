@@ -621,5 +621,2782 @@
     "final_yaw_err": 0.0746
    }
   ]
+ },
+ "sim_check": {
+  "script": "experiments/v2/pusht/goal_sweep_check.py",
+  "npz": "experiments/v2/pusht/results/goal_sweep_check.npz",
+  "protocol": "1T fullPose env (push_one_t, 16 envs); goal reset + 1 simulate (stage 0), two -x move-back steps (stages 1-2, 19 physics steps each; capture after stage 2 = wrapper goal), 3 zero-motion settle steps (stages 3..). Logging is read-only inside a copy of IsaacPandaPush.step.",
+  "moved_threshold": {
+   "xy_m": 0.001,
+   "yaw_rad": 0.01
+  },
+  "seeds": {
+   "2968811710": {
+    "smoke16": true,
+    "moved_envs": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "moved_min_ee_to_T_during_sweep_m": [
+     0.0162,
+     0.0208,
+     0.0025,
+     0.0098
+    ],
+    "unmoved_min_ee_to_T_during_sweep_min_m": 0.0494,
+    "rows": [
+     {
+      "env": 0,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1055,
+       0.0483,
+       -2.4289
+      ],
+      "captured_pose": [
+       0.1055,
+       0.0483,
+       -2.4289
+      ],
+      "captured_aa_z": -2.4289,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0001,
+      "min_ee_to_T_during_sweep_m": 0.0494,
+      "min_ee_to_T_after_reset_m": 0.0447,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1055,
+       0.0483,
+       -2.4289
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 1,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1406,
+       0.022,
+       2.5524
+      ],
+      "captured_pose": [
+       -0.2052,
+       0.0295,
+       2.0476
+      ],
+      "captured_aa_z": 2.0476,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.065,
+       "dyaw": -0.5048,
+       "tilt": 0.0008
+      },
+      "after_settle": {
+       "dxy": 0.065,
+       "dyaw": -0.5048,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0571,
+      "ang_speed_z_at_capture": -0.874,
+      "min_ee_to_T_during_sweep_m": 0.0162,
+      "min_ee_to_T_after_reset_m": 0.1133,
+      "first_motion_physics_step": 21,
+      "ee_to_T_at_first_motion_m": 0.0193,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0156,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1917,
+       0.0014
+      ],
+      "captured_ee_aa_z": -0.1489,
+      "smoke16_goal_pose": [
+       -0.2052,
+       0.0295,
+       2.0476
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 2,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1131,
+       -0.0568,
+       -0.6345
+      ],
+      "captured_pose": [
+       -0.125,
+       -0.067,
+       -0.1132
+      ],
+      "captured_aa_z": -0.1132,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0113,
+       "dyaw": 0.3434,
+       "tilt": 0.0006
+      },
+      "after_step2_capture": {
+       "dxy": 0.0157,
+       "dyaw": 0.5213,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0157,
+       "dyaw": 0.5213,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0208,
+      "min_ee_to_T_after_reset_m": 0.0781,
+      "first_motion_physics_step": 12,
+      "ee_to_T_at_first_motion_m": 0.021,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0008,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1919,
+       0.0022
+      ],
+      "captured_ee_aa_z": -0.1512,
+      "smoke16_goal_pose": [
+       -0.125,
+       -0.067,
+       -0.1132
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 3,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1212,
+       0.1135,
+       -0.3851
+      ],
+      "captured_pose": [
+       0.1212,
+       0.1135,
+       -0.3851
+      ],
+      "captured_aa_z": -0.3851,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1241,
+      "min_ee_to_T_after_reset_m": 0.1206,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1212,
+       0.1135,
+       -0.3851
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 4,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1456,
+       -0.1508,
+       -2.0662
+      ],
+      "captured_pose": [
+       0.1456,
+       -0.1508,
+       -2.0662
+      ],
+      "captured_aa_z": -2.0662,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1672,
+      "min_ee_to_T_after_reset_m": 0.1636,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1456,
+       -0.1508,
+       -2.0662
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 5,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.126,
+       0.0013,
+       -1.1393
+      ],
+      "captured_pose": [
+       -0.2055,
+       -0.0354,
+       0.0415
+      ],
+      "captured_aa_z": 0.0415,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0338,
+       "dyaw": 0.2684,
+       "tilt": 0.0003
+      },
+      "after_step2_capture": {
+       "dxy": 0.0875,
+       "dyaw": 1.1808,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0875,
+       "dyaw": 1.1808,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0025,
+      "min_ee_to_T_after_reset_m": 0.0771,
+      "first_motion_physics_step": 10,
+      "ee_to_T_at_first_motion_m": 0.0124,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0205,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1895,
+       0.0028
+      ],
+      "captured_ee_aa_z": -0.1335,
+      "smoke16_goal_pose": [
+       -0.2055,
+       -0.0354,
+       0.0415
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 6,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1359,
+       -0.1665,
+       2.6908
+      ],
+      "captured_pose": [
+       0.1359,
+       -0.1665,
+       2.6908
+      ],
+      "captured_aa_z": 2.6908,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1482,
+      "min_ee_to_T_after_reset_m": 0.1455,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1359,
+       -0.1665,
+       2.6908
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 7,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1115,
+       -0.0475,
+       3.068
+      ],
+      "captured_pose": [
+       -0.1659,
+       -0.0475,
+       -2.1652
+      ],
+      "captured_aa_z": -2.1652,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0137,
+       "dyaw": 0.2163,
+       "tilt": 0.0001
+      },
+      "after_step2_capture": {
+       "dxy": 0.0544,
+       "dyaw": 1.0499,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0544,
+       "dyaw": 1.0499,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0098,
+      "min_ee_to_T_after_reset_m": 0.0913,
+      "first_motion_physics_step": 13,
+      "ee_to_T_at_first_motion_m": 0.0098,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0075,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1903,
+       0.0028
+      ],
+      "captured_ee_aa_z": -0.1404,
+      "smoke16_goal_pose": [
+       -0.1659,
+       -0.0475,
+       -2.1652
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 8,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0896,
+       -0.1757,
+       -2.7043
+      ],
+      "captured_pose": [
+       -0.0896,
+       -0.1757,
+       -2.7043
+      ],
+      "captured_aa_z": -2.7043,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1281,
+      "min_ee_to_T_after_reset_m": 0.1587,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       -0.0896,
+       -0.1757,
+       -2.7043
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 9,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1084,
+       -0.1659,
+       1.0332
+      ],
+      "captured_pose": [
+       0.1084,
+       -0.1659,
+       1.0332
+      ],
+      "captured_aa_z": 1.0332,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1551,
+      "min_ee_to_T_after_reset_m": 0.1523,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1084,
+       -0.1659,
+       1.0332
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 10,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0763,
+       -0.1939,
+       1.3759
+      ],
+      "captured_pose": [
+       -0.0763,
+       -0.1939,
+       1.3759
+      ],
+      "captured_aa_z": 1.3759,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1178,
+      "min_ee_to_T_after_reset_m": 0.1321,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       -0.0763,
+       -0.1939,
+       1.3759
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 11,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0276,
+       -0.1566,
+       -1.0996
+      ],
+      "captured_pose": [
+       -0.0276,
+       -0.1566,
+       -1.0996
+      ],
+      "captured_aa_z": -1.0996,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1237,
+      "min_ee_to_T_after_reset_m": 0.1231,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       -0.0276,
+       -0.1566,
+       -1.0996
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 12,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0855,
+       -0.1891,
+       -0.7117
+      ],
+      "captured_pose": [
+       0.0855,
+       -0.1891,
+       -0.7117
+      ],
+      "captured_aa_z": -0.7117,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1826,
+      "min_ee_to_T_after_reset_m": 0.1795,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.0855,
+       -0.1891,
+       -0.7117
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 13,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1347,
+       0.0438,
+       -0.3377
+      ],
+      "captured_pose": [
+       0.1347,
+       0.0438,
+       -0.3377
+      ],
+      "captured_aa_z": -0.3377,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1126,
+      "min_ee_to_T_after_reset_m": 0.1078,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.1347,
+       0.0438,
+       -0.3377
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 14,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0144,
+       -0.1754,
+       1.7941
+      ],
+      "captured_pose": [
+       -0.0144,
+       -0.1754,
+       1.7941
+      ],
+      "captured_aa_z": 1.7941,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0001,
+      "min_ee_to_T_during_sweep_m": 0.1006,
+      "min_ee_to_T_after_reset_m": 0.1019,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       -0.0144,
+       -0.1754,
+       1.7941
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     },
+     {
+      "env": 15,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0568,
+       -0.1563,
+       -0.272
+      ],
+      "captured_pose": [
+       0.0568,
+       -0.1563,
+       -0.272
+      ],
+      "captured_aa_z": -0.272,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1251,
+      "min_ee_to_T_after_reset_m": 0.1226,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608,
+      "smoke16_goal_pose": [
+       0.0568,
+       -0.1563,
+       -0.272
+      ],
+      "smoke16_match_xy_m": 0.0,
+      "smoke16_match_yaw": 0.0
+     }
+    ]
+   },
+   "1": {
+    "smoke16": false,
+    "moved_envs": [
+     0,
+     5
+    ],
+    "moved_min_ee_to_T_during_sweep_m": [
+     0.0112,
+     0.0155
+    ],
+    "unmoved_min_ee_to_T_during_sweep_min_m": 0.0414,
+    "rows": [
+     {
+      "env": 0,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1171,
+       -0.0688,
+       1.6187
+      ],
+      "captured_pose": [
+       -0.1371,
+       -0.062,
+       2.5478
+      ],
+      "captured_aa_z": 2.5478,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0019,
+       "dyaw": 0.083,
+       "tilt": 0.0004
+      },
+      "after_step2_capture": {
+       "dxy": 0.0211,
+       "dyaw": 0.9291,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0211,
+       "dyaw": 0.9291,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0112,
+      "min_ee_to_T_after_reset_m": 0.0877,
+      "first_motion_physics_step": 17,
+      "ee_to_T_at_first_motion_m": 0.0112,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0005,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1906,
+       0.0024
+      ],
+      "captured_ee_aa_z": -0.1425
+     },
+     {
+      "env": 1,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1418,
+       0.1073,
+       -1.3866
+      ],
+      "captured_pose": [
+       0.1418,
+       0.1073,
+       -1.3866
+      ],
+      "captured_aa_z": -1.3866,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1361,
+      "min_ee_to_T_after_reset_m": 0.1325,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 2,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.1209,
+       -0.087,
+       -0.609
+      ],
+      "captured_pose": [
+       -0.1209,
+       -0.087,
+       -0.609
+      ],
+      "captured_aa_z": -0.609,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0414,
+      "min_ee_to_T_after_reset_m": 0.1,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 3,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0758,
+       -0.1031,
+       1.4746
+      ],
+      "captured_pose": [
+       0.0758,
+       -0.1031,
+       1.4746
+      ],
+      "captured_aa_z": 1.4746,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0845,
+      "min_ee_to_T_after_reset_m": 0.0799,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 4,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0694,
+       -0.1623,
+       -2.9576
+      ],
+      "captured_pose": [
+       -0.0694,
+       -0.1623,
+       -2.9576
+      ],
+      "captured_aa_z": -2.9576,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": 0.0,
+      "min_ee_to_T_during_sweep_m": 0.1148,
+      "min_ee_to_T_after_reset_m": 0.1304,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 5,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1214,
+       -0.0584,
+       1.8841
+      ],
+      "captured_pose": [
+       -0.1414,
+       -0.0506,
+       2.6988
+      ],
+      "captured_aa_z": 2.6988,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0215,
+       "dyaw": 0.8147,
+       "tilt": 0.0001
+      },
+      "after_settle": {
+       "dxy": 0.0215,
+       "dyaw": 0.8147,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0065,
+      "ang_speed_z_at_capture": 0.2794,
+      "min_ee_to_T_during_sweep_m": 0.0155,
+      "min_ee_to_T_after_reset_m": 0.0867,
+      "first_motion_physics_step": 21,
+      "ee_to_T_at_first_motion_m": 0.0174,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0045,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1918,
+       0.0023
+      ],
+      "captured_ee_aa_z": -0.1506
+     },
+     {
+      "env": 6,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0489,
+       0.167,
+       -0.6463
+      ],
+      "captured_pose": [
+       0.0489,
+       0.167,
+       -0.6463
+      ],
+      "captured_aa_z": -0.6463,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1283,
+      "min_ee_to_T_after_reset_m": 0.1271,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 7,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1396,
+       -0.0028,
+       1.5983
+      ],
+      "captured_pose": [
+       0.1396,
+       -0.0028,
+       1.5983
+      ],
+      "captured_aa_z": 1.5983,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1012,
+      "min_ee_to_T_after_reset_m": 0.0964,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 8,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0757,
+       0.1359,
+       0.4367
+      ],
+      "captured_pose": [
+       0.0757,
+       0.1359,
+       0.4367
+      ],
+      "captured_aa_z": 0.4367,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": 0.0,
+      "min_ee_to_T_during_sweep_m": 0.1247,
+      "min_ee_to_T_after_reset_m": 0.1216,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 9,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.144,
+       -0.1598,
+       -0.3847
+      ],
+      "captured_pose": [
+       0.144,
+       -0.1598,
+       -0.3847
+      ],
+      "captured_aa_z": -0.3847,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1906,
+      "min_ee_to_T_after_reset_m": 0.1867,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 10,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.1292,
+       -0.1258,
+       0.8714
+      ],
+      "captured_pose": [
+       -0.1292,
+       -0.1258,
+       0.8714
+      ],
+      "captured_aa_z": 0.8714,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0615,
+      "min_ee_to_T_after_reset_m": 0.1034,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 11,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0182,
+       0.139,
+       0.155
+      ],
+      "captured_pose": [
+       -0.0182,
+       0.139,
+       0.155
+      ],
+      "captured_aa_z": 0.155,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0918,
+      "min_ee_to_T_after_reset_m": 0.0948,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 12,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0993,
+       0.1381,
+       1.1474
+      ],
+      "captured_pose": [
+       0.0993,
+       0.1381,
+       1.1474
+      ],
+      "captured_aa_z": 1.1474,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1543,
+      "min_ee_to_T_after_reset_m": 0.1525,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 13,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0297,
+       -0.1247,
+       -1.2243
+      ],
+      "captured_pose": [
+       -0.0297,
+       -0.1247,
+       -1.2243
+      ],
+      "captured_aa_z": -1.2243,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0966,
+      "min_ee_to_T_after_reset_m": 0.0958,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 14,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0234,
+       -0.1469,
+       -0.229
+      ],
+      "captured_pose": [
+       -0.0234,
+       -0.1469,
+       -0.229
+      ],
+      "captured_aa_z": -0.229,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1001,
+      "min_ee_to_T_after_reset_m": 0.1029,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 15,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0593,
+       0.1432,
+       -0.2828
+      ],
+      "captured_pose": [
+       0.0593,
+       0.1432,
+       -0.2828
+      ],
+      "captured_aa_z": -0.2828,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.111,
+      "min_ee_to_T_after_reset_m": 0.1096,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     }
+    ]
+   },
+   "2": {
+    "smoke16": false,
+    "moved_envs": [
+     8,
+     10,
+     15
+    ],
+    "moved_min_ee_to_T_during_sweep_m": [
+     0.006,
+     0.0124,
+     0.0096
+    ],
+    "unmoved_min_ee_to_T_during_sweep_min_m": 0.0567,
+    "rows": [
+     {
+      "env": 0,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0224,
+       0.1705,
+       0.7207
+      ],
+      "captured_pose": [
+       0.0224,
+       0.1705,
+       0.7207
+      ],
+      "captured_aa_z": 0.7207,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1352,
+      "min_ee_to_T_after_reset_m": 0.1338,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 1,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0102,
+       0.1268,
+       -0.7476
+      ],
+      "captured_pose": [
+       -0.0102,
+       0.1268,
+       -0.7476
+      ],
+      "captured_aa_z": -0.7476,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0817,
+      "min_ee_to_T_after_reset_m": 0.0793,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 2,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1396,
+       0.1944,
+       0.8615
+      ],
+      "captured_pose": [
+       0.1396,
+       0.1944,
+       0.8615
+      ],
+      "captured_aa_z": 0.8615,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.2277,
+      "min_ee_to_T_after_reset_m": 0.2248,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 3,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0179,
+       -0.1832,
+       -0.1605
+      ],
+      "captured_pose": [
+       0.0179,
+       -0.1832,
+       -0.1605
+      ],
+      "captured_aa_z": -0.1605,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1377,
+      "min_ee_to_T_after_reset_m": 0.137,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 4,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.02,
+       0.1411,
+       1.342
+      ],
+      "captured_pose": [
+       -0.02,
+       0.1411,
+       1.3421
+      ],
+      "captured_aa_z": 1.3421,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1191,
+      "min_ee_to_T_after_reset_m": 0.1184,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 5,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.0437,
+       0.1552,
+       0.7479
+      ],
+      "captured_pose": [
+       0.0437,
+       0.1552,
+       0.7479
+      ],
+      "captured_aa_z": 0.7479,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1319,
+      "min_ee_to_T_after_reset_m": 0.1297,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 6,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1373,
+       -0.0263,
+       -0.3611
+      ],
+      "captured_pose": [
+       0.1373,
+       -0.0263,
+       -0.3611
+      ],
+      "captured_aa_z": -0.3611,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1291,
+      "min_ee_to_T_after_reset_m": 0.1246,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 7,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.1161,
+       0.1499,
+       -2.5399
+      ],
+      "captured_pose": [
+       -0.1161,
+       0.1499,
+       -2.5399
+      ],
+      "captured_aa_z": -2.5399,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.0987,
+      "min_ee_to_T_after_reset_m": 0.1431,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 8,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1378,
+       0.0031,
+       0.7173
+      ],
+      "captured_pose": [
+       -0.2153,
+       0.0206,
+       0.2112
+      ],
+      "captured_aa_z": 0.2112,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0128,
+       "dyaw": -0.1008,
+       "tilt": 0.0014
+      },
+      "after_step2_capture": {
+       "dxy": 0.0794,
+       "dyaw": -0.506,
+       "tilt": 0.0001
+      },
+      "after_settle": {
+       "dxy": 0.0794,
+       "dyaw": -0.506,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0003,
+      "ang_speed_z_at_capture": -0.0012,
+      "min_ee_to_T_during_sweep_m": 0.006,
+      "min_ee_to_T_after_reset_m": 0.0854,
+      "first_motion_physics_step": 14,
+      "ee_to_T_at_first_motion_m": 0.0194,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0024,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1897,
+       0.0013
+      ],
+      "captured_ee_aa_z": -0.1343
+     },
+     {
+      "env": 9,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1039,
+       -0.1796,
+       -2.7814
+      ],
+      "captured_pose": [
+       0.1039,
+       -0.1796,
+       -2.7814
+      ],
+      "captured_aa_z": -2.7814,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1643,
+      "min_ee_to_T_after_reset_m": 0.1618,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 10,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1363,
+       0.0178,
+       0.4129
+      ],
+      "captured_pose": [
+       -0.1896,
+       0.0476,
+       -0.7004
+      ],
+      "captured_aa_z": -0.7004,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0069,
+       "dyaw": -0.1502,
+       "tilt": 0.0001
+      },
+      "after_step2_capture": {
+       "dxy": 0.0611,
+       "dyaw": -1.1133,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0611,
+       "dyaw": -1.1156,
+       "tilt": 0.0002
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0001,
+       "dyaw": -0.0023
+      },
+      "lin_speed_at_capture": 0.0276,
+      "ang_speed_z_at_capture": -0.6063,
+      "min_ee_to_T_during_sweep_m": 0.0124,
+      "min_ee_to_T_after_reset_m": 0.0728,
+      "first_motion_physics_step": 16,
+      "ee_to_T_at_first_motion_m": 0.0153,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0048,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1902,
+       0.0014
+      ],
+      "captured_ee_aa_z": -0.1385
+     },
+     {
+      "env": 11,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1184,
+       -0.0566,
+       0.2088
+      ],
+      "captured_pose": [
+       0.1184,
+       -0.0566,
+       0.2088
+      ],
+      "captured_aa_z": 0.2088,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0001,
+      "min_ee_to_T_during_sweep_m": 0.1025,
+      "min_ee_to_T_after_reset_m": 0.0977,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 12,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1374,
+       0.1474,
+       -0.6908
+      ],
+      "captured_pose": [
+       0.1374,
+       0.1474,
+       -0.6908
+      ],
+      "captured_aa_z": -0.6908,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1603,
+      "min_ee_to_T_after_reset_m": 0.1574,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 13,
+      "moved_by_capture": false,
+      "init_pose": [
+       0.1451,
+       -0.1738,
+       2.5689
+      ],
+      "captured_pose": [
+       0.1451,
+       -0.1738,
+       2.5689
+      ],
+      "captured_aa_z": 2.5689,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": 0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": -0.0,
+      "min_ee_to_T_during_sweep_m": 0.1566,
+      "min_ee_to_T_after_reset_m": 0.1536,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 14,
+      "moved_by_capture": false,
+      "init_pose": [
+       -0.0481,
+       -0.1038,
+       0.2097
+      ],
+      "captured_pose": [
+       -0.0481,
+       -0.1038,
+       0.2097
+      ],
+      "captured_aa_z": 0.2097,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "after_settle": {
+       "dxy": 0.0,
+       "dyaw": -0.0,
+       "tilt": 0.0
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0,
+      "ang_speed_z_at_capture": 0.0,
+      "min_ee_to_T_during_sweep_m": 0.0567,
+      "min_ee_to_T_after_reset_m": 0.0699,
+      "first_motion_physics_step": null,
+      "ee_to_T_at_first_motion_m": null,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1933,
+       0.0018
+      ],
+      "captured_ee_aa_z": -0.1608
+     },
+     {
+      "env": 15,
+      "moved_by_capture": true,
+      "init_pose": [
+       -0.1444,
+       -0.0284,
+       1.3028
+      ],
+      "captured_pose": [
+       -0.1972,
+       -0.0347,
+       1.9683
+      ],
+      "captured_aa_z": 1.9683,
+      "after_reset": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step1": {
+       "dxy": 0.0,
+       "dyaw": 0.0,
+       "tilt": 0.0
+      },
+      "after_step2_capture": {
+       "dxy": 0.0531,
+       "dyaw": 0.6656,
+       "tilt": 0.0003
+      },
+      "after_settle": {
+       "dxy": 0.0531,
+       "dyaw": 0.6655,
+       "tilt": 0.0004
+      },
+      "settle_motion_after_capture": {
+       "dxy": 0.0,
+       "dyaw": -0.0
+      },
+      "lin_speed_at_capture": 0.0375,
+      "ang_speed_z_at_capture": 0.9289,
+      "min_ee_to_T_during_sweep_m": 0.0096,
+      "min_ee_to_T_after_reset_m": 0.0985,
+      "first_motion_physics_step": 20,
+      "ee_to_T_at_first_motion_m": 0.0149,
+      "max_T_lateral_contact_force_sweep_N": 0.0,
+      "max_T_tilt_sweep": 0.0518,
+      "min_T_z_minus_table": 0.015,
+      "captured_ee_xy": [
+       -0.1902,
+       0.0023
+      ],
+      "captured_ee_aa_z": -0.1397
+     }
+    ]
+   }
+  },
+  "pooled": {
+   "n_envs": 48,
+   "n_moved": 9,
+   "moved_after_reset_only": 0,
+   "moved_max_min_ee_to_T_sweep_m": 0.0208,
+   "unmoved_min_min_ee_to_T_sweep_m": 0.0414,
+   "moved_still_moving_at_capture": 4,
+   "moved_max_post_capture_settle_dxy_m": 0.0001,
+   "moved_max_post_capture_settle_dyaw": 0.0023,
+   "unmoved_max_post_capture_settle_dyaw": 0.0,
+   "moved_xy_disp_m": [
+    0.065,
+    0.0157,
+    0.0875,
+    0.0544,
+    0.0211,
+    0.0215,
+    0.0794,
+    0.0611,
+    0.0531
+   ],
+   "moved_yaw_disp": [
+    -0.5048,
+    0.5213,
+    1.1808,
+    1.0499,
+    0.9291,
+    0.8147,
+    -0.506,
+    -1.1133,
+    0.6656
+   ]
+  },
+  "smoke16_reproduction": {
+   "max_xy_err_m": 0.0,
+   "max_yaw_err": 0.0
+  },
+  "run": {
+   "lease_stage": "pusht:goalsweep",
+   "granted": "2026-11-26T14:30:09 (GPU stable-clean 180 s)",
+   "wall_s": 6,
+   "log": "experiments/v2/pusht/results/goal_sweep_check.log",
+   "seeds": [
+    2968811710,
+    1,
+    2
+   ],
+   "envs": 16
+  },
+  "conclusions": [
+   "smoke16 goals reproduced bit-exactly (seed 2968811710: max xy err 0.0 m, max yaw err 0.0), and the moved envs are exactly 1, 2, 5, 7 -- the 4 shifted episodes.",
+   "9/48 envs move (3 seeds); none move during reset + first simulate (stage 0); all motion starts during the move-back steps (first motion at physics step 10-21, i.e. late in step 1 or in step 2).",
+   "Movement coincides with EE proximity: when motion starts, the grip-site point is 0.010-0.021 m from the T footprint (EE pusher radius ~0.0245 m -> contact); min EE-to-T distance during the sweep is <=0.021 m for every moved env and >=0.041 m for every unmoved env.",
+   "Displacement pre-sweep -> captured goal: xy 0.016-0.088 m, yaw 0.50-1.18 rad; tilt stays <0.06 rad, the T stays on the table (no fall).",
+   "At capture 4/9 moved Ts still have nonzero instantaneous velocity (up to 0.057 m/s, 0.93 rad/s) but over 3 further zero-motion steps they move at most 0.1 mm / 0.0023 rad, so the captured goal is effectively the rest pose; unmoved Ts move 0.",
+   "Net contact force tensor read 0 on the T in every env/step (including moved ones), so it is not a usable contact signal in this setup; contact is inferred from EE-T distance + motion onset + the obstructed EE park pose."
+  ],
+  "remaining_unverified": [
+   "Which arm link (finger tip vs hand) makes contact; contact forces (tensor reads 0).",
+   "3T / legacy (non-fullPose) goal scenes and get_set_goal fixed goal sets were not simulated.",
+   "Rate estimate 9/48 = 19% (Wilson 95% ~10-32%) from 3 seeds only."
+  ]
  }
 }

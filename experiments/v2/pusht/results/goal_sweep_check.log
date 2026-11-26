@@ -1,0 +1,40 @@
+Importing module 'gym_38' (/home/jren313/software/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /home/jren313/software/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 2.1.2+cu121
+Device count 1
+/home/jren313/software/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /home/jren313/.cache/torch_extensions/py38_cu121 as PyTorch extensions root...
+Emitting ninja build file /home/jren313/.cache/torch_extensions/py38_cu121/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+[Warning] [carb.gym.plugin] useGpu is set, forcing single scene (0 subscenes)
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Compute Device: 0
+Graphics Device: 0
+physics steps per env.step: 19 T body index 18
+seed 2968811710 done
+seed 1 done
+seed 2 done
+wrote /home/jren313/EC-Diffuser-1/experiments/v2/pusht/results/goal_sweep_check.npz
+Loading extension module gymtorch...
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
+[Warning] [carb.gym.plugin] User aggregate size exceeded
