@@ -1,0 +1,100 @@
+{
+ "A": "corr3_10k_s44",
+ "B": "ctl10k_s44",
+ "num_entity": 3,
+ "R": [
+  "1",
+  "2"
+ ],
+ "sets": [
+  "E0",
+  "E1s",
+  "E2s",
+  "E3s",
+  "E4s"
+ ],
+ "success": {
+  "sA": 0.8958333333333334,
+  "sB": 0.8822916666666667,
+  "d_pp": 1.3541666666666674,
+  "ci90": [
+   -0.8333333333333334,
+   3.5416666666666665
+  ],
+  "disc": [
+   84,
+   71
+  ],
+  "p": 0.3351352010832355,
+  "n": 960
+ },
+ "offtable_episode": [
+  0.04375,
+  0.06458333333333334
+ ],
+ "offtable_cube": [
+  0.015277777777777777,
+  0.024305555555555556
+ ],
+ "offtable_episode_paired": {
+  "sA": 0.04375,
+  "sB": 0.06458333333333334,
+  "d_pp": -2.0833333333333344,
+  "ci90": [
+   -3.75,
+   -0.4166666666666667
+  ],
+  "disc": [
+   37,
+   57
+  ],
+  "p": 0.04945006525317994,
+  "n": 960
+ },
+ "offtable_paired_disc": [
+  37,
+  57
+ ],
+ "fail_categories": {
+  "A": {
+   "reached_then_lost": 3,
+   "near_miss": 13,
+   "stalled": 71,
+   "slow_progress": 13
+  },
+  "B": {
+   "reached_then_lost": 4,
+   "near_miss": 6,
+   "stalled": 96,
+   "slow_progress": 7
+  }
+ },
+ "rescued": 84,
+ "rescued_B_category": {
+  "reached_then_lost": 4,
+  "near_miss": 5,
+  "stalled": 71,
+  "slow_progress": 4
+ },
+ "rescued_B_offtable": 52,
+ "new_failures": 71,
+ "new_A_category": {
+  "reached_then_lost": 2,
+  "near_miss": 12,
+  "stalled": 49,
+  "slow_progress": 8
+ },
+ "new_A_offtable": 33,
+ "final_d_mean_m": [
+  0.04364478960633278,
+  0.04723452031612396
+ ],
+ "lat_ms_mean": [
+  34.40066413879394,
+  39.40119514465332
+ ],
+ "lat_ms_p50": [
+  33.96455001831055,
+  34.02926445007324
+ ]
+}

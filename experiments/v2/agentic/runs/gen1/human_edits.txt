@@ -1,1 +1,7 @@
 round 0: no human edits; generator saw only prompt.md (protocol instruction); 0 revisions
+round 1 (2026-11-26): prompt = core/loop.py round-1 prompt (spec + round-0 code + round-0 kinematic report) + appended
+  simulator DEVELOPMENT feedback (runs/gen1/round_1/dev_feedback_fed.md; V0-V3 only, no W-set information).
+  Human work in the feedback: the analyst (Claude, main session) wrote dev_feedback.py (geometry partition) before
+  seeing dg1, and after seeing dg1 ran an ad-hoc attribution of round 0's own candidate filters (sweep clearance 29/37,
+  push point near other cube 6/37) and wrote the 4-line summary of where declines happen. No code edits to the
+  controller. Generator: fresh subagent, sees only prompt.md. Not zero-shot (uses simulator feedback).
