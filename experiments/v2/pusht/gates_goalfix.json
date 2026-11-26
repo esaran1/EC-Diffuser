@@ -1,0 +1,75 @@
+{
+ "title": "Pre-registration: opt-in PushT goal-construction fix (arm parking) and its validation",
+ "timestamp": "2026-11-26T16:30:44-05:00",
+ "written_before": "any edit to isaac_panda_push_env.py / isaac_env_wrappers.py / eval_fullpose.py / collect_fullpose.py and any GPU run of this study",
+ "git_head": "e9dcdbf88e30ecdd6f69e85212e6616c4b3733fa",
+ "rule": "Thresholds below are fixed. They are not edited after outcomes are seen. A failed criterion is recorded as FAIL in results/goalfix_validation.json, not re-defined.",
+ "diagnosis_reference": "results/goal_yaw_audit.json key sim_check (goal_sweep_check.py): the two -x 'move arm back' steps of get_random_goal displace the goal T in 9/48 envs on the 1T fullPose env.",
+
+ "flag": {
+  "name": "env.goalArmPark",
+  "default": false,
+  "secondary_key": "env.goalArmParkPlaceSubsteps (int, default 3): physics substeps before the end of the last move-back step at which the parked goal objects are placed",
+  "flag_off_contract": "With the key absent or false every changed code path is skipped: identical RNG consumption, identical sim calls, identical outputs (byte-for-byte for CPU stubs; array-equal for the sim reproduction)."
+ },
+
+ "implementation_plan": {
+  "principle": "Park, do not reject. The goal objects are sampled exactly as in legacy (same sampler, same RNG stream, nothing resampled). During the goal reset they are held at an off-table parking spot while the arm executes the unchanged legacy move-back actions; they are written to their sampled goal states only at the end, so the arm reaches its legacy post-sweep pose without ever sweeping through the goal T region. Capture time, action sequence, and arm trajectory are those of legacy.",
+  "isaac_panda_push_env.py": [
+   "__init__: read goalArmPark (default False) and goalArmParkPlaceSubsteps (default 3); init the pending-placement state to empty.",
+   "reset_idx: only if goal_arm_park and goal_reset: after the legacy copy of _init_obj_state_dict into the sim state, overwrite the sim root state of every object whose sampled init state rests on the table (init z > table surface - 0.01) with a parking pose: env-local x = table_x_half + 0.5 m, y = -0.3 + 0.2 * object index, z = (sampled z - table surface z) above the ground plane, identity quaternion, zero velocity. _init_obj_state_dict (= the sampled goal, = wrapper.goal_obs_dict) is not modified. Objects that the legacy goal reset leaves at the all-zeros state (push_t, index >= numGoalObjects) are not touched.",
+   "new method request_goal_park_placement(): arms a one-shot placement for the next step().",
+   "step: only if a placement is armed: at substep n_sub - goalArmParkPlaceSubsteps, after the OSC torque of that substep is computed and before gym.simulate, write the sampled _init_obj_state_dict states of the parked objects into the sim (set_actor_root_state_tensor_indexed on those actors only) and disarm. All other substeps unchanged."
+  ],
+  "isaac_env_wrappers.py": [
+   "get_random_goal / get_set_goal: only if getattr(env, 'goal_arm_park', False): call env.request_goal_park_placement() between the first and the second move-back step. Everything else (reset, goal_obs_dict, the two identical actions, the capture after step 2, deepcopy) unchanged."
+  ],
+  "eval_fullpose.py": "fp_quat is scored against the goal quaternion read from env.states right after goal capture (the actual goal scene), via a small hook module experiments/v2/pusht/goal_capture.py wrapping wrapper.get_random_goal. The old score (pre-sweep env.goal_obs_dict quaternion) is kept as column fp_quat_presweep_legacy and documented; output JSON gets a fp_quat_definition field.",
+  "collect_fullpose.py": "new CLI flag --goal_arm_park (default off) -> IsaacAdapter adds cfg env.goalArmPark=True only when set; config/meta record it only when set (flag-off outputs unchanged apart from the collector_sha256 provenance field).",
+  "new_files": ["experiments/v2/pusht/goal_capture.py", "experiments/v2/pusht/goalfix_check.py (sim checks + CPU summary)", "experiments/v2/pusht/goal_construction_audit.py (task 5 audit)", "experiments/v2/pusht/test_goalfix.py (CPU stub tests)"]
+ },
+
+ "seeds": {
+  "flag_off_reproduction": "2968811710,1,2 in this order (= goal_sweep_check.py; identity check only, not validation)",
+  "goal_check_fresh": "9101,9102,9103,9104,9105,9106,9107,9108 (8 x 16 envs = 128 goal placements), run once with the flag off (legacy) and once with it on (park), each in a fresh process",
+  "expert_gate_fresh": "collect_fullpose --seed 9200 --n 128 --T 100 --envs 16 (batch seeds SeedSequence([9200,b]) = 2763665004,1555110420,3335322548,2693689546,3744549047,1080077764,1726486781,109341649)",
+  "audit_fresh": "9301,9302,9303,9304 (64 placements per config); canonical cube get_set_goal uses experiments/isaacgym_episode_sets/replicate0_n96.pkl (96)",
+  "excluded": "0 / smoke16 batch seed 2968811710, 1, 2 are not used for validation"
+ },
+
+ "protocol_goal_check": "1T PushT, env_config/push_one_t, fullPose=True, 16 envs, built exactly like collect_fullpose.IsaacAdapter (wrapper + dlp_push_T). Per seed: seed torch/np/random; wrapper.reset() with a read-only hook on get_random_goal that records the sampled goal (env.get_init_obj_state_dict()), the capture-time states (T pos/quat, EE pos, obs, media) and then runs 3 settle steps ([0,0,0,0,0,0,-1], logged after every physics substep with a copy of IsaacPandaPush.step) before returning the captured goal_obs_dict; the wrapper then performs its normal start reset. Recorded: wrapper.goal_pos, goal_state_obs, goal_image, desired_goal, start T pose and EE.",
+
+ "criteria": {
+  "R1_flag_off_sim_identity": {"test": "goal_sweep_check.run (unchanged script, output path redirected) with the modified env, flag key absent, seeds 2968811710,1,2, fresh process; compare every array with results/goal_sweep_check.npz", "pass": "max |diff| <= 1e-6 for every array (exact equality reported)"},
+  "R2_flag_off_cpu_identity": {"test": "test_goalfix.py: HEAD vs working-tree IsaacPandaPush.reset_idx / step and wrapper get_random_goal / get_set_goal on CPU stubs (recorded sim-call log, tensors, RNG state) with the flag absent and false; test_collect_fullpose.py still ALL PASS; collect_fullpose --dry_run buffer pkl and sidecar byte-identical between HEAD and working tree", "pass": "all tests pass"},
+  "R3_paired_sampling_identity": {"test": "legacy vs park goal-check runs, same seeds", "pass": "sampled goal states (init dict, all 13 fields) and start-reset sampled states identical, max |diff| <= 1e-6"},
+  "A1_goal_stationary": {"test": "park run, every one of 128 placements: sampled pose -> capture, and every physics substep of the 3 settle steps", "pass": "128/128 with |dxy| < 1e-3 m, |dyaw| < 0.01 rad (quaternion yaw), tilt < 0.01 rad at all those instants"},
+  "A2_collector_goal_shift": {"test": "expert-gate collector run summary goal_settle_yaw_shift_max (captured goal yaw vs sampled quaternion yaw, n=128)", "pass": "< 0.01 rad"},
+  "A3_report": "legacy run moved count under the A1 rule; min grip-site-to-T-footprint distance after placement; parked object state just before placement (report only)",
+  "B1_fp_quat_target_is_captured": {"test": "goal_capture hook (the code eval_fullpose.py uses) vs T quaternion in env.states at capture, both runs, 128 placements each", "pass": "|dyaw| <= 1e-5 rad and quaternions equal up to sign for all placements"},
+  "B2_cpu_fp_quat": {"test": "test_goalfix.py stub: eval_fullpose scoring helper scores fp_quat against the captured quaternion and fp_quat_presweep_legacy against goal_obs_dict", "pass": "test passes"},
+  "B3_report": "legacy run: placements where the pre-sweep legacy column target differs from the captured goal (A1 rule)",
+  "C1_evaluator_target_equals_capture": {"test": "wrapper.goal_pos (x, y, aa_z) and goal_state_obs vs obs rows at capture, both runs", "pass": "max |diff| <= 1e-6"},
+  "C2_policy_goal_equals_goal_image_encoding": {"test": "obs['desired_goal'] vs wrapper._get_latent_obs({'media': goal_image}) re-encoded in the same process, both runs", "pass": "max |diff| <= 1e-4"},
+  "C3a_goal_image_matches_legacy_where_legacy_untouched": {"test": "T pixel mask = (R - max(G, B)) > 50 on the uint8 goal images, per view; placements not moved in legacy (A1 rule) and non-occluded in both runs (mask area >= 0.5 x median legacy-unmoved area)", "pass": "per view: median IoU(park, legacy) >= 0.90 and >= 95% of those placements IoU >= 0.70"},
+  "C3b_goal_image_shows_captured_pose": {"test": "per view DLT homography from the world xy of the T area centroid at the captured pose to the mask centroid, fitted on legacy-unmoved non-occluded placements; applied to all park placements", "pass": "per view: >= 90% of park placements non-occluded AND p95 residual of non-occluded park placements <= max(2.0 px, 1.5 x in-sample fit p95)", "report": "max residual; positive control: legacy moved placements scored at their sampled (pre-sweep) pose"},
+  "D1_intended_distribution_unchanged": "covered by R3 (the flag does not change which goals or starts are sampled; no rejection)",
+  "D2_required_motion_vs_intended": {"test": "d_xy = |goal_xy - start_xy|, d_yaw = |wrap(goal_yaw - start_yaw)| with goal = park captured vs goal = sampled (intended), same starts, 128 episodes", "pass": "two-sample KS p >= 0.05 for d_xy and d_yaw AND |quantile diff| at q10,q25,q50,q75,q90 <= 2 mm (d_xy) and <= 0.02 rad (d_yaw)", "report": "same statistics for legacy-with-knock captured vs intended"},
+  "D3_arm_pose_matches_legacy": {"test": "placements unmoved in legacy: captured grip-site position park vs legacy", "pass": "max |d xyz| <= 2 mm", "report": "median; mean abs goal-image pixel difference park vs legacy outside the T masks"},
+  "E_expert_gate": {"test": "collect_fullpose.py --goal_arm_park --seed 9200 --n 128 --T 100 --envs 16 (fullpose_expert, 1T, fresh seeds)", "pass": "fullpose_success_final >= 0.80 AND clamp_events == 0 (the existing acceptance gate)", "report": "Wilson 95% CI, contended chunks, legacy-orientation success, steps to success"}
+ },
+
+ "audit_task5_report_only": {
+  "rule": "moved = |dxy| >= 1 mm or |dyaw| >= 0.01 rad (T) / |dxy| >= 1 mm (cubes) between the sampled (or set) goal state and the captured goal state, goal objects only. No benchmark semantics are changed; defaults stay legacy.",
+  "configs": ["3T push_n_t legacy (fullPose off), colors 3 (numColors = numGoalObjects = 3), get_random_goal",
+              "3T push_n_t legacy, colors 1 (README mode), get_random_goal",
+              "1T push_one_t legacy orientation-only (fullPose off), get_random_goal",
+              "get_set_goal: 1T push_one_t fullPose with (x, y, yaw) goals taken from a random goal sample",
+              "get_set_goal: 3T push_n_t legacy colors 3 with xy goals (legacy semantics: quaternion inherited)",
+              "extra: 3C cubes env_config/generalization_num_cubes, get_random_goal and get_set_goal on replicate0_n96.pkl",
+              "extra: goalArmPark=True on 3T colors 3 (does the flag also remove the knock there)"]
+ },
+
+ "gpu_budget": "<= 0.6 GPU-h for this study (spend.py before: 28.1489). Order: goal checks (repro, legacy, park) -> expert gate -> audit. All runs through leased_v2.py.",
+ "not_in_scope": "No full-pose dataset collection beyond the n=128 gate run, no training, no change of defaults."
+}

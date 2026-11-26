@@ -1,0 +1,181 @@
+{
+ "scope": "REPORT ONLY (gates_goalfix.json audit_task5_report_only); defaults unchanged",
+ "script": "experiments/v2/pusht/goal_construction_audit.py",
+ "rule": "moved = |dxy| >= 1 mm or |dyaw| >= 0.01 rad (T) / |dxy| >= 1 mm (cubes), goal objects only; at_reset = sampled -> after the reset's simulate (spawn overlap / settling), during_sweep = after reset -> captured",
+ "seeds": [
+  9301,
+  9302,
+  9303,
+  9304
+ ],
+ "configs": {
+  "t3_c3": {
+   "desc": "3T push_n_t legacy (fullPose off), colors 3 = primary eval_fullpose / training-data distribution",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 15,
+   "frac_moved_total": 0.2344,
+   "placements_moved_at_reset": 3,
+   "placements_moved_during_sweep": 13,
+   "objects_moved_total": 19,
+   "n_objects": 192,
+   "moved_dxy_m": {
+    "median": 0.0425,
+    "max": 0.1405
+   },
+   "moved_dyaw_rad": {
+    "median": 0.6945,
+    "max": 1.9869
+   }
+  },
+  "t3_c1": {
+   "desc": "3T push_n_t legacy, colors 1 = README orientation-only eval mode (1 goal T placed, 2 at the zeros state)",
+   "n_placements": 64,
+   "n_goal_objects": 1,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 5,
+   "frac_moved_total": 0.0781,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 5,
+   "objects_moved_total": 5,
+   "n_objects": 64,
+   "moved_dxy_m": {
+    "median": 0.0535,
+    "max": 0.0835
+   },
+   "moved_dyaw_rad": {
+    "median": 0.7168,
+    "max": 1.1064
+   },
+   "note": "the single goal T is sampled with the same RNG stream as t1_legacy (identical sampled goals, captured within 7 mm), hence identical counts"
+  },
+  "t1_legacy": {
+   "desc": "1T push_one_t orientation-only legacy (fullPose off; the ecdiffuser-data/push_t/1T config)",
+   "n_placements": 64,
+   "n_goal_objects": 1,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 5,
+   "frac_moved_total": 0.0781,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 5,
+   "objects_moved_total": 5,
+   "n_objects": 64,
+   "moved_dxy_m": {
+    "median": 0.0535,
+    "max": 0.0835
+   },
+   "moved_dyaw_rad": {
+    "median": 0.7168,
+    "max": 1.1064
+   }
+  },
+  "t1_fp_setgoal": {
+   "desc": "get_set_goal on the 1T fullPose env with (x, y, yaw) goals taken from a random goal sample",
+   "n_placements": 64,
+   "n_goal_objects": 1,
+   "goal_arm_park": false,
+   "full_pose": true,
+   "placements_moved_total": 4,
+   "frac_moved_total": 0.0625,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 4,
+   "objects_moved_total": 4,
+   "n_objects": 64,
+   "moved_dxy_m": {
+    "median": 0.0556,
+    "max": 0.0835
+   },
+   "moved_dyaw_rad": {
+    "median": 0.7146,
+    "max": 0.7987
+   },
+   "set_vs_requested_max_dxy_m": 0.0,
+   "set_vs_requested_max_dyaw": 0.0
+  },
+  "t3_c3_setgoal": {
+   "desc": "get_set_goal on 3T legacy with xy goals (legacy semantics: quaternion inherited from the previous start reset)",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 12,
+   "frac_moved_total": 0.1875,
+   "placements_moved_at_reset": 2,
+   "placements_moved_during_sweep": 11,
+   "objects_moved_total": 14,
+   "n_objects": 192,
+   "moved_dxy_m": {
+    "median": 0.0369,
+    "max": 0.1001
+   },
+   "moved_dyaw_rad": {
+    "median": 0.6216,
+    "max": 1.6576
+   },
+   "set_vs_requested_max_dxy_m": 0.0
+  },
+  "cubes3": {
+   "desc": "EXTRA: 3C cubes (isaacgym_control canonical config), get_random_goal",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 13,
+   "frac_moved_total": 0.2031,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 13,
+   "objects_moved_total": 15,
+   "n_objects": 192,
+   "moved_dxy_m": {
+    "median": 0.055,
+    "max": 0.161
+   },
+   "moved_dyaw_rad": null
+  },
+  "cubes3_setgoal_rep0": {
+   "desc": "EXTRA: 3C cubes get_set_goal on the canonical fixed set experiments/isaacgym_episode_sets/replicate0_n96.pkl",
+   "n_placements": 96,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 22,
+   "frac_moved_total": 0.2292,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 22,
+   "objects_moved_total": 23,
+   "n_objects": 288,
+   "moved_dxy_m": {
+    "median": 0.0616,
+    "max": 0.1567
+   },
+   "moved_dyaw_rad": null
+  },
+  "t3_c3_park": {
+   "desc": "EXTRA: opt-in goalArmPark=True on 3T colors 3 (report only)",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": true,
+   "full_pose": false,
+   "placements_moved_total": 2,
+   "frac_moved_total": 0.0312,
+   "placements_moved_at_reset": 64,
+   "placements_moved_during_sweep": 64,
+   "objects_moved_total": 3,
+   "n_objects": 192,
+   "moved_dxy_m": {
+    "median": 0.0016,
+    "max": 0.0018
+   },
+   "moved_dyaw_rad": {
+    "median": 0.0367,
+    "max": 0.0604
+   },
+   "note": "park mode: after_reset is the parked (off-table) state, so at_reset / during_sweep are not meaningful here; only the total (sampled -> captured) counts. 2/64 placements (3 objects) moved 1.6-1.8 mm / 0.04-0.06 rad: same hand-contact class as the 1T A1 failure."
+  }
+ },
+ "headline": "Legacy goal construction moves goal objects in every audited configuration: 3T colors 3 15/64 placements (13 by the sweep, 3 by spawn overlap at reset), 3T colors 1 5/64, 1T orientation-only 5/64, get_set_goal 1T fullPose 4/64, get_set_goal 3T 12/64; extra: 3C cubes 13/64 random and 22/96 on the canonical replicate0_n96 set (median 6 cm). goalArmPark on 3T colors 3: 2/64 with <= 1.8 mm / 0.06 rad."
+}

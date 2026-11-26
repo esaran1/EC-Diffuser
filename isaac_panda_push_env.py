@@ -129,6 +129,12 @@ class IsaacPandaPush(IsaacVecEnv):
         self.full_pose = bool(self.cfg["env"].get("fullPose", False))
         self.full_pose_min_dist_ee = float(self.cfg["env"].get("fullPoseMinDistEE", 0.11))  # EE-T spawn gap (m)
         self.full_pose_min_dist_obj = float(self.cfg["env"].get("fullPoseMinDistObj", 0.17))  # T-T spawn gap (m)
+        # OPT-IN goal-scene arm parking (experiments/v2/pusht/gates_goalfix.json). Default False: legacy goal construction.
+        # On: during a goal reset the sampled goal objects are held off the table while the arm runs the legacy move-back
+        # steps, then placed at their sampled states goalArmParkPlaceSubsteps physics substeps before the goal capture.
+        self.goal_arm_park = bool(self.cfg["env"].get("goalArmPark", False))
+        self.goal_arm_park_place_substeps = int(self.cfg["env"].get("goalArmParkPlaceSubsteps", 3))
+        self._goal_park_ids, self._goal_park_keys, self._goal_park_armed = None, [], False
 
         self.random_obj_colors = self.cfg["env"].get("RandColor", False)
         self.random_obj_num = self.cfg["env"].get("RandNumObj", False)
@@ -701,6 +707,8 @@ class IsaacPandaPush(IsaacVecEnv):
         # Write these new init states to the sim states
         for key in self._obj_state_dict:
             self._obj_state_dict[key][env_ids] = self._init_obj_state_dict[key][env_ids]
+        if self.goal_arm_park and self.goal_reset:  # OPT-IN: hold the sampled goal objects off the table (sim state only)
+            self._goal_park_objects(env_ids)
 
         # Reset agent
         reset_noise = torch.rand((len(env_ids), 9), device=self.device)
@@ -745,6 +753,40 @@ class IsaacPandaPush(IsaacVecEnv):
 
     def get_init_obj_state_dict(self):
         return deepcopy(self._init_obj_state_dict)
+
+    def _goal_park_objects(self, env_ids):
+        """OPT-IN goalArmPark (goal reset only). Overwrites the SIM state (not _init_obj_state_dict) of every object
+        whose sampled state rests on the table with an off-table parking pose on the ground plane (env-local
+        x = table half length + 0.5 m, y = -0.3 + 0.2 * index, same height above the ground as above the table,
+        identity quaternion, zero velocity). Objects left at the all-zeros state by the goal reset are not touched."""
+        table_z = float(self._table_surface_pos[2])
+        self._goal_park_ids, self._goal_park_keys, self._goal_park_armed = env_ids.clone(), [], False
+        for j, key in enumerate(self._obj_state_dict):
+            init = self._init_obj_state_dict[key][env_ids]
+            if not bool((init[:, 2] > table_z - 0.01).all()):
+                continue
+            park = torch.zeros_like(init)
+            park[:, 0] = self.table_dims[0] / 2 + 0.5
+            park[:, 1] = -0.3 + 0.2 * j
+            park[:, 2] = init[:, 2] - table_z
+            park[:, 6] = 1.0
+            self._obj_state_dict[key][env_ids] = park
+            self._goal_park_keys.append(key)
+
+    def request_goal_park_placement(self):
+        """OPT-IN goalArmPark: place the parked goal objects during the next step() (see step)."""
+        self._goal_park_armed = bool(self._goal_park_keys)
+
+    def _goal_park_place(self):
+        """Write the sampled goal states of the parked objects into the sim (applied by the next gym.simulate)."""
+        ids = self._goal_park_ids
+        for key in self._goal_park_keys:
+            self._obj_state_dict[key][ids] = self._init_obj_state_dict[key][ids]
+        actor_ids = torch.stack([self._global_indices[ids, self._obj_id_dict[key]] for key in self._goal_park_keys], -1)
+        actor_ids = actor_ids.flatten().to(torch.int32)
+        self.gym.set_actor_root_state_tensor_indexed(self.sim, gymtorch.unwrap_tensor(self._root_state),
+                                                     gymtorch.unwrap_tensor(actor_ids), len(actor_ids))
+        self._goal_park_ids, self._goal_park_keys, self._goal_park_armed = None, [], False
 
     def _set_init_states(self, env_ids, states):
         assert not (self.goal_reset and (self.adjacent_goals or self.ordered_push or self.sort_push or self.random_obj_num))
@@ -947,7 +989,9 @@ class IsaacPandaPush(IsaacVecEnv):
         self.pre_physics_step(action_tensor)
 
         # step physics
-        for i in range(int(self.control_timestep / self.sim_timestep)):
+        n_sub = int(self.control_timestep / self.sim_timestep)
+        place_at = n_sub - self.goal_arm_park_place_substeps if getattr(self, "_goal_park_armed", False) else None
+        for i in range(n_sub):
             self._refresh()
             # get torques
             u_arm = self.controller.compute_control(self.get_control_dict())
@@ -957,6 +1001,8 @@ class IsaacPandaPush(IsaacVecEnv):
             # render if using viewer
             if self.force_render:
                 self.render()
+            if place_at is not None and i == max(place_at, 0):  # OPT-IN goalArmPark: place the parked goal objects
+                self._goal_park_place()
             # step simulation physics
             self.gym.simulate(self.sim)
 

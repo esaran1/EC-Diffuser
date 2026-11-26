@@ -85,7 +85,7 @@ def tilt_from_quat_xyzw(q):
 class IsaacAdapter:
     """Thin view of IsaacPandaPushGoalSB3Wrapper (env.fullPose=True). GPU only."""
 
-    def __init__(self, T, n_envs, n_obj=1, config_dir="env_config/push_one_t"):
+    def __init__(self, T, n_envs, n_obj=1, config_dir="env_config/push_one_t", goal_arm_park=False):
         import isaacgym  # noqa: F401  (must precede torch)
         import torch, yaml
         from pathlib import Path
@@ -98,6 +98,8 @@ class IsaacAdapter:
         cfg = yaml.safe_load(Path(f"{config_dir}/IsaacPandaPushConfig.yaml").read_text())
         cfg["env"].update(numObjects=n_obj, numColors=n_obj, numGoalObjects=n_obj, episodeLength=int(T),
                           numEnvs=int(n_envs), PushT=True, fullPose=True)
+        if goal_arm_park:  # OPT-IN (gates_goalfix.json): park the goal T while the arm moves back; key absent otherwise
+            cfg["env"]["goalArmPark"] = True
         check_config(config, cfg, None)
         inner = IsaacPandaPush(cfg=cfg, rl_device=f"cuda:{config['cudaDevice']}", sim_device=f"cuda:{config['cudaDevice']}",
                                graphics_device_id=config["cudaDevice"], headless=True, virtual_screen_capture=False,
@@ -107,6 +109,7 @@ class IsaacAdapter:
                                                 latent_rep_model=rep, latent_classifier=None,
                                                 reward_cfg=config["Reward"]["GT"], smorl=False)
         assert inner.full_pose and inner.push_t and inner.num_objects == n_obj
+        assert inner.goal_arm_park == bool(goal_arm_park)
         self.num_envs, self.n_obj, self.keys = self.env.num_envs, n_obj, list(inner._obj_state_dict.keys())
         self.meta = dict(config_dir=config_dir, latent_rep=config["Model"]["latentRepPath"], env_cfg=cfg["env"])
         self._obs = None
@@ -320,14 +323,20 @@ def main(argv=None):
     ap.add_argument("--mock_noise", type=float, default=0.0); ap.add_argument("--strict", action="store_true",
                                                                                  help="discard chunks with mid-chunk GPU contention")
     ap.add_argument("--no_monitor", action="store_true", help="skip sub_eval.monitored (GPU path)")
+    ap.add_argument("--goal_arm_park", action="store_true",
+                    help="OPT-IN env.goalArmPark (gates_goalfix.json): goal T parked during the arm move-back; default off = legacy")
     a = ap.parse_args(argv)
     out = os.path.abspath(a.out); cdir = os.path.join(out, "chunks"); os.makedirs(cdir, exist_ok=True)
     n_batches = -(-a.n // a.envs); t_start = time.time()
     cfg = dict(n=a.n, seed=a.seed, T=a.T, envs=a.envs, success=a.success, keep=a.keep, dry_run=a.dry_run,
                expert_sha256=sha256(fe.__file__), collector_sha256=sha256(os.path.abspath(__file__)))
+    if a.goal_arm_park:
+        cfg["goal_arm_park"] = True
+        assert not a.dry_run, "--goal_arm_park needs the Isaac Gym env (the mock has no arm sweep)"
     todo = [b for b in range(n_batches) if not os.path.exists(os.path.join(cdir, "b%04d.pkl" % b))]
     if todo:
-        adapter = MockAdapter(a.T, a.envs, noise=a.mock_noise) if a.dry_run else IsaacAdapter(a.T, a.envs)
+        adapter = (MockAdapter(a.T, a.envs, noise=a.mock_noise) if a.dry_run else
+                   IsaacAdapter(a.T, a.envs, goal_arm_park=True) if a.goal_arm_park else IsaacAdapter(a.T, a.envs))
         monitored = None
         if not a.dry_run and not a.no_monitor:
             sys.path.insert(0, os.path.join(ROOT, "experiments/submission"))

@@ -1,0 +1,573 @@
+{
+ "pregistration": "experiments/v2/pusht/gates_goalfix.json",
+ "pregistration_timestamp": "2026-11-26T16:30:44-05:00",
+ "script": "experiments/v2/pusht/goalfix_check.py",
+ "criteria": {
+  "R1_flag_off_sim_identity": {
+   "value": {
+    "max_abs_diff": 0.0002767740599267654,
+    "exactly_equal": false,
+    "n_arrays": 39,
+    "non_numeric": []
+   },
+   "threshold": "max |diff| <= 1e-6 every array",
+   "result": "FAIL",
+   "compared": "results/goal_sweep_check.npz vs results/goalfix_repro_flagoff.npz"
+  },
+  "R3_paired_sampling_identity": {
+   "value": {
+    "max_abs_diff_goal_init": 0.2764333635568619,
+    "max_abs_diff_start_init": 0.23977309465408325,
+    "n": 128,
+    "seeds": [
+     9101,
+     9102,
+     9103,
+     9104,
+     9105,
+     9106,
+     9107,
+     9108
+    ]
+   },
+   "threshold": "<= 1e-6",
+   "result": "FAIL"
+  },
+  "A1_goal_stationary": {
+   "value": {
+    "n_stationary": 127,
+    "n": 128,
+    "max_dxy_m": 0.00543799810998567,
+    "max_dyaw_rad": 0.059518643598095444,
+    "max_tilt_rad": 2.8284343072599713e-05,
+    "failing_placements": [
+     58
+    ]
+   },
+   "threshold": "all placements: |dxy| < 1e-3 m, |dyaw| < 0.01 rad, tilt < 0.01 rad (capture + every settle substep)",
+   "result": "FAIL"
+  },
+  "B1_fp_quat_target_is_captured": {
+   "value": {
+    "park_max_quat_diff_up_to_sign": 0.0,
+    "park_max_dyaw": 0.0,
+    "legacy_max_quat_diff_up_to_sign": 0.0,
+    "legacy_max_dyaw": 0.0
+   },
+   "threshold": "|dyaw| <= 1e-5 rad and quaternions equal up to sign (1e-6), both runs",
+   "result": "PASS"
+  },
+  "C1_evaluator_target_equals_capture": {
+   "value": {
+    "park": 0.0,
+    "legacy": 0.0
+   },
+   "threshold": "<= 1e-6",
+   "result": "PASS"
+  },
+  "C2_policy_goal_equals_goal_image_encoding": {
+   "value": {
+    "park": 0.0,
+    "legacy": 0.0
+   },
+   "threshold": "<= 1e-4",
+   "result": "PASS"
+  },
+  "C3a_goal_image_matches_legacy_where_legacy_untouched": {
+   "value": {
+    "view0": {
+     "n_pairs": 120,
+     "median_iou": 1.0,
+     "frac_iou_ge_0p7": 0.95,
+     "min_iou": 0.0,
+     "passed": true
+    },
+    "view1": {
+     "n_pairs": 120,
+     "median_iou": 1.0,
+     "frac_iou_ge_0p7": 0.95,
+     "min_iou": 0.0,
+     "passed": true
+    }
+   },
+   "threshold": "per view median IoU >= 0.90 and >= 95% IoU >= 0.70",
+   "result": "PASS"
+  },
+  "C3b_goal_image_shows_captured_pose": {
+   "value": {
+    "view0": {
+     "n_fit": 120,
+     "fit_p95_px": 1.214,
+     "fit_max_px": 1.382,
+     "park_non_occluded_frac": 1.0,
+     "park_p95_px": 1.222,
+     "park_median_px": 0.412,
+     "park_max_px": 1.382,
+     "p95_limit_px": 2.0,
+     "median_mask_area_px": 187.5,
+     "park_occluded": 0,
+     "legacy_occluded": 1,
+     "passed": true
+    },
+    "view1": {
+     "n_fit": 120,
+     "fit_p95_px": 1.514,
+     "fit_max_px": 1.843,
+     "park_non_occluded_frac": 1.0,
+     "park_p95_px": 1.476,
+     "park_median_px": 0.535,
+     "park_max_px": 1.843,
+     "p95_limit_px": 2.27,
+     "median_mask_area_px": 200.5,
+     "park_occluded": 0,
+     "legacy_occluded": 1,
+     "passed": true
+    }
+   },
+   "threshold": "per view >= 90% non-occluded and p95 residual <= max(2.0 px, 1.5 x fit p95)",
+   "result": "PASS",
+   "positive_control_legacy_moved": {
+    "view0": {
+     "n": 7,
+     "residual_at_presweep_pose_px": [
+      7.75,
+      7.54,
+      4.48,
+      2.43,
+      5.99,
+      4.67,
+      5.33
+     ],
+     "residual_at_captured_pose_px": [
+      0.92,
+      0.85,
+      0.72,
+      0.27,
+      0.91,
+      0.72,
+      0.35
+     ]
+    },
+    "view1": {
+     "n": 7,
+     "residual_at_presweep_pose_px": [
+      14.46,
+      14.64,
+      8.39,
+      4.02,
+      10.84,
+      9.12,
+      9.83
+     ],
+     "residual_at_captured_pose_px": [
+      0.31,
+      1.12,
+      1.18,
+      0.06,
+      1.82,
+      0.67,
+      0.8
+     ]
+    }
+   }
+  },
+  "D2_required_motion_vs_intended": {
+   "value": {
+    "d_xy": {
+     "ks_stat": 0.0078,
+     "ks_p": 1.0,
+     "quantile_abs_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "d_yaw": {
+     "ks_stat": 0.0078,
+     "ks_p": 1.0,
+     "quantile_abs_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "n": 128,
+    "intended_quantiles": {
+     "d_xy": [
+      0.0716,
+      0.1488,
+      0.2431,
+      0.3052,
+      0.3451
+     ],
+     "d_yaw": [
+      0.4597,
+      0.8423,
+      1.4802,
+      2.2414,
+      2.7266
+     ]
+    }
+   },
+   "threshold": "KS p >= 0.05 both; |quantile diff| <= 2 mm / 0.02 rad",
+   "result": "PASS",
+   "report_legacy_with_knock_vs_intended": {
+    "d_xy": {
+     "ks_stat": 0.0469,
+     "ks_p": 0.9991,
+     "quantile_abs_diff": [
+      0.01047,
+      0.00778,
+      0.00256,
+      0.00268,
+      0.0
+     ]
+    },
+    "d_yaw": {
+     "ks_stat": 0.0234,
+     "ks_p": 1.0,
+     "quantile_abs_diff": [
+      0.02725,
+      0.0,
+      0.03262,
+      0.0,
+      0.03936
+     ]
+    },
+    "legacy_quantiles": {
+     "d_xy": [
+      0.082,
+      0.1566,
+      0.2456,
+      0.3079,
+      0.3451
+     ],
+     "d_yaw": [
+      0.4324,
+      0.8423,
+      1.5128,
+      2.2414,
+      2.7659
+     ]
+    }
+   }
+  },
+  "D3_arm_pose_matches_legacy": {
+   "value": {
+    "n": 120,
+    "max_abs_dxyz_m": 1.430511474609375e-06,
+    "median_abs_dxyz_m": 0.0,
+    "all_placements_max_abs_dxyz_m": 0.005887508392333984
+   },
+   "threshold": "max |d xyz| <= 2e-3 m (legacy-unmoved placements)",
+   "result": "PASS",
+   "report_mean_abs_pixel_diff_outside_T_masks": {
+    "mean": 0.0084,
+    "max": 0.2482
+   }
+  },
+  "E_expert_gate": {
+   "value": {
+    "fullpose_success_final": 0.7734375,
+    "k": 99,
+    "n": 128,
+    "wilson95": [
+     0.6936,
+     0.8374
+    ],
+    "clamp_events": 0
+   },
+   "threshold": ">= 0.80 and clamp_events == 0",
+   "result": "FAIL",
+   "report": {
+    "legacy_ori_success_final": 0.8828125,
+    "fullpose_ever": 0.7734375,
+    "steps_to_first_success_median": 34.0,
+    "steps_to_first_success_p90": 63.0,
+    "tilt_events": 124,
+    "off_table_events": 0,
+    "chunk_status": [
+     "VALID",
+     "VALID",
+     "VALID",
+     "VALID",
+     "VALID",
+     "VALID",
+     "VALID",
+     "VALID"
+    ],
+    "contended_chunks": 0,
+    "config": {
+     "n": 128,
+     "seed": 9200,
+     "T": 100,
+     "envs": 16,
+     "success": "fullpose",
+     "keep": "all",
+     "dry_run": false,
+     "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+     "collector_sha256": "18d244019e2ed5f940d8adb1012d4f2700c37d943e265b6c8b57d1734a71c424",
+     "goal_arm_park": true
+    },
+    "collector_dir": "experiments/v2/pusht/data/goalfix_gate128"
+   }
+  },
+  "A2_collector_goal_shift": {
+   "value": {
+    "goal_settle_yaw_shift_max": 0.07722948192388879,
+    "n": 128
+   },
+   "threshold": "< 0.01 rad",
+   "result": "FAIL"
+  }
+ },
+ "reports": {
+  "A3": {
+   "legacy_moved_by_capture": 8,
+   "legacy_not_stationary": 8,
+   "n": 128,
+   "legacy_moved_dxy_m": [
+    0.0626,
+    0.0963,
+    0.0707,
+    0.0288,
+    0.0195,
+    0.0641,
+    0.0319,
+    0.0569
+   ],
+   "legacy_moved_dyaw_rad": [
+    0.5228,
+    0.3776,
+    0.9352,
+    1.0625,
+    0.2972,
+    1.0751,
+    1.0338,
+    1.5058
+   ],
+   "park_min_grip_site_to_T_footprint_m_after_placement": 0.0019,
+   "park_n_placements_grip_site_within_2p45cm_of_T_footprint": 6,
+   "park_parked_state_before_placement": {
+    "x_range": [
+     0.75,
+     0.75
+    ],
+    "y_range": [
+     -0.3,
+     -0.3
+    ],
+    "z_range": [
+     0.015,
+     0.015
+    ],
+    "max_speed": 0.0
+   },
+   "park_capture_z_minus_table": [
+    0.015,
+    0.015
+   ],
+   "legacy_capture_z_minus_table": [
+    0.015,
+    0.01872
+   ]
+  },
+  "B3": {
+   "legacy_presweep_target_differs_from_captured": 8,
+   "n": 128,
+   "park_presweep_vs_captured_max_dyaw": 0.030505710686054233
+  },
+  "R1_diagnosis": {
+   "note": "goal_sweep_check.run from a clean git-HEAD worktree (unmodified env code) in a fresh process",
+   "original_vs_head_rerun": {
+    "max_abs_diff": 1.8053940534591675,
+    "arrays_differing": [
+     "s1_cap_aa",
+     "s1_cap_ee",
+     "s1_cap_ee_aa",
+     "s1_cap_pos",
+     "s1_cap_quat",
+     "s1_ee",
+     "s1_lf",
+     "s1_rf",
+     "s1_root",
+     "s2968811710_cap_aa",
+     "s2968811710_cap_ee",
+     "s2968811710_cap_ee_aa",
+     "s2968811710_cap_pos",
+     "s2968811710_cap_quat",
+     "s2968811710_ee",
+     "s2968811710_lf",
+     "s2968811710_rf",
+     "s2968811710_root",
+     "s2_cap_ee",
+     "s2_cap_ee_aa",
+     "s2_ee",
+     "s2_lf",
+     "s2_rf"
+    ]
+   },
+   "head_rerun_vs_modified_flag_off": {
+    "max_abs_diff": 1.8053940534591675,
+    "arrays_differing": [
+     "s1_cap_aa",
+     "s1_cap_ee",
+     "s1_cap_ee_aa",
+     "s1_cap_pos",
+     "s1_cap_quat",
+     "s1_ee",
+     "s1_lf",
+     "s1_rf",
+     "s1_root",
+     "s2968811710_cap_aa",
+     "s2968811710_cap_ee",
+     "s2968811710_cap_ee_aa",
+     "s2968811710_cap_pos",
+     "s2968811710_cap_quat",
+     "s2968811710_ee",
+     "s2968811710_lf",
+     "s2968811710_rf",
+     "s2968811710_root",
+     "s2_cap_ee",
+     "s2_cap_ee_aa",
+     "s2_ee",
+     "s2_lf",
+     "s2_rf"
+    ]
+   }
+  },
+  "R3_diagnosis": {
+   "note": "second flag-off (legacy) run in a fresh process, same seeds",
+   "legacy_vs_legacy2": {
+    "goal_init_mismatch": 6,
+    "start_init_mismatch": 4
+   },
+   "park_vs_legacy2": {
+    "goal_init_mismatch": 0,
+    "start_init_mismatch": 0
+   },
+   "legacy_vs_park": {
+    "goal_init_mismatch": 6,
+    "start_init_mismatch": 4
+   }
+  },
+  "C3a_D3_matched_pairs_only": {
+   "note": "C3a and D3 recomputed on placements whose sampled goal is identical in both runs (R3 found unpaired ones)",
+   "n_unpaired": 6,
+   "C3a": {
+    "view0": {
+     "n_pairs": 114,
+     "median_iou": 1.0,
+     "frac_iou_ge_0p7": 1.0,
+     "min_iou": 1.0
+    },
+    "view1": {
+     "n_pairs": 114,
+     "median_iou": 1.0,
+     "frac_iou_ge_0p7": 1.0,
+     "min_iou": 1.0
+    }
+   },
+   "D3_max_abs_dxyz_m": 1.430511474609375e-06,
+   "D3_n": 114
+  }
+ },
+ "legacy_run": "results/goalfix_legacy.npz",
+ "all_pass": false,
+ "summary": {
+  "R1_flag_off_sim_identity": "FAIL",
+  "R3_paired_sampling_identity": "FAIL",
+  "A1_goal_stationary": "FAIL",
+  "B1_fp_quat_target_is_captured": "PASS",
+  "C1_evaluator_target_equals_capture": "PASS",
+  "C2_policy_goal_equals_goal_image_encoding": "PASS",
+  "C3a_goal_image_matches_legacy_where_legacy_untouched": "PASS",
+  "C3b_goal_image_shows_captured_pose": "PASS",
+  "D2_required_motion_vs_intended": "PASS",
+  "D3_arm_pose_matches_legacy": "PASS",
+  "E_expert_gate": "FAIL",
+  "A2_collector_goal_shift": "FAIL"
+ },
+ "supplementary_vs_legacy2": {
+  "note": "REPORT ONLY, not a re-definition: the summary recomputed with the second flag-off run (results/goalfix_legacy2.npz) as the legacy partner. legacy2 matches the park run's sampled goals and starts exactly (0/128 mismatches) while legacy vs legacy2 mismatch in the same 6 goals / 4 starts, so the R3 mismatch is run-to-run nondeterminism of flag-off code, not the flag.",
+  "summary": {
+   "R1_flag_off_sim_identity": "FAIL",
+   "R3_paired_sampling_identity": "PASS",
+   "A1_goal_stationary": "FAIL",
+   "B1_fp_quat_target_is_captured": "PASS",
+   "C1_evaluator_target_equals_capture": "PASS",
+   "C2_policy_goal_equals_goal_image_encoding": "PASS",
+   "C3a_goal_image_matches_legacy_where_legacy_untouched": "PASS",
+   "C3b_goal_image_shows_captured_pose": "PASS",
+   "D2_required_motion_vs_intended": "PASS",
+   "D3_arm_pose_matches_legacy": "PASS"
+  },
+  "R3": {
+   "max_abs_diff_goal_init": 0.0,
+   "max_abs_diff_start_init": 0.0,
+   "n": 128,
+   "seeds": [
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108
+   ]
+  },
+  "C3a": {
+   "view0": {
+    "n_pairs": 120,
+    "median_iou": 1.0,
+    "frac_iou_ge_0p7": 1.0,
+    "min_iou": 1.0,
+    "passed": true
+   },
+   "view1": {
+    "n_pairs": 120,
+    "median_iou": 1.0,
+    "frac_iou_ge_0p7": 1.0,
+    "min_iou": 1.0,
+    "passed": true
+   }
+  },
+  "D3": {
+   "n": 120,
+   "max_abs_dxyz_m": 1.430511474609375e-06,
+   "median_abs_dxyz_m": 0.0,
+   "all_placements_max_abs_dxyz_m": 0.005887508392333984
+  },
+  "A3_legacy2": 8
+ },
+ "cpu_tests": {
+  "test_goalfix": "experiments/v2/pusht/test_goalfix.py: ALL PASS (env flag-off identity reset_idx+step vs HEAD with key absent/False; flag-on parking/placement; wrapper identity; goal_capture + fp_quat_scores; collector --dry_run byte-identical pkl / identical sidecar+summary)",
+  "test_collect_fullpose": "experiments/v2/pusht/test_collect_fullpose.py: tests 1-3 PASS, test_wrapper_flag_identity PASS, test_env_flag_identity FAILS at its flag-ON assertion (np.abs(aa_old).max() > pi). PRE-EXISTING / stale: it compares against git HEAD, which already contains the committed fullPose patch; on a clean HEAD worktree the same test fails earlier at 'assert head != new' (patch not applied?). Its flag-off part passes with this change."
+ },
+ "gpu_h": {
+  "this_study": 0.1789,
+  "leases": [
+   "pusht:goalfix_val 16:42:09-16:42:40 (31 s)",
+   "pusht:goalfix_val2 17:13:53-17:24:06 (613 s)"
+  ],
+  "spend_py_before": 28.1489,
+  "spend_py_after": 28.6833,
+  "note": "spend.py delta also contains other agents' stages (diag:corr4fit, diag:corr4dump) run in between"
+ },
+ "notes": [
+  "A1 FAIL: 1/128 park placements (seed 9104 env 10, sampled T at (-0.140, 0.019), yaw 1.51) moved 3.6 mm / 0.030 rad between placement and capture and 5.4 mm / 0.060 rad by the end of the settle steps; placement 79 moved 0.21 mm / 0.0067 rad (below threshold). Cause: the T is placed under/next to the parked hand (grip site 1.2 cm from the T footprint, grip site z 1.062 vs T top 1.055; the finger collision geometry reaches lower). Parking at the legacy post-sweep arm pose cannot be contact-free for goals whose footprint overlaps the parked hand (6/128 placements have the grip site within 2.45 cm of the footprint). Legacy knocked this goal by 9.6 cm.",
+  "A2 FAIL: in the expert-gate run 2/128 captured goals differ from the sampled yaw by 0.048 and 0.077 rad (same hand-contact class); both episodes still succeeded.",
+  "E FAIL: 99/128 = 0.773 (Wilson 95% [0.694, 0.837]) < 0.80, clamp_events 0, contended chunks 0. On the 126 unshifted goals 97/126 = 0.770: the gate failure is the expert's PhysX performance, not goal construction (all 29 failures never reached full pose within 100 steps; median final error of failures ~3.4 cm / 0.3 rad; 6 of 19 episodes with T tilt > 0.1 rad failed).",
+  "R1 FAIL (max diff 2.8e-4, EE ~4e-6): GPU PhysX is not bitwise reproducible across processes. A clean-HEAD (unmodified code) rerun differs from the original goal_sweep_check.npz by up to 1.8 (root state of contact env 5; cap_pos 0.18 mm), i.e. more than the modified flag-off code does. goal_sweep_check never calls the changed step(); its only changed path is a False boolean in reset_idx.",
+  "R3 FAIL (pre-registered pairing legacy vs park): 6 goals (seed 9104) and 4 starts (seed 9103) differ because the rejection sampler's active set flips with ~1e-7 differences of franka_default_eef_pos between processes (samples reappear permuted across envs). A second flag-off run (legacy2) matches park exactly; see supplementary_vs_legacy2.",
+  "C3a passed as pre-registered with 6 unpaired placements counted (IoU 0 for them, frac 0.95 exactly at the threshold); on matched pairs IoU = 1.0 for all 114 (vs legacy) / 120 (vs legacy2).",
+  "fp_quat in eval_fullpose.py now scores vs the captured goal; the old column is fp_quat_presweep_legacy. results/pusht3T_c3.json predates the change (its fp_quat = presweep definition). eval_fullpose.py was not re-run.",
+  "The gate run wrote a 63 MB buffer to experiments/v2/pusht/data/goalfix_gate128 (validation artifact, not a training dataset; delete if unwanted)."
+ ],
+ "overall": "FAIL: A1, A2, E, R1, R3 fail as pre-registered; B1, C1, C2, C3a, C3b, D2, D3 pass."
+}
