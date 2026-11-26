@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-26",
+ "result": "corr4 seed 42 FAILED the pre-registered offline gate (gates_corr4.json); chain stopped; no closed loop, no corr4q, no seeds 43/44. Thresholds unchanged.",
+ "failed": {
+  "near_edge_p_into": {
+   "corr4": 0.3648,
+   "corr3": 0.342,
+   "ctl10k": 0.4746,
+   "rule": "<= corr3+0.02",
+   "margin": 0.0228
+  },
+  "hover_teacher_cos": {
+   "corr4": 0.0137,
+   "corr3": 0.0005,
+   "ctl10k": -0.0115,
+   "rule": ">= corr3+0.10"
+  }
+ },
+ "passed": {
+  "expert_cs_p_into": [
+   0.5254,
+   0.5269
+  ],
+  "expert_cs_demo_cos": [
+   0.9209,
+   0.9278
+  ]
+ },
+ "hover_state_behaviour": {
+  "corr4": {
+   "p_into": 0.449,
+   "goal_side_close_next": 0.217,
+   "move_m": 0.035
+  },
+  "corr3": {
+   "p_into": 0.456,
+   "goal_side_close_next": 0.267,
+   "move_m": 0.034
+  },
+  "reading": "corr4 ~ corr3 on the hover states"
+ },
+ "diagnosis": {
+  "label_reference": "hover metric references teacher v3; round-2 labels are gen r1. On the 1412 hover states cos(gen r1 action, v3 action) mean 0.51 (median 0.57; gen r1 declines/finishes at 122) -> a student imitating gen r1 could have moved the metric well above +0.10; the reference mismatch does not explain a +0.014 change",
+  "state_coverage": "hover states sit much nearer the edge than the new corrections: failing-cube edge distance median 4.3 cm (q10 1.5 cm) vs round-2 teacher rows median 8.4 cm (q10 4.4 cm); hover states on the goal side within 6 cm: 36% vs 20% of round-2 teacher rows; coarse-box coverage (|dr|<1cm, |dcos|<0.2, |dedge|<1cm) 82%",
+  "dose": "round-2 windows are 2.45% of all training windows (total corrective share 4.9%, identical to corr3); replacing half of the corrective data with verified data at matched quantity left hover-state behaviour essentially unchanged",
+  "most_likely": "the risk trigger (EE within 6 cm on the goal side, cube < 10 cm from edge) samples corrections at median 8 cm edge distance, while corr3 hovers at ~4 cm; at the registered matched dose, the verified data did not reach the hover state distribution strongly enough to change behaviour"
+ },
+ "not_claimed": "no closed-loop effect of corr4 is known (none run)"
+}

@@ -157,5 +157,28 @@
   "expert_cs_demo_cos": 0.9222827886551386,
   "expert_cs_demo_l1_m": 0.006448975251259981,
   "device": "cuda"
+ },
+ "corr4_10k_v3g": {
+  "model": "corr4_ext:final",
+  "n_policy_ws_states": 3400,
+  "n_policy_ws_edge_states": 660,
+  "pol_ws_all_p_into": 0.3773529411764706,
+  "pol_ws_edge_p_into": 0.36477272727272725,
+  "pol_ws_all_teacher_cos": -0.27627773401225736,
+  "pol_ws_edge_teacher_cos": -0.31968675108987893,
+  "pol_ws_all_teacher_v3_cos": -0.09378767085755065,
+  "pol_ws_edge_teacher_v3_cos": -0.14548769449212737,
+  "pol_ws_all_move_m": 0.06253297748920672,
+  "pol_ws_edge_move_m": 0.03788216298932887,
+  "pol_ws_all_p_away": 0.16919117647058823,
+  "pol_ws_edge_p_away": 0.15454545454545454,
+  "states": "v3",
+  "expert_ws_p_into": 0.0576171875,
+  "expert_ws_demo_cos": 0.8104521009590826,
+  "expert_ws_demo_l1_m": 0.0058655274551711045,
+  "expert_cs_p_into": 0.525390625,
+  "expert_cs_demo_cos": 0.9209371478646062,
+  "expert_cs_demo_l1_m": 0.007624466783454409,
+  "device": "cuda"
  }
 }

@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "near_edge_p_into": false,
+  "hover_teacher_cos": false,
+  "expert_cs_p_into": true,
+  "expert_cs_demo_cos": true
+ },
+ "PASS": false,
+ "values": {
+  "near_edge_p_into": [
+   0.36477272727272725,
+   0.34204545454545454,
+   0.4746212121212121
+  ],
+  "hover_teacher_cos": [
+   0.013739947319341647,
+   0.0004968537083970901,
+   -0.011520644332045568
+  ],
+  "expert_cs_p_into": [
+   0.525390625,
+   0.52685546875
+  ],
+  "expert_cs_demo_cos": [
+   0.9209371478646062,
+   0.9278382353222696
+  ]
+ },
+ "order": "[corr4, corr3, ctl10k]"
+}

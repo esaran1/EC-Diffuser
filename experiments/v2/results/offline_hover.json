@@ -20,5 +20,16 @@
   "p_goal_side_close_next": 0.12128186968838527,
   "move_m": 0.0677311505639458,
   "device": "cpu"
+ },
+ "corr4_10k": {
+  "model": "corr4_ext:final",
+  "n_states": 1412,
+  "teacher_v3_cos_mean": 0.013739947319341647,
+  "teacher_v3_cos_median": -0.013154543860857062,
+  "frac_cos_gt_05": 0.2958883994126285,
+  "p_into": 0.449185552407932,
+  "p_goal_side_close_next": 0.21689093484419264,
+  "move_m": 0.03500583628215217,
+  "device": "cuda"
  }
 }
