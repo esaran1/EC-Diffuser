@@ -1,0 +1,24 @@
+{
+ "policy_9990": {
+  "steps": 38400,
+  "true_success_steps": 6957,
+  "precision": 0.8888623326959847,
+  "recall": 0.5345694983469886,
+  "false_alarm_rate_on_unsolved": 0.014788665203701937,
+  "conservative_60pct": {
+   "precision": 0.9221902017291066,
+   "recall": 0.22998418858703465
+  }
+ },
+ "expert_9870": {
+  "steps": 19200,
+  "true_success_steps": 13012,
+  "precision": 0.9791552386176632,
+  "recall": 0.5487242545342761,
+  "false_alarm_rate_on_unsolved": 0.02456367162249515,
+  "conservative_60pct": {
+   "precision": 0.9963536918869644,
+   "recall": 0.25199815554872423
+  }
+ }
+}
