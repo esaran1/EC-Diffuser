@@ -1,0 +1,30 @@
+{
+ "registered": "2026-11-27 ~00:20 EST, before the training run (only an 800-step throughput benchmark and a 32-episode evaluator smoke test on a throwaway checkpoint, seed 9995, have been run)",
+ "experiment": "First full-pose PushT learned-policy baseline: EC-Diffuser (flow matching) trained from scratch on the r2-expert demonstrations of the labeled pusht1T_fp150 benchmark, evaluated closed loop once on fresh scenarios. PI directive 2026-11-27: no architectural or corrective modification before a clean baseline exists.",
+ "dataset": {
+  "path": "experiments/v2/pusht/data/fp150_r2_2000/panda_push_replay_buffer_dlp.pkl (seed 9900, 2000 episodes x 150 steps, r2 expert sha256 2f4dd8e1..., collector ff6bc82c...)",
+  "record": "experiments/v2/pusht/results/fp150_dataset_record.json (all checks pass except the literal no-teleport proxy: 3/300000 EE steps 0.121-0.126 m > 0.12 m = OSC tracking overshoot on commanded 0.10 m free-space transit steps, T stationary; documented deviation, data unchanged)",
+  "selection": "registered keep-all: 1646 full-pose-successful episodes are conditioned on their captured goal; 354 failed episodes contribute windows conditioned on their own final observation (library hindsight goal), never on the captured goal; 298000 windows"
+ },
+ "training": {
+  "config": "diffuser/config/pusht_fp150_seed42.py (mode 1C_dlp_pusht of pandapush_flow_single_gpu: AdaLNPINTDenoiser 256/6/8 heads, ConditionalFlowMatching 4 steps, horizon 5, l1, action_weight 10, lr 8e-5, batch 32 x 2, EMA 0.995 from step 2000; max_path_length 150; from scratch)",
+  "steps": 500000,
+  "steps_rationale": "library default n_train_steps; measured 52 ms/step on the RTX 4080 -> ~7.2 GPU-h",
+  "seed": 42,
+  "dataloader_seed": 20261127,
+  "runner": "experiments/v2/train_v2.py (lease, contention guard with exact resume, --cost 7.5 --reserve 1.5)",
+  "checkpoints": "state_0, state_100000 ... state_400000, state_final (save_freq == label_freq = 100k, so labels are exact); ~130 MB each",
+  "code_fix": "diffuser/scripts/train.py: the completion sentinel used torch without importing it on from-scratch runs (NameError after the final save, rc=1); one import added, runs only after training"
+ },
+ "evaluation": {
+  "evaluator": "experiments/v2/pusht/eval_fp150_policy.py: collect_fullpose.run_batch on the pusht1T_fp150 IsaacAdapter (push_one_t, fullPose, goalArmPark='raised', T = 150) with the actor replaced by GoalConditionedPolicy on DLP obs + DLP goal only (EMA weights, NFE 4, first action, replan every step)",
+  "headline": "state_final on seed 9990, n = 256, 32 envs: full-pose success at step 150 (pos <= 0.02 m AND |yaw| <= 0.3 rad vs the captured goal) with Wilson 95% CI. Checkpoint fixed in advance, no selection.",
+  "learning_curve_reported_only": "state_100000/200000/300000/400000 on a separate seed 9980, n = 128 (never used to choose the headline checkpoint)",
+  "reported": "success at 100 and 150, final position / yaw errors (median, p90), success on base-side goals (fullpose_expert_r1.base_side_unreachable), on starts with x < -0.10 and by required-yaw / translation tertile, failure mechanisms, executed/commanded ratio of policy commands near the T and in free space, policy latency (batched call, 32 envs), tilt / clamp / off-table events",
+  "failure_mechanisms_policy": "first matching rule over unsuccessful episodes: tilt_or_offtable (tilt > 0.1 rad or T z < 1.015 at any step); reachability (EE x < -0.18 in >= 50% of the last 20 steps); nonexecution (of the last 20 steps with commanded xy >= 5 mm, >= 50% execute < 0.3 of the command); no_contact (EE never within 3 cm of the T footprint in the last 50 steps); contact_stalled (normalised pose error changes < 20% over the last 20 steps); other",
+  "expert_reference": "r2 expert, unpaired (PhysX not reproducible, different scenario seeds): validation 0.859 (9870, n = 128), dataset 0.823 (9900, n = 2000). Expert/teacher success is NEVER reported as policy success.",
+  "seeds_used_before": "0, 1, 2, 2968811710, 9101-9108, 9200, 9301-9304, 9601-9608, 9650, 9700, 9800, 9850, 9851, 9870, 9900, 9995 (smoke); CPU 501-505, 511-514, 600"
+ },
+ "budget": "ledger 31.64 / 46.44 at registration; training ~7.2-7.5 GPU-h; evaluation reserve 1.5 GPU-h (headline ~0.1, learning curve ~0.2); the remainder is left unallocated for the PI",
+ "rules": "one training run, one headline evaluation; no architecture, objective or data change after registration; foreign GPU use at a chunk start -> evaluator exits 7 and the chunk is re-run; mid-chunk contention is recorded (physics unaffected) and latency is reported from uncontended chunks"
+}

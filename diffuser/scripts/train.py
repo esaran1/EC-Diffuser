@@ -536,6 +536,7 @@ print('[ run_lock ] released', flush=True)
 # (a stale regex previously blocked the workflow for hours).
 if getattr(trainer, 'contention_event', None) is None:
     import hashlib as _hl
+    import torch   # module-level torch exists only via the warm-start branch; from-scratch runs need it here
     _fp = os.path.join(args.savepath, 'state_final.pt')
     _ck = torch.load(_fp, map_location='cpu')
     _sent = {
