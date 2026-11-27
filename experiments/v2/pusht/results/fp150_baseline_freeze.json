@@ -1,0 +1,56 @@
+{
+ "frozen": "2026-11-27 (PI directive): official pre-registered headline = state_final on seed 9990, n=256, full-pose success 69/256 = 0.270 [0.219, 0.327]. Do not replace; 400k vs 500k are on different scenario sets and not comparable.",
+ "checkpoints": {
+  "state_0.pt": "4fd5bc87bb0adfcf8f6c6ab1c289c1cc77e035107b477c83110aa85fa023f51e",
+  "state_100000.pt": "3c787a73d5b4e7cf174e28dc45d53dced41091d31e9fd85db52e637f44f4afdd",
+  "state_200000.pt": "e51c2ed5a9932608712a855ea0d0d2354379b0118d4ebf34256fe2d2abdad3cb",
+  "state_300000.pt": "f8c0c4d2d2e8ef4bea91703c0f1d70459ea0dccf135be5f516b5d90b3ca00f72",
+  "state_400000.pt": "5e27440573b83e98e233a9aa7ebd1eecc5580345a302e126b0281c0c29d5f871",
+  "state_final.pt": "0ff6d1f26ea3b4b9b6dd3a9874853ed152223573c56d9edaf53498bf1ad5c0d3"
+ },
+ "run_dir": "data/panda_push/pusht_fp150/PushT_1C_dlp_adalnpint_H5_T4_seed42",
+ "run_configs": {
+  "args.json": "72e7725ba05d41ae90e7e40a4eb544930576223d40877d15378b87b9762e5eaa",
+  "dataset_config.pkl": "ed42aeb9a6c043d876d396be33d753794b2923ace733632e557cf2a813c19bb2",
+  "model_config.pkl": "e70e4f3a56473878e40d8651d2465c69a2c558709ccccc94d8002adb872e20d8",
+  "diffusion_config.pkl": "56c62688a797a9cc4c7652712884fb9aafde917eb2cbf8fadf20835b4c9bad1b",
+  "trainer_config.pkl": "7b071ea76558efecbb7ed837c35c467f8e6bb35ca9ca74fe015908df1541d0ca"
+ },
+ "dataset": {
+  "path": "experiments/v2/pusht/data/fp150_r2_2000/panda_push_replay_buffer_dlp.pkl",
+  "sha256": "38bc5390ffe7597ce6735ce2056538ec496e6c4444bebaae7cb2c1f0d4a7be71",
+  "sidecar_sha256": "1f563da4dd7a7a553f9da02cf3223571b9a8f293badbb7b9b38588856c251221"
+ },
+ "training_config": "diffuser/config/pusht_fp150_seed42.py (git)",
+ "evaluator": "experiments/v2/pusht/eval_fp150_policy.py (git)",
+ "evaluation_outputs": {
+  "fp150_eval_final_9990": {
+   "panda_push_replay_buffer_dlp.pkl": "94c0a08644c34fac4359f02378995a13f5211c75c2c7878c00c95bd6a33f76b1",
+   "fullpose_sidecar.npz": "25a2f4b45b61db12a0a1dc763ffd056a0263f3563b29f100a5bf618fa1c6d726",
+   "summary.json": "d20068cfb4ff4199af4a7c2fde59f5aeb2a5eb70ad1ac2e0bec2f63856579d19"
+  },
+  "fp150_curve_100000_9980": {
+   "panda_push_replay_buffer_dlp.pkl": "f059b3c358d8b821ce093773be34f5adaf5f2103a3e044992eaf6206b111bf85",
+   "fullpose_sidecar.npz": "81bedc75f7048fb342816b1f3aec2c6e7185af72156f5d4be65807b1aabf05a1",
+   "summary.json": "461de4eb63a43ce06c669aacbc30aa14371f7b4e085190d22488fd6939dff48a"
+  },
+  "fp150_curve_200000_9980": {
+   "panda_push_replay_buffer_dlp.pkl": "7f914357b63eafce9f0b76356e6e6b9c22e9bdde93b75723e32ce9eca692602d",
+   "fullpose_sidecar.npz": "4305bb3b901f84e05452724d915fa697a1f84f963c01e551c4e848b49a3ef93f",
+   "summary.json": "b40fa6a7e6b3cc8e8721dfbdc00b3f0998659db905d73dd3d73f8798474aa663"
+  },
+  "fp150_curve_300000_9980": {
+   "panda_push_replay_buffer_dlp.pkl": "9375859df91c3bd3580e761eab8eab465401ad3d8130fc7b36236dc5005303f8",
+   "fullpose_sidecar.npz": "df6013e7e6b7c6b01dfd27f17d4d3b5eb8eea04c73917bdfdc7a026d65075d93",
+   "summary.json": "e90e16816961f5a9a60107a9a63e3899abb7bd65c4d5584daef2e52e3d011230"
+  },
+  "fp150_curve_400000_9980": {
+   "panda_push_replay_buffer_dlp.pkl": "1637e39ffd9dbb763d82ac45a54ef14855e414d3274d26a305429fb9b4af74c0",
+   "fullpose_sidecar.npz": "cae61d45c2b840e1396dc700f1fcd66be5029be5f287f4807077d25d6e5fc056",
+   "summary.json": "47e1ee70ed9bbf6c8f9a4902796fefe3735295591cf04187f6ea3ff42283e149"
+  }
+ },
+ "result": "experiments/v2/pusht/results/fp150_baseline.json (per-episode failure classifications in headline.failures)",
+ "representations": "obs/goal = DLP particles 40 x 10 (2 views x 20; x, y, scale x2, depth, 4 features, transparency) from latent_rep_chkpts/dlp_push_T; goal = DLP of the captured goal scene (arm parked raised); yaw targets from unclamped quaternions (fullpose_metric.yaw_from_quat_xyzw), errors wrapped to [-pi, pi]",
+ "storage_note": "checkpoints and rollout data are local only (not in git); hashes here"
+}
