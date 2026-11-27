@@ -1,0 +1,49 @@
+{
+ "title": "Pre-registration round 2: collision-free goal-scene arm parking ('raised') and the new task config pusht1T_fp150",
+ "timestamp": "2026-11-26T18:34:42-05:00",
+ "git_head": "7ef5b90a4341d2a60a15db5db55c70dc706b21ea",
+ "written_before": "any edit of isaac_panda_push_env.py / isaac_env_wrappers.py / collect_fullpose.py for this round and any simulator run of the new strategy. The parking configuration was chosen on CPU only (URDF forward kinematics + collision meshes, park_geometry.py); no simulator probe was run.",
+ "rule": "Thresholds are fixed. Failures are recorded as FAIL, not re-defined. Round 1 (gates_goalfix.json, commit 0625923) is unchanged and stays failed. Bitwise-identical GPU physics across processes is NOT a criterion in this round (dropped by the PI); CPU flag-off identity tests stay.",
+
+ "round1_diagnosis_used": "results/diag_gate128.json (CPU, from data/goalfix_gate128): 29/128 failures at step 100 = 21 stalled, 6 tilt, 2 blocked, 0 still converging. In the stalled ones the expert keeps commanding short pushes (|a| ~ 0.037, 4.6 mm) that do not move the EE at all (82% of |a| < 0.05 commands near the T produce < 0.5 mm EE motion); normalised error unchanged from step 80 to 100. PREDICTION written before the run: extending to 150 steps will add few successes; the step-150 gate is expected to be near 0.78-0.82 and may fail. The expert is NOT modified in this round (same fullpose_expert.py, sha256 recorded by the collector).",
+
+ "strategy": {
+  "flag": "env.goalArmPark: 'raised' (new value). Existing values unchanged: absent/False = legacy (default), True = round-1 'offtable' behaviour. New key env.goalArmParkQ (7 joint angles) with default q_park below.",
+  "q_park": [0.0, -1.6, 0.0, -2.5, 0.0, 0.9, 0.7854],
+  "q_park_fk": "URDF FK (base at (-0.46, 0, 0.945)): grip site (-0.441, 0.0, 1.445), gripper pointing down; every Panda collision hull lies at x <= T_REGION x_min - 0.163 m (the fixed base link0 is the binding link). Joint margins to limits: q2 0.16 rad, q4 0.57, q6 0.92.",
+  "T_REGION": "axis-aligned box containing every sampleable goal T: x in [-0.2257, 0.2257], y in [-0.2757, 0.2757] (origin |x| <= 0.15, |y| <= 0.20 plus the T reach 0.0757 m), z in [1.025, 1.0575]",
+  "goal construction (get_random_goal and get_set_goal)": [
+   "goal reset exactly as legacy (same sampler, same RNG draws incl. the arm reset noise), then the arm DOF state is overwritten with q_park (zero velocity, position targets = q_park, zero effort); goal T written at its sampled state; the reset's single simulate",
+   "no move-back steps: instead env.goal_park_hold() runs 2 x n_sub physics substeps (the duration of the two legacy steps) with zero arm effort and no OSC (arm gravity is disabled, so the arm is static), then fetch/render/observe; that observation is the captured goal",
+   "the wrapper's start reset then teleports the arm back to its legacy reset state; episodes are legacy from there"
+  ],
+  "goal image": "shows the arm retracted and raised behind the table (x < -0.38) instead of the legacy post-sweep pose; EE goal state row becomes about (-0.44, 0.0). Because every arm part is at x < T_REGION x_min and both cameras are at x >= 0, no arm part can lie between a camera and any T (no occlusion). This changes the goal images, so it is only used under the new labeled config.",
+  "task_config": "pusht1T_fp150 = 1T PushT, env_config/push_one_t, fullPose=True, goalArmPark='raised', episode length 150, fullpose_expert unchanged. The 100-step round-1 config is not changed."
+ },
+
+ "seeds": {
+  "goal_check": "9601..9608 (8 x 16 = 128 random goal placements, wrapper.reset path)",
+  "dense_grid": "get_set_goal with (x, y, yaw) on the grid x in {-0.15,-0.10,...,0.15} x y in {-0.20,-0.15,...,0.20} x yaw in {0, pi/2, pi, -pi/2} = 252 placements + 4 repeats of (-0.15, 0) at yaw 0/pi/2/pi/-pi/2 (right in front of the legacy post-sweep hand) = 256 (16 batches); torch seed 9650",
+  "expert_gate": "collect_fullpose --task_config pusht1T_fp150 --seed 9700 --n 128 --envs 16 (batch seeds 1425065472,780674840,4292745885,1581672722,1759645864,1331181798,3932613941,2556285848)",
+  "audit_extra": "goal_construction_audit configs t3_c3_raised, cubes3_raised with the round-1 audit seeds 9301-9304 (report only)",
+  "not_used_before": "0, 1, 2, 2968811710, 9101-9108, 9200, 9301-9304 were used earlier; the validation seeds above are new"
+ },
+
+ "criteria": {
+  "G1_geometric_clearance": {"test": "every physics substep from the goal reset's simulate through capture and through 3 x n_sub extra zero-effort substeps after capture, every env, every Panda link with a collision shape: separation of the link's collision vertices (world poses from the simulator's rigid-body tensor) from T_REGION along a box face plane (park_geometry.clearance)", "pass": "min over all >= 0.05 m (> 0 everywhere; 0.05 >> PhysX contact offset 0.005)", "runs": "goal_check and dense_grid"},
+  "G2_goal_stationary": {"test": "goal T from the sampled / set state to capture and at every one of the 3 x n_sub extra zero-effort substeps", "pass": "all placements (128 random + 256 grid): |dxy| < 1e-3 m, |dyaw| < 0.01 rad, tilt < 0.01 rad"},
+  "G3_arm_static": {"test": "grip-site displacement from the first post-reset substep to the end of the extra substeps", "pass": "max <= 1e-3 m", "note": "supports G1; the arm is under zero effort without gravity"},
+  "C1_evaluator_target_equals_capture": {"test": "wrapper.goal_pos / goal_state_obs vs capture-state rows; goal_image vs capture media", "pass": "max |diff| <= 1e-6"},
+  "C2_policy_goal_equals_goal_image_encoding": {"test": "desired_goal vs re-encoding of goal_image", "pass": "max |diff| <= 1e-4"},
+  "B1_fp_quat_target_is_captured": {"test": "goal_capture hook quaternion vs T quaternion at capture", "pass": "<= 1e-5 rad yaw, equal up to sign"},
+  "C3b_goal_image_shows_captured_pose": {"test": "T pixel mask (R - max(G,B)) > 50 per view; homography world (T area centroid at the captured pose) -> mask centroid FITTED ON THE ROUND-1 LEGACY RUN (results/goalfix_legacy2.npz, unmoved non-occluded placements; same cameras) and applied to the 128 goal_check placements", "pass": "per view >= 90% non-occluded (mask area >= 0.5 x round-1 median) AND p95 residual <= max(2.0 px, 1.5 x fit p95)"},
+  "D2_required_motion_vs_intended": {"test": "goal_check: required translation |goal_xy - start_xy| and rotation |wrap(goal_yaw - start_yaw)| with goal = captured vs goal = sampled, same starts; and the same for the expert-gate run (captured goal_pose vs sampled-quaternion yaw for rotation)", "pass": "KS p >= 0.05 and |quantile diff| at q10..q90 <= 2 mm / 0.02 rad (goal_check)"},
+  "P1_pose_genuinely_required": {"test": "expert-gate starts (step 0) vs captured goals", "pass": "fraction of starts already satisfying full pose (pos <= 0.02 m and yaw < 0.3) <= 0.01", "report": "fraction of starts within position-only tolerance; within orientation-only tolerance; at the final step: full-pose, position-only (pos <= 0.02), orientation-only (yaw < 0.3, quaternion yaw) and legacy-orientation (wrapper goal_success_frac) success, and how many position-only / orientation-only successes are not full-pose successes"},
+  "E_expert_gate": {"test": "collect_fullpose --task_config pusht1T_fp150 --seed 9700 --n 128 --envs 16", "pass": "full-pose success at the FINAL step (150) >= 0.80 AND clamp_events == 0", "report": "Wilson 95% CI; full-pose success at step 100 of the same trajectories with Wilson CI; final position / yaw error; normalised goal progress e(0) -> e(150); first-success step distribution; contended chunks"},
+  "M1_physical_meaningfulness_report": "success by tertiles of required translation and of required rotation (gate run); tilt (> 0.1 rad) and off-table events; failure classes with the diag_gate128 rules (tilt_or_offtable / blocked / still_converging / oscillating / stalled)",
+  "R2_cpu_flag_off_identity": {"test": "test_goalfix.py extended: HEAD vs working tree with goalArmPark absent / False identical (env reset_idx + step + new methods untouched, wrapper goal methods, collector --dry_run); round-1 'offtable' (True) behaviour unchanged; 'raised' behaviour on stubs (same RNG/samples, DOFs = q_park, no move-back steps, hold substeps with zero effort)", "pass": "all pass"}
+ },
+ "if_E_fails": "diagnose per failure class whether the limitation is control quality (commanded vs executed EE motion), reachability, contact strategy (EE on/over the T, tilt) or task geometry (table edge, required rotation); no horizon increase, no expert tuning on these seeds.",
+ "gpu_budget": "<= 0.8 GPU-h this round (spend.py at start 28.9386); expected ~0.35.",
+ "not_in_scope": "no training-dataset collection beyond the n=128 gate run, no training, no default change"
+}

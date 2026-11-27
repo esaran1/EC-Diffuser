@@ -1,0 +1,1431 @@
+{
+ "source": "experiments/v2/pusht/data/goalfix_gate128 (goalArmPark round 1, seed 9200, n=128, T=100)",
+ "rules": "(rules fixed before looking at the per-episode output; first match wins):\n  tilt_or_offtable : T tilt > 0.1 rad or T below the table at any step\n  blocked          : expert phase BLOCKED in >= 25% of steps 80-99\n  still_converging : e(100) <= 0.8 * e(80) and e decreased in >= 2 of the 4 5-step blocks of 80-100\n  oscillating      : not converging, and the range of e over 80-100 >= 0.3 * mean(e over 80-100)\n  stalled          : otherwise",
+ "n": 128,
+ "T": 100,
+ "success_final": 0.7734375,
+ "n_fail": 29,
+ "failure_classes": {
+  "tilt_or_offtable": 6,
+  "stalled": 21,
+  "blocked": 2
+ },
+ "failures_norm_err_at_100": {
+  "median": 2.29,
+  "frac_below_1p5": 0.20689655172413793,
+  "frac_below_2": 0.4482758620689655
+ },
+ "success_by_tertile": {
+  "req_xy": [
+   {
+    "tertile": 0,
+    "range": [
+     0.004,
+     0.163
+    ],
+    "success": 0.814,
+    "n": 43
+   },
+   {
+    "tertile": 1,
+    "range": [
+     0.165,
+     0.275
+    ],
+    "success": 0.738,
+    "n": 42
+   },
+   {
+    "tertile": 2,
+    "range": [
+     0.275,
+     0.407
+    ],
+    "success": 0.767,
+    "n": 43
+   }
+  ],
+  "req_yaw": [
+   {
+    "tertile": 0,
+    "range": [
+     0.05,
+     1.161
+    ],
+    "success": 0.814,
+    "n": 43
+   },
+   {
+    "tertile": 1,
+    "range": [
+     1.196,
+     2.204
+    ],
+    "success": 0.81,
+    "n": 42
+   },
+   {
+    "tertile": 2,
+    "range": [
+     2.228,
+     3.133
+    ],
+    "success": 0.698,
+    "n": 43
+   }
+  ]
+ },
+ "successes": {
+  "n": 99,
+  "first_success_step": {
+   "median": 34.0,
+   "p75": 46.0,
+   "p90": 63.0,
+   "max": 91,
+   "frac_after_60": 0.121,
+   "frac_after_80": 0.02
+  },
+  "final_pos_err_median": 0.0078,
+  "final_yaw_err_median": 0.068
+ },
+ "failures": [
+  {
+   "ep": 0,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.0308,
+    "75": 0.0308,
+    "90": 0.0308,
+    "100": 0.0308
+   },
+   "yaw_err": {
+    "50": 0.699,
+    "75": 0.699,
+    "90": 0.699,
+    "100": 0.699
+   },
+   "norm_err": {
+    "0": 12.38,
+    "50": 2.33,
+    "80": 2.33,
+    "100": 2.33
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.288,
+   "phase_frac": {
+    "PUSH": 0.28,
+    "TRANSIT": 0.39,
+    "ESCAPE": 0.31,
+    "DONE": 0.0,
+    "BLOCKED": 0.02
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.2,
+    "TRANSIT": 0.45,
+    "ESCAPE": 0.35,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.248,
+   "req_yaw": 2.159,
+   "goal_xy": [
+    -0.134,
+    -0.095
+   ]
+  },
+  {
+   "ep": 1,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0432,
+    "75": 0.0432,
+    "90": 0.0432,
+    "100": 0.0432
+   },
+   "yaw_err": {
+    "50": 0.35,
+    "75": 0.35,
+    "90": 0.35,
+    "100": 0.35
+   },
+   "norm_err": {
+    "0": 4.51,
+    "50": 2.16,
+    "80": 2.16,
+    "100": 2.16
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.014,
+   "phase_frac": {
+    "PUSH": 0.94,
+    "TRANSIT": 0.05,
+    "ESCAPE": 0.01,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.09,
+   "req_yaw": 0.705,
+   "goal_xy": [
+    -0.052,
+    -0.109
+   ]
+  },
+  {
+   "ep": 2,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.2009,
+    "75": 0.0724,
+    "90": 0.0724,
+    "100": 0.0724
+   },
+   "yaw_err": {
+    "50": 2.313,
+    "75": 2.22,
+    "90": 2.22,
+    "100": 2.22
+   },
+   "norm_err": {
+    "0": 15.85,
+    "50": 10.05,
+    "80": 7.4,
+    "100": 7.4
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.004,
+   "phase_frac": {
+    "PUSH": 0.63,
+    "TRANSIT": 0.16,
+    "ESCAPE": 0.21,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.317,
+   "req_yaw": 2.339,
+   "goal_xy": [
+    -0.137,
+    0.084
+   ]
+  },
+  {
+   "ep": 4,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0254,
+    "75": 0.0259,
+    "90": 0.0263,
+    "100": 0.0266
+   },
+   "yaw_err": {
+    "50": 0.003,
+    "75": 0.004,
+    "90": 0.004,
+    "100": 0.005
+   },
+   "norm_err": {
+    "0": 2.89,
+    "50": 1.27,
+    "80": 1.3,
+    "100": 1.33
+   },
+   "progress_80_100_per10": -0.012,
+   "pos_rate_80_100_mm_per10": -0.25,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.0,
+   "phase_frac": {
+    "PUSH": 0.94,
+    "TRANSIT": 0.05,
+    "ESCAPE": 0.01,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.058,
+   "req_yaw": 0.406,
+   "goal_xy": [
+    0.12,
+    0.097
+   ]
+  },
+  {
+   "ep": 6,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0171,
+    "75": 0.0171,
+    "90": 0.0171,
+    "100": 0.0171
+   },
+   "yaw_err": {
+    "50": 0.366,
+    "75": 0.366,
+    "90": 0.366,
+    "100": 0.366
+   },
+   "norm_err": {
+    "0": 10.2,
+    "50": 1.22,
+    "80": 1.22,
+    "100": 1.22
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.003,
+   "phase_frac": {
+    "PUSH": 0.81,
+    "TRANSIT": 0.12,
+    "ESCAPE": 0.07,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.055,
+   "req_yaw": 3.059,
+   "goal_xy": [
+    -0.007,
+    -0.199
+   ]
+  },
+  {
+   "ep": 12,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.1535,
+    "75": 0.1368,
+    "90": 0.1282,
+    "100": 0.1218
+   },
+   "yaw_err": {
+    "50": 1.914,
+    "75": 1.227,
+    "90": 1.047,
+    "100": 0.99
+   },
+   "norm_err": {
+    "0": 13.47,
+    "50": 7.67,
+    "80": 6.84,
+    "100": 6.09
+   },
+   "progress_80_100_per10": 0.375,
+   "pos_rate_80_100_mm_per10": 7.5,
+   "yaw_rate_80_100_rad_per10": 0.117,
+   "max_tilt": 0.091,
+   "phase_frac": {
+    "PUSH": 0.32,
+    "TRANSIT": 0.35,
+    "ESCAPE": 0.33,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.3,
+    "TRANSIT": 0.3,
+    "ESCAPE": 0.4,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.269,
+   "req_yaw": 2.96,
+   "goal_xy": [
+    -0.146,
+    -0.115
+   ]
+  },
+  {
+   "ep": 21,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.2993,
+    "75": 0.0294,
+    "90": 0.0294,
+    "100": 0.0294
+   },
+   "yaw_err": {
+    "50": 0.779,
+    "75": 0.03,
+    "90": 0.03,
+    "100": 0.03
+   },
+   "norm_err": {
+    "0": 16.14,
+    "50": 14.96,
+    "80": 1.47,
+    "100": 1.47
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.009,
+   "phase_frac": {
+    "PUSH": 0.58,
+    "TRANSIT": 0.24,
+    "ESCAPE": 0.18,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.323,
+   "req_yaw": 1.838,
+   "goal_xy": [
+    -0.01,
+    0.129
+   ]
+  },
+  {
+   "ep": 23,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.1365,
+    "75": 0.1365,
+    "90": 0.1365,
+    "100": 0.1365
+   },
+   "yaw_err": {
+    "50": 0.371,
+    "75": 0.371,
+    "90": 0.371,
+    "100": 0.371
+   },
+   "norm_err": {
+    "0": 17.41,
+    "50": 6.82,
+    "80": 6.82,
+    "100": 6.82
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.321,
+   "phase_frac": {
+    "PUSH": 0.9,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.02,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.348,
+   "req_yaw": 1.735,
+   "goal_xy": [
+    -0.038,
+    0.184
+   ]
+  },
+  {
+   "ep": 25,
+   "cls": "blocked",
+   "pos_err": {
+    "50": 0.0313,
+    "75": 0.0313,
+    "90": 0.0313,
+    "100": 0.0313
+   },
+   "yaw_err": {
+    "50": 0.476,
+    "75": 0.475,
+    "90": 0.475,
+    "100": 0.475
+   },
+   "norm_err": {
+    "0": 18.87,
+    "50": 1.59,
+    "80": 1.58,
+    "100": 1.58
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.004,
+   "phase_frac": {
+    "PUSH": 0.22,
+    "TRANSIT": 0.2,
+    "ESCAPE": 0.12,
+    "DONE": 0.0,
+    "BLOCKED": 0.46
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 1.0
+   },
+   "req_xy": 0.377,
+   "req_yaw": 2.849,
+   "goal_xy": [
+    -0.036,
+    0.195
+   ]
+  },
+  {
+   "ep": 31,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0327,
+    "75": 0.0327,
+    "90": 0.0327,
+    "100": 0.0327
+   },
+   "yaw_err": {
+    "50": 0.232,
+    "75": 0.232,
+    "90": 0.232,
+    "100": 0.232
+   },
+   "norm_err": {
+    "0": 4.97,
+    "50": 1.63,
+    "80": 1.63,
+    "100": 1.63
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.005,
+   "phase_frac": {
+    "PUSH": 0.88,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.04,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.099,
+   "req_yaw": 1.429,
+   "goal_xy": [
+    -0.128,
+    0.091
+   ]
+  },
+  {
+   "ep": 40,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.0336,
+    "75": 0.0336,
+    "90": 0.0336,
+    "100": 0.0336
+   },
+   "yaw_err": {
+    "50": 0.097,
+    "75": 0.097,
+    "90": 0.097,
+    "100": 0.097
+   },
+   "norm_err": {
+    "0": 12.54,
+    "50": 1.68,
+    "80": 1.68,
+    "100": 1.68
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.123,
+   "phase_frac": {
+    "PUSH": 0.75,
+    "TRANSIT": 0.14,
+    "ESCAPE": 0.09,
+    "DONE": 0.0,
+    "BLOCKED": 0.02
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.251,
+   "req_yaw": 2.688,
+   "goal_xy": [
+    -0.141,
+    -0.119
+   ]
+  },
+  {
+   "ep": 42,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0457,
+    "75": 0.0457,
+    "90": 0.0457,
+    "100": 0.0457
+   },
+   "yaw_err": {
+    "50": 0.087,
+    "75": 0.087,
+    "90": 0.087,
+    "100": 0.087
+   },
+   "norm_err": {
+    "0": 17.54,
+    "50": 2.29,
+    "80": 2.29,
+    "100": 2.29
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.057,
+   "phase_frac": {
+    "PUSH": 0.83,
+    "TRANSIT": 0.11,
+    "ESCAPE": 0.06,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.351,
+   "req_yaw": 2.48,
+   "goal_xy": [
+    -0.125,
+    -0.168
+   ]
+  },
+  {
+   "ep": 46,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.1626,
+    "75": 0.1582,
+    "90": 0.1582,
+    "100": 0.0684
+   },
+   "yaw_err": {
+    "50": 0.414,
+    "75": 0.002,
+    "90": 0.002,
+    "100": 0.268
+   },
+   "norm_err": {
+    "0": 8.55,
+    "50": 8.13,
+    "80": 7.91,
+    "100": 3.42
+   },
+   "progress_80_100_per10": 2.246,
+   "pos_rate_80_100_mm_per10": 44.93,
+   "yaw_rate_80_100_rad_per10": -0.133,
+   "max_tilt": 0.272,
+   "phase_frac": {
+    "PUSH": 0.23,
+    "TRANSIT": 0.32,
+    "ESCAPE": 0.45,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.2,
+    "TRANSIT": 0.2,
+    "ESCAPE": 0.6,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.171,
+   "req_yaw": 0.366,
+   "goal_xy": [
+    -0.045,
+    -0.138
+   ]
+  },
+  {
+   "ep": 53,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0326,
+    "75": 0.0326,
+    "90": 0.0326,
+    "100": 0.0326
+   },
+   "yaw_err": {
+    "50": 0.205,
+    "75": 0.205,
+    "90": 0.205,
+    "100": 0.205
+   },
+   "norm_err": {
+    "0": 16.2,
+    "50": 1.63,
+    "80": 1.63,
+    "100": 1.63
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.013,
+   "phase_frac": {
+    "PUSH": 0.78,
+    "TRANSIT": 0.14,
+    "ESCAPE": 0.08,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.324,
+   "req_yaw": 0.679,
+   "goal_xy": [
+    0.025,
+    0.166
+   ]
+  },
+  {
+   "ep": 69,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.031,
+    "75": 0.0346,
+    "90": 0.0346,
+    "100": 0.0346
+   },
+   "yaw_err": {
+    "50": 0.899,
+    "75": 0.803,
+    "90": 0.803,
+    "100": 0.803
+   },
+   "norm_err": {
+    "0": 10.13,
+    "50": 3.0,
+    "80": 2.68,
+    "100": 2.68
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.031,
+   "phase_frac": {
+    "PUSH": 0.75,
+    "TRANSIT": 0.15,
+    "ESCAPE": 0.1,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.203,
+   "req_yaw": 2.946,
+   "goal_xy": [
+    0.048,
+    -0.125
+   ]
+  },
+  {
+   "ep": 75,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0268,
+    "75": 0.0268,
+    "90": 0.0268,
+    "100": 0.0268
+   },
+   "yaw_err": {
+    "50": 0.025,
+    "75": 0.025,
+    "90": 0.025,
+    "100": 0.025
+   },
+   "norm_err": {
+    "0": 9.16,
+    "50": 1.34,
+    "80": 1.34,
+    "100": 1.34
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.002,
+   "phase_frac": {
+    "PUSH": 0.88,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.04,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.183,
+   "req_yaw": 1.539,
+   "goal_xy": [
+    -0.123,
+    0.019
+   ]
+  },
+  {
+   "ep": 79,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0469,
+    "75": 0.0469,
+    "90": 0.0469,
+    "100": 0.0469
+   },
+   "yaw_err": {
+    "50": 0.061,
+    "75": 0.062,
+    "90": 0.062,
+    "100": 0.062
+   },
+   "norm_err": {
+    "0": 13.66,
+    "50": 2.35,
+    "80": 2.34,
+    "100": 2.35
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.051,
+   "phase_frac": {
+    "PUSH": 0.93,
+    "TRANSIT": 0.05,
+    "ESCAPE": 0.02,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.273,
+   "req_yaw": 0.727,
+   "goal_xy": [
+    -0.146,
+    -0.076
+   ]
+  },
+  {
+   "ep": 80,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0977,
+    "75": 0.0977,
+    "90": 0.0977,
+    "100": 0.0977
+   },
+   "yaw_err": {
+    "50": 0.822,
+    "75": 0.822,
+    "90": 0.822,
+    "100": 0.822
+   },
+   "norm_err": {
+    "0": 7.92,
+    "50": 4.89,
+    "80": 4.89,
+    "100": 4.89
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.066,
+   "phase_frac": {
+    "PUSH": 0.85,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.07,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.065,
+   "req_yaw": 2.375,
+   "goal_xy": [
+    0.071,
+    -0.118
+   ]
+  },
+  {
+   "ep": 81,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0258,
+    "75": 0.0258,
+    "90": 0.0258,
+    "100": 0.0258
+   },
+   "yaw_err": {
+    "50": 0.239,
+    "75": 0.239,
+    "90": 0.239,
+    "100": 0.239
+   },
+   "norm_err": {
+    "0": 16.53,
+    "50": 1.29,
+    "80": 1.29,
+    "100": 1.29
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.085,
+   "phase_frac": {
+    "PUSH": 0.78,
+    "TRANSIT": 0.14,
+    "ESCAPE": 0.08,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.331,
+   "req_yaw": 2.522,
+   "goal_xy": [
+    0.127,
+    -0.176
+   ]
+  },
+  {
+   "ep": 87,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.0372,
+    "75": 0.0377,
+    "90": 0.0378,
+    "100": 0.0331
+   },
+   "yaw_err": {
+    "50": 0.948,
+    "75": 0.903,
+    "90": 0.905,
+    "100": 0.934
+   },
+   "norm_err": {
+    "0": 5.33,
+    "50": 3.16,
+    "80": 3.01,
+    "100": 3.11
+   },
+   "progress_80_100_per10": -0.049,
+   "pos_rate_80_100_mm_per10": 2.34,
+   "yaw_rate_80_100_rad_per10": -0.015,
+   "max_tilt": 0.435,
+   "phase_frac": {
+    "PUSH": 0.51,
+    "TRANSIT": 0.2,
+    "ESCAPE": 0.29,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.5,
+    "TRANSIT": 0.2,
+    "ESCAPE": 0.3,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.026,
+   "req_yaw": 1.6,
+   "goal_xy": [
+    -0.104,
+    0.083
+   ]
+  },
+  {
+   "ep": 89,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0339,
+    "75": 0.0339,
+    "90": 0.0339,
+    "100": 0.0339
+   },
+   "yaw_err": {
+    "50": 0.125,
+    "75": 0.125,
+    "90": 0.125,
+    "100": 0.125
+   },
+   "norm_err": {
+    "0": 12.86,
+    "50": 1.7,
+    "80": 1.7,
+    "100": 1.7
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.002,
+   "phase_frac": {
+    "PUSH": 0.84,
+    "TRANSIT": 0.1,
+    "ESCAPE": 0.06,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.257,
+   "req_yaw": 0.151,
+   "goal_xy": [
+    -0.138,
+    -0.163
+   ]
+  },
+  {
+   "ep": 90,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0381,
+    "75": 0.0381,
+    "90": 0.0381,
+    "100": 0.0381
+   },
+   "yaw_err": {
+    "50": 0.257,
+    "75": 0.257,
+    "90": 0.257,
+    "100": 0.257
+   },
+   "norm_err": {
+    "0": 11.19,
+    "50": 1.91,
+    "80": 1.91,
+    "100": 1.91
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.01,
+   "phase_frac": {
+    "PUSH": 0.93,
+    "TRANSIT": 0.05,
+    "ESCAPE": 0.02,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.224,
+   "req_yaw": 0.119,
+   "goal_xy": [
+    -0.084,
+    0.157
+   ]
+  },
+  {
+   "ep": 101,
+   "cls": "blocked",
+   "pos_err": {
+    "50": 0.0575,
+    "75": 0.0575,
+    "90": 0.0575,
+    "100": 0.0575
+   },
+   "yaw_err": {
+    "50": 0.869,
+    "75": 0.869,
+    "90": 0.869,
+    "100": 0.869
+   },
+   "norm_err": {
+    "0": 5.78,
+    "50": 2.9,
+    "80": 2.9,
+    "100": 2.9
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.04,
+   "phase_frac": {
+    "PUSH": 0.05,
+    "TRANSIT": 0.04,
+    "ESCAPE": 0.03,
+    "DONE": 0.0,
+    "BLOCKED": 0.88
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 1.0
+   },
+   "req_xy": 0.116,
+   "req_yaw": 1.352,
+   "goal_xy": [
+    0.136,
+    0.002
+   ]
+  },
+  {
+   "ep": 102,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.124,
+    "75": 0.124,
+    "90": 0.124,
+    "100": 0.124
+   },
+   "yaw_err": {
+    "50": 0.365,
+    "75": 0.365,
+    "90": 0.365,
+    "100": 0.365
+   },
+   "norm_err": {
+    "0": 13.71,
+    "50": 6.2,
+    "80": 6.2,
+    "100": 6.2
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.0,
+   "phase_frac": {
+    "PUSH": 0.1,
+    "TRANSIT": 0.46,
+    "ESCAPE": 0.44,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.0,
+    "TRANSIT": 0.5,
+    "ESCAPE": 0.5,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.274,
+   "req_yaw": 1.64,
+   "goal_xy": [
+    -0.035,
+    -0.138
+   ]
+  },
+  {
+   "ep": 103,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.1194,
+    "75": 0.1194,
+    "90": 0.1194,
+    "100": 0.1194
+   },
+   "yaw_err": {
+    "50": 2.613,
+    "75": 2.613,
+    "90": 2.613,
+    "100": 2.613
+   },
+   "norm_err": {
+    "0": 13.76,
+    "50": 8.71,
+    "80": 8.71,
+    "100": 8.71
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.006,
+   "phase_frac": {
+    "PUSH": 0.36,
+    "TRANSIT": 0.33,
+    "ESCAPE": 0.31,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 0.3,
+    "TRANSIT": 0.35,
+    "ESCAPE": 0.35,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.275,
+   "req_yaw": 3.06,
+   "goal_xy": [
+    0.143,
+    0.049
+   ]
+  },
+  {
+   "ep": 105,
+   "cls": "tilt_or_offtable",
+   "pos_err": {
+    "50": 0.0967,
+    "75": 0.0967,
+    "90": 0.0967,
+    "100": 0.0967
+   },
+   "yaw_err": {
+    "50": 0.034,
+    "75": 0.034,
+    "90": 0.034,
+    "100": 0.034
+   },
+   "norm_err": {
+    "0": 7.48,
+    "50": 4.83,
+    "80": 4.83,
+    "100": 4.83
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.309,
+   "phase_frac": {
+    "PUSH": 0.81,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.11,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.15,
+   "req_yaw": 0.291,
+   "goal_xy": [
+    0.005,
+    0.183
+   ]
+  },
+  {
+   "ep": 107,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0359,
+    "75": 0.0328,
+    "90": 0.0328,
+    "100": 0.0328
+   },
+   "yaw_err": {
+    "50": 0.026,
+    "75": 0.028,
+    "90": 0.028,
+    "100": 0.028
+   },
+   "norm_err": {
+    "0": 15.76,
+    "50": 1.79,
+    "80": 1.64,
+    "100": 1.64
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": -0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.013,
+   "phase_frac": {
+    "PUSH": 0.78,
+    "TRANSIT": 0.11,
+    "ESCAPE": 0.11,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.315,
+   "req_yaw": 2.334,
+   "goal_xy": [
+    0.001,
+    -0.12
+   ]
+  },
+  {
+   "ep": 108,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0424,
+    "75": 0.0424,
+    "90": 0.0424,
+    "100": 0.0424
+   },
+   "yaw_err": {
+    "50": 0.688,
+    "75": 0.688,
+    "90": 0.688,
+    "100": 0.688
+   },
+   "norm_err": {
+    "0": 16.81,
+    "50": 2.29,
+    "80": 2.29,
+    "100": 2.29
+   },
+   "progress_80_100_per10": -0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": -0.0,
+   "max_tilt": 0.015,
+   "phase_frac": {
+    "PUSH": 0.85,
+    "TRANSIT": 0.1,
+    "ESCAPE": 0.05,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.336,
+   "req_yaw": 2.947,
+   "goal_xy": [
+    0.109,
+    0.089
+   ]
+  },
+  {
+   "ep": 124,
+   "cls": "stalled",
+   "pos_err": {
+    "50": 0.0082,
+    "75": 0.0082,
+    "90": 0.0082,
+    "100": 0.0082
+   },
+   "yaw_err": {
+    "50": 0.385,
+    "75": 0.385,
+    "90": 0.385,
+    "100": 0.385
+   },
+   "norm_err": {
+    "0": 14.12,
+    "50": 1.28,
+    "80": 1.28,
+    "100": 1.28
+   },
+   "progress_80_100_per10": 0.0,
+   "pos_rate_80_100_mm_per10": 0.0,
+   "yaw_rate_80_100_rad_per10": 0.0,
+   "max_tilt": 0.04,
+   "phase_frac": {
+    "PUSH": 0.84,
+    "TRANSIT": 0.08,
+    "ESCAPE": 0.08,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "phase_frac_80_100": {
+    "PUSH": 1.0,
+    "TRANSIT": 0.0,
+    "ESCAPE": 0.0,
+    "DONE": 0.0,
+    "BLOCKED": 0.0
+   },
+   "req_xy": 0.282,
+   "req_yaw": 2.87,
+   "goal_xy": [
+    0.09,
+    0.112
+   ]
+  }
+ ],
+ "summary_json": {
+  "steps_to_first_success_median": 34.0,
+  "tilt_events": 124
+ }
+}

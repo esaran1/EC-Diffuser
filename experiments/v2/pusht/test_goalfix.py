@@ -1,4 +1,4 @@
-"""CPU stub tests for the opt-in goalArmPark fix (gates_goalfix.json, criteria R2 and B2). No Isaac Gym, no CUDA.
+"""CPU stub tests for the opt-in goalArmPark fix (gates_goalfix.json R2/B2; round 2: gates_goalfix2.json R2_cpu_flag_off_identity). No Isaac Gym, no CUDA.
 
 1. env flag-off identity: IsaacPandaPush.reset_idx and .step, executed from the git HEAD source and from the working
    tree on stub objects with a recording fake gym (every sim call and the tensor contents it was given), give identical
@@ -108,8 +108,16 @@ def env_stub(Cls, park, n=8, n_obj=3, n_goal=3, seed=0):
     s.get_control_dict = lambda: {"q": s._q[:, :7]}
     s.compute_observations = lambda: s.gym.log.append(("obs", (s._root_state.clone(),)))
     s.compute_reward = lambda: None
-    if hasattr(Cls, "request_goal_park_placement"):   # working tree: emulate __init__'s cfg parsing (see test_env)
-        cfg_env = {} if park is None else {"goalArmPark": park}
+    cfg_env = {} if park is None else {"goalArmPark": park}
+    if hasattr(Cls, "goal_park_hold"):                  # round-2 tree: emulate __init__'s cfg parsing (see test_env)
+        _gap = cfg_env.get("goalArmPark", False)
+        s.goal_arm_park_mode = "raised" if _gap == "raised" else ("offtable" if _gap else None)
+        s.goal_arm_park = s.goal_arm_park_mode == "offtable"
+        s.goal_arm_park_q = [float(v) for v in cfg_env.get("goalArmParkQ", [0.0, -1.6, 0.0, -2.5, 0.0, 0.9, 0.7854])]
+        s._goal_park_substep_hook = None
+        s.goal_arm_park_place_substeps = int(cfg_env.get("goalArmParkPlaceSubsteps", 3))
+        s._goal_park_ids, s._goal_park_keys, s._goal_park_armed = None, [], False
+    elif hasattr(Cls, "request_goal_park_placement"):   # round-1 tree (git HEAD after 0625923)
         s.goal_arm_park = bool(cfg_env.get("goalArmPark", False))
         s.goal_arm_park_place_substeps = int(cfg_env.get("goalArmParkPlaceSubsteps", 3))
         s._goal_park_ids, s._goal_park_keys, s._goal_park_armed = None, [], False
@@ -152,7 +160,11 @@ def test_env():
     head, new = sources("isaac_panda_push_env.py")
     Old, New = load_class(head, "IsaacPandaPush", NS), load_class(new, "IsaacPandaPush", NS)
     assert head != new
-    for line in ('self.goal_arm_park = bool(self.cfg["env"].get("goalArmPark", False))',
+    for line in ('_gap = self.cfg["env"].get("goalArmPark", False)',
+                 'self.goal_arm_park_mode = "raised" if _gap == "raised" else ("offtable" if _gap else None)',
+                 'self.goal_arm_park = self.goal_arm_park_mode == "offtable"',
+                 'self.goal_arm_park_q = [float(v) for v in self.cfg["env"].get("goalArmParkQ", [0.0, -1.6, 0.0, -2.5, 0.0, 0.9, 0.7854])]',
+                 'self._goal_park_substep_hook = None',
                  'self.goal_arm_park_place_substeps = int(self.cfg["env"].get("goalArmParkPlaceSubsteps", 3))',
                  'self._goal_park_ids, self._goal_park_keys, self._goal_park_armed = None, [], False'):
         assert line in new, line                 # the __init__ parsing emulated by env_stub
@@ -163,6 +175,31 @@ def test_env():
                 got = snapshot(run_env(New, park, goal_reset, n_goal=n_goal))
                 assert same(ref, got), ("flag-off env differs", goal_reset, n_goal, park)
     print("PASS env flag-off identity: reset_idx + step (sim-call log, tensors, RNG), goal and normal resets, key absent/False")
+    for goal_reset in (True, False):                    # round-1 mode (True) unchanged vs HEAD, incl. the placement step
+        for n_goal in (3, 1):
+            ref = snapshot(run_env(Old, True, goal_reset, n_goal=n_goal, request=goal_reset))
+            got = snapshot(run_env(New, True, goal_reset, n_goal=n_goal, request=goal_reset))
+            assert same(ref, got), ("round-1 offtable mode changed", goal_reset, n_goal)
+    print("PASS env round-1 mode (goalArmPark True) identical to HEAD")
+    # round-2 'raised'
+    qp = torch.tensor([0.0, -1.6, 0.0, -2.5, 0.0, 0.9, 0.7854])
+    for n_goal in (3, 1):
+        off = run_env(New, False, True, steps=0, n_goal=n_goal); so = snapshot(off)
+        on = run_env(New, "raised", True, steps=0, n_goal=n_goal); sn = snapshot(on)
+        assert torch.equal(so["rng"], sn["rng"]) and same(off._init_obj_state_dict, on._init_obj_state_dict)
+        assert torch.equal(so["root"], sn["root"])              # goal objects at their sampled states (no off-table park)
+        assert torch.allclose(on._q[:, :7], qp.expand(on.num_envs, -1)) and torch.equal(on._q[:, 7:], off._q[:, 7:])
+        assert torch.equal(on._pos_control, on._q) and (on._effort_control == 0).all() and (on._qd == 0).all()
+        assert on._goal_park_keys == []
+        n0 = len(on.gym.log); on._effort_control[:] = 5.0; calls = []
+        on._goal_park_substep_hook = lambda i: calls.append(i)
+        od = on.goal_park_hold(); log = on.gym.log[n0:]
+        n_sub = int(on.control_timestep / on.sim_timestep)
+        assert [a[0] for a in log] == ["set_dof_actuation_force_tensor"] + ["simulate"] * (2 * n_sub) + ["fetch_results", "step_graphics", "obs"]
+        assert (log[0][1][1] == 0).all() and calls == list(range(2 * n_sub)) and od is on.obs_dict and "obs" in od and "media" in od
+    assert same(snapshot(run_env(New, False, False)), snapshot(run_env(New, "raised", False)))
+    print("PASS env raised mode: same samples/RNG, arm DOFs = q_park (zero vel/effort, targets = q_park), objects at the "
+          "sampled states, goal_park_hold = zero-effort substeps + render; normal resets/steps unchanged")
 
     # flag on
     for n_goal in (3, 1):
@@ -220,10 +257,16 @@ def test_env():
 
 # ----------------------------------------------------------------------------- wrapper
 class RecEnv:
-    def __init__(self, park=None, n=4):
+    def __init__(self, park=None, n=4, mode=None):
         self.num_envs, self.device, self.goal_reset, self.log, self.k = n, "cpu", False, [], 0
         if park is not None:
             self.goal_arm_park = park
+        if mode is not None:
+            self.goal_arm_park_mode = mode
+
+    def goal_park_hold(self):
+        self.log.append(("hold", self.goal_reset))
+        return {"obs": torch.full((self.num_envs, 2), -1.0), "media": torch.zeros(self.num_envs, 1)}
 
     def reset(self, set_init_states=None):
         self.log.append(("reset", self.goal_reset, None if set_init_states is None else sorted(set_init_states)))
@@ -257,8 +300,16 @@ def test_wrapper():
     on = run(New, True); names = [a[0] for a in on["log"]]
     assert names == ["reset", "init", "step", "request", "step"] * 2, names
     assert same([a for a in on["log"] if a[0] != "request"], ref["log"]) and same(on["g"], ref["g"]) and same(on["d"], ref["d"])
-    print("PASS wrapper get_random_goal/get_set_goal: flag absent/False identical to HEAD; on: one placement request "
-          "between the two move-back steps, nothing else changed")
+    for mode in (None, "offtable"):                    # round-2 tree with the round-1 modes: identical to HEAD
+        w = object.__new__(New); w.env = RecEnv(mode == "offtable", mode=mode); w.device = "cpu"
+        w.get_random_goal(); w.get_set_goal({"cube1": np.zeros((4, 2), np.float32)})
+        assert same(w.env.log, (ref if mode is None else on)["log"])
+    w = object.__new__(New); w.env = RecEnv(False, mode="raised"); w.device = "cpu"
+    g = w.get_random_goal(); g2 = w.get_set_goal({"cube1": np.zeros((4, 2), np.float32)})
+    assert [a[0] for a in w.env.log] == ["reset", "init", "hold"] * 2 and [a[1] for a in w.env.log if a[0] == "hold"] == [False, False]
+    assert torch.equal(g["obs"], torch.full((4, 2), -1.0)) and torch.equal(w.goal_obs_dict["cube1"], torch.full((4, 13), 7.0))
+    print("PASS wrapper get_random_goal/get_set_goal: flag absent/False identical to HEAD; offtable: one placement request "
+          "between the two move-back steps; raised: no move-back steps, capture = goal_park_hold() after goal_reset=False")
 
 
 # ----------------------------------------------------------------------------- goal_capture + eval_fullpose scoring

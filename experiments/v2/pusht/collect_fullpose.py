@@ -99,7 +99,7 @@ class IsaacAdapter:
         cfg["env"].update(numObjects=n_obj, numColors=n_obj, numGoalObjects=n_obj, episodeLength=int(T),
                           numEnvs=int(n_envs), PushT=True, fullPose=True)
         if goal_arm_park:  # OPT-IN (gates_goalfix.json): park the goal T while the arm moves back; key absent otherwise
-            cfg["env"]["goalArmPark"] = True
+            cfg["env"]["goalArmPark"] = goal_arm_park   # True (round 1, 'offtable') or 'raised' (round 2, gates_goalfix2.json)
         check_config(config, cfg, None)
         inner = IsaacPandaPush(cfg=cfg, rl_device=f"cuda:{config['cudaDevice']}", sim_device=f"cuda:{config['cudaDevice']}",
                                graphics_device_id=config["cudaDevice"], headless=True, virtual_screen_capture=False,
@@ -109,7 +109,8 @@ class IsaacAdapter:
                                                 latent_rep_model=rep, latent_classifier=None,
                                                 reward_cfg=config["Reward"]["GT"], smorl=False)
         assert inner.full_pose and inner.push_t and inner.num_objects == n_obj
-        assert inner.goal_arm_park == bool(goal_arm_park)
+        assert inner.goal_arm_park_mode == ("raised" if goal_arm_park == "raised" else ("offtable" if goal_arm_park else None))
+        self.record_ee_z = goal_arm_park == "raised"   # extra sidecar key ee_z only for the round-2 config
         self.num_envs, self.n_obj, self.keys = self.env.num_envs, n_obj, list(inner._obj_state_dict.keys())
         self.meta = dict(config_dir=config_dir, latent_rep=config["Model"]["latentRepPath"], env_cfg=cfg["env"])
         self._obs = None
@@ -130,7 +131,8 @@ class IsaacAdapter:
     def observe(self):
         inner = self.env.env
         st = self.env._get_state_obs(inner.obs_dict)
-        return dict(dlp=self._dlp(self._obs["achieved_goal"]), state=np.asarray(st, np.float32),
+        return dict(ee_z=inner.states["eef_pos"][:, 2].cpu().numpy().astype(np.float64),
+                    dlp=self._dlp(self._obs["achieved_goal"]), state=np.asarray(st, np.float32),
                     ee=inner.states["eef_pos"][:, :2].cpu().numpy().astype(np.float64),
                     xy=np.stack([inner.states[f"{k}_pos"][:, :2].cpu().numpy() for k in self.keys], 1).astype(np.float64),
                     z=np.stack([inner.states[f"{k}_pos"][:, 2].cpu().numpy() for k in self.keys], 1).astype(np.float64),
@@ -230,12 +232,16 @@ def run_batch(adapter, T, seed, n_obj=1, expert_cls=fe.FullPoseExpert):
                poses=np.zeros((nE, T + 1, n_obj, 3)), ee=np.zeros((nE, T + 1, 2)), aa_z=np.zeros((nE, T + 1, n_obj)),
                tilt=np.zeros((nE, T + 1, n_obj)), z=np.zeros((nE, T + 1, n_obj)), phase=np.zeros((nE, T), np.int8),
                legacy_frac_t=np.zeros((nE, T)), hook_frac_t=np.zeros((nE, T)), act_ms=np.zeros(T))
+    if getattr(adapter, "record_ee_z", False):
+        out["ee_z"] = np.zeros((nE, T + 1))
     o = o0
     for t in range(T + 1):
         yaw = yaw_from_quat_xyzw(o["quat"])
         out["poses"][:, t] = np.concatenate([o["xy"], yaw[..., None]], -1); out["ee"][:, t] = o["ee"]
         out["aa_z"][:, t] = o["state"][:, 1:, 2]; out["tilt"][:, t] = tilt_from_quat_xyzw(o["quat"]); out["z"][:, t] = o["z"]
         out["state"][:, t] = o["state"]
+        if "ee_z" in out:
+            out["ee_z"][:, t] = o["ee_z"]
         if t == T:
             break
         out["observations"][:, t] = o["dlp"]
@@ -325,18 +331,26 @@ def main(argv=None):
     ap.add_argument("--no_monitor", action="store_true", help="skip sub_eval.monitored (GPU path)")
     ap.add_argument("--goal_arm_park", action="store_true",
                     help="OPT-IN env.goalArmPark (gates_goalfix.json): goal T parked during the arm move-back; default off = legacy")
+    ap.add_argument("--task_config", choices=("pusht1T_fp150",), default=None,
+                    help="OPT-IN labeled config (gates_goalfix2.json): pusht1T_fp150 = 1T full pose, goalArmPark='raised', T=150")
     a = ap.parse_args(argv)
+    park = True if a.goal_arm_park else False
+    if a.task_config == "pusht1T_fp150":
+        assert not a.goal_arm_park and a.T in (100, 150) and not a.dry_run, "pusht1T_fp150 fixes T=150 and the parking mode"
+        a.T, park = 150, "raised"
     out = os.path.abspath(a.out); cdir = os.path.join(out, "chunks"); os.makedirs(cdir, exist_ok=True)
     n_batches = -(-a.n // a.envs); t_start = time.time()
     cfg = dict(n=a.n, seed=a.seed, T=a.T, envs=a.envs, success=a.success, keep=a.keep, dry_run=a.dry_run,
                expert_sha256=sha256(fe.__file__), collector_sha256=sha256(os.path.abspath(__file__)))
+    if a.task_config:
+        cfg["task_config"] = a.task_config; cfg["goal_arm_park"] = park
     if a.goal_arm_park:
         cfg["goal_arm_park"] = True
         assert not a.dry_run, "--goal_arm_park needs the Isaac Gym env (the mock has no arm sweep)"
     todo = [b for b in range(n_batches) if not os.path.exists(os.path.join(cdir, "b%04d.pkl" % b))]
     if todo:
         adapter = (MockAdapter(a.T, a.envs, noise=a.mock_noise) if a.dry_run else
-                   IsaacAdapter(a.T, a.envs, goal_arm_park=True) if a.goal_arm_park else IsaacAdapter(a.T, a.envs))
+                   IsaacAdapter(a.T, a.envs, goal_arm_park=park) if park else IsaacAdapter(a.T, a.envs))
         monitored = None
         if not a.dry_run and not a.no_monitor:
             sys.path.insert(0, os.path.join(ROOT, "experiments/submission"))
@@ -374,7 +388,8 @@ def main(argv=None):
     bad = check_schema(buf, a.T)
     assert not bad, bad
     pickle.dump(buf, open(os.path.join(out, "panda_push_replay_buffer_dlp.pkl"), "wb"), protocol=4)
-    np.savez_compressed(os.path.join(out, "fullpose_sidecar.npz"), kept=keep, **{k: cat[k] for k in SIDECAR_KEYS})
+    np.savez_compressed(os.path.join(out, "fullpose_sidecar.npz"), kept=keep,
+                        **{k: cat[k] for k in SIDECAR_KEYS + (("ee_z",) if "ee_z" in cat else ())})
     summ = summarize(cat, a.T, table_z, dict(
         config=cfg, env=meta_env, n_written=int(keep.sum()), chunk_status=[m.get("status") for m in metas],
         contended_chunks=int(sum(m.get("status") not in ("VALID", "DRY_RUN", "UNMONITORED") for m in metas)),

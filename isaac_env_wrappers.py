@@ -458,6 +458,8 @@ class IsaacPandaPushGoalSB3Wrapper(GoalEnv, SB3VecEnvAdapter):
         self.goal_obs_dict = self.env.get_init_obj_state_dict()
         # post reset
         self.env.goal_reset = False
+        if getattr(self.env, "goal_arm_park_mode", None) == "raised":  # OPT-IN round 2: arm parked, no move-back steps
+            return deepcopy(self.env.goal_park_hold())
         # move arm one step back
         action = torch.tensor([-1, 0, 0, 0, 0, 0, -1], device=self.device).unsqueeze(0).expand(self.env.num_envs, -1)
         self.env.step(action)
@@ -476,6 +478,8 @@ class IsaacPandaPushGoalSB3Wrapper(GoalEnv, SB3VecEnvAdapter):
         self.goal_obs_dict = self.env.get_init_obj_state_dict()
         # post reset
         self.env.goal_reset = False
+        if getattr(self.env, "goal_arm_park_mode", None) == "raised":  # OPT-IN round 2: arm parked, no move-back steps
+            return deepcopy(self.env.goal_park_hold())
         # move arm one step back
         action = torch.tensor([-1, 0, 0, 0, 0, 0, -1], device=self.device).unsqueeze(0).expand(self.env.num_envs, -1)
         self.env.step(action)

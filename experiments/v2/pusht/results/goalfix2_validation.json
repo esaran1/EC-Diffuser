@@ -1,0 +1,1088 @@
+{
+ "preregistration": "experiments/v2/pusht/gates_goalfix2.json",
+ "preregistration_timestamp": "2026-11-26T18:34:42-05:00",
+ "script": "experiments/v2/pusht/goalfix2_check.py",
+ "criteria": {
+  "G1_geometric_clearance": {
+   "value": {
+    "random": {
+     "min_clearance_m": 0.1628,
+     "binding_link": "panda_link0",
+     "per_link": {
+      "panda_link0": 0.1628,
+      "panda_link1": 0.1792,
+      "panda_link2": 0.1791,
+      "panda_link3": 0.4277,
+      "panda_link4": 0.4727,
+      "panda_link5": 0.3929,
+      "panda_link6": 0.5457,
+      "panda_link7": 0.4902,
+      "panda_hand": 0.4241,
+      "panda_leftfinger": 0.3778,
+      "panda_leftfinger_tip": 0.381,
+      "panda_rightfinger": 0.3778,
+      "panda_rightfinger_tip": 0.381
+     },
+     "n_placements": 128,
+     "substeps_per_placement": 96
+    },
+    "grid": {
+     "min_clearance_m": 0.1628,
+     "binding_link": "panda_link0",
+     "per_link": {
+      "panda_link0": 0.1628,
+      "panda_link1": 0.1792,
+      "panda_link2": 0.1791,
+      "panda_link3": 0.4277,
+      "panda_link4": 0.4727,
+      "panda_link5": 0.3929,
+      "panda_link6": 0.5457,
+      "panda_link7": 0.4902,
+      "panda_hand": 0.4241,
+      "panda_leftfinger": 0.3778,
+      "panda_leftfinger_tip": 0.381,
+      "panda_rightfinger": 0.3778,
+      "panda_rightfinger_tip": 0.381
+     },
+     "n_placements": 256,
+     "substeps_per_placement": 96
+    }
+   },
+   "threshold": ">= 0.05 m (every link, substep, placement)",
+   "result": "PASS"
+  },
+  "G2_goal_stationary": {
+   "value": {
+    "random": {
+     "n_stationary": 128,
+     "n": 128,
+     "max_dxy_m": 1.2092914322181631e-06,
+     "max_dyaw_rad": 8.628663221710298e-06,
+     "max_tilt_rad": 2.8708238540544503e-06,
+     "failing": []
+    },
+    "grid": {
+     "n_stationary": 256,
+     "n": 256,
+     "max_dxy_m": 5.479090306416224e-07,
+     "max_dyaw_rad": 7.586448734109297e-06,
+     "max_tilt_rad": 2.841827638287331e-06,
+     "failing": [],
+     "set_vs_requested_max_dxy_m": 0.0,
+     "set_vs_requested_max_dyaw": 9.064745976061772e-08
+    }
+   },
+   "threshold": "all: |dxy| < 1e-3, |dyaw| < 0.01, tilt < 0.01",
+   "result": "PASS"
+  },
+  "G3_arm_static": {
+   "value": {
+    "random": {
+     "max_grip_site_disp_m": 3.2953553282110205e-05,
+     "grip_site_mean": [
+      -0.4408,
+      -0.0,
+      1.4451
+     ],
+     "T_body_vs_root_max_diff": 0.0
+    },
+    "grid": {
+     "max_grip_site_disp_m": 3.3838644026203485e-05,
+     "grip_site_mean": [
+      -0.4408,
+      -0.0,
+      1.4451
+     ],
+     "T_body_vs_root_max_diff": 0.0
+    }
+   },
+   "threshold": "max grip-site displacement <= 1e-3 m",
+   "result": "PASS"
+  },
+  "C1_evaluator_target_equals_capture": {
+   "value": 0.0,
+   "threshold": "<= 1e-6",
+   "result": "PASS"
+  },
+  "C2_policy_goal_equals_goal_image_encoding": {
+   "value": 0.0,
+   "threshold": "<= 1e-4",
+   "result": "PASS"
+  },
+  "B1_fp_quat_target_is_captured": {
+   "value": {
+    "max_quat_diff": 0.0,
+    "max_dyaw": 0.0
+   },
+   "threshold": "<= 1e-5 rad, quats equal up to sign",
+   "result": "PASS"
+  },
+  "C3b_goal_image_shows_captured_pose": {
+   "value": {
+    "view0": {
+     "fit_n": 120,
+     "fit_p95_px": 1.207,
+     "park_non_occluded_frac": 1.0,
+     "park_p95_px": 1.258,
+     "park_max_px": 1.419,
+     "limit_px": 2.0,
+     "median_mask_area_round1": 188.0,
+     "median_mask_area_raised": 180.0,
+     "passed": true
+    },
+    "view1": {
+     "fit_n": 120,
+     "fit_p95_px": 1.479,
+     "park_non_occluded_frac": 1.0,
+     "park_p95_px": 1.52,
+     "park_max_px": 1.776,
+     "limit_px": 2.218,
+     "median_mask_area_round1": 197.0,
+     "median_mask_area_raised": 213.0,
+     "passed": true
+    }
+   },
+   "threshold": "per view >= 90% non-occluded and p95 <= max(2 px, 1.5 x fit p95)",
+   "result": "PASS"
+  },
+  "D2_required_motion_vs_intended": {
+   "value": {
+    "d_xy": {
+     "ks_p": 1.0,
+     "ks_stat": 0.0078,
+     "quantile_abs_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "d_yaw": {
+     "ks_p": 1.0,
+     "ks_stat": 0.0078,
+     "quantile_abs_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "n": 128
+   },
+   "threshold": "KS p >= 0.05; quantile diff <= 2 mm / 0.02 rad",
+   "result": "PASS"
+  },
+  "E_expert_gate": {
+   "value": {
+    "success_final": 0.7890625,
+    "k": 101,
+    "n": 128,
+    "T": 150,
+    "wilson95": [
+     0.7105,
+     0.8508
+    ],
+    "clamp_events": 0,
+    "success_at_100": 0.765625,
+    "wilson95_at_100": [
+     0.6852,
+     0.8306
+    ]
+   },
+   "threshold": ">= 0.80 at step 150 and clamp_events == 0",
+   "result": "FAIL"
+  },
+  "P1_pose_genuinely_required": {
+   "value": {
+    "start_full_pose_frac": 0.0
+   },
+   "threshold": "<= 0.01",
+   "result": "PASS",
+   "report": {
+    "start_pos_only_frac": 0.0,
+    "start_yaw_only_frac": 0.09375,
+    "final_fullpose": 0.7890625,
+    "final_pos_only": 0.84375,
+    "final_yaw_only": 0.859375,
+    "final_legacy_orientation": 0.859375,
+    "pos_only_not_fullpose": 7,
+    "yaw_only_not_fullpose": 9
+   }
+  }
+ },
+ "reports": {
+  "goal_scene_arm": {
+   "capture_grip_site_mean": [
+    -0.4408,
+    -0.0,
+    1.4451
+   ],
+   "legacy_capture_grip_site_round1": [
+    -0.1931,
+    0.0018,
+    1.0625
+   ],
+   "goal_state_ee_row_mean": [
+    -0.4408,
+    -0.0,
+    -0.0
+   ]
+  },
+  "E_details": {
+   "final_pos_err_median": 0.009181417246976424,
+   "final_yaw_err_median": 0.08633748997032198,
+   "norm_err_median": {
+    "0": 11.867,
+    "50": 0.644,
+    "100": 0.48,
+    "150": 0.473
+   },
+   "first_success_step": {
+    "median": 31.0,
+    "p90": 63.30000000000004,
+    "n_first_after_100": 3
+   },
+   "success_ever": 0.796875,
+   "lost_after_success": 1,
+   "contended_chunks": 0,
+   "chunk_status": [
+    "VALID",
+    "VALID",
+    "VALID",
+    "VALID",
+    "VALID",
+    "VALID",
+    "VALID",
+    "VALID"
+   ],
+   "config": {
+    "n": 128,
+    "seed": 9700,
+    "T": 150,
+    "envs": 16,
+    "success": "fullpose",
+    "keep": "all",
+    "dry_run": false,
+    "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+    "collector_sha256": "98a414a3dc9592b4fe75a7f69775055fafcac0f3ebf50547707b05e2ff32d37d",
+    "task_config": "pusht1T_fp150",
+    "goal_arm_park": "raised"
+   },
+   "goal_settle_yaw_shift_max": 5.000534882615426e-06
+  },
+  "M1": {
+   "success_by_tertile": {
+    "req_xy": [
+     {
+      "tertile": 0,
+      "range": [
+       0.042,
+       0.18
+      ],
+      "success": 0.884,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       0.181,
+       0.276
+      ],
+      "success": 0.81,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       0.279,
+       0.463
+      ],
+      "success": 0.674,
+      "n": 43
+     }
+    ],
+    "req_yaw": [
+     {
+      "tertile": 0,
+      "range": [
+       0.001,
+       1.058
+      ],
+      "success": 0.814,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       1.065,
+       2.28
+      ],
+      "success": 0.762,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       2.29,
+       3.129
+      ],
+      "success": 0.791,
+      "n": 43
+     }
+    ]
+   },
+   "tilt_events_gt_0p1rad": 21,
+   "episodes_with_tilt": 11,
+   "off_table_events": 0,
+   "failure_classes": {
+    "stalled": 23,
+    "tilt_or_offtable": 4
+   },
+   "failures": [
+    {
+     "ep": 0,
+     "cls": "stalled",
+     "pos_err_final": 0.0111,
+     "yaw_err_final": 0.319,
+     "e": {
+      "0": 6.22,
+      "50": 1.07,
+      "100": 1.06,
+      "130": 1.06,
+      "150": 1.06
+     },
+     "max_tilt": 0.002,
+     "req_xy": 0.083,
+     "req_yaw": 1.867,
+     "goal_xy": [
+      0.113,
+      0.123
+     ],
+     "ee_z_last20": [
+      1.0638,
+      1.0638
+     ]
+    },
+    {
+     "ep": 1,
+     "cls": "stalled",
+     "pos_err_final": 0.1171,
+     "yaw_err_final": 0.879,
+     "e": {
+      "0": 16.69,
+      "50": 5.86,
+      "100": 5.86,
+      "130": 5.86,
+      "150": 5.86
+     },
+     "max_tilt": 0.006,
+     "req_xy": 0.334,
+     "req_yaw": 0.168,
+     "goal_xy": [
+      -0.133,
+      -0.078
+     ],
+     "ee_z_last20": [
+      1.0722,
+      1.0768
+     ]
+    },
+    {
+     "ep": 11,
+     "cls": "stalled",
+     "pos_err_final": 0.2006,
+     "yaw_err_final": 0.522,
+     "e": {
+      "0": 13.79,
+      "50": 10.48,
+      "100": 10.61,
+      "130": 10.5,
+      "150": 10.03
+     },
+     "max_tilt": 0.003,
+     "req_xy": 0.276,
+     "req_yaw": 2.383,
+     "goal_xy": [
+      0.022,
+      -0.134
+     ],
+     "ee_z_last20": [
+      1.0615,
+      1.0681
+     ]
+    },
+    {
+     "ep": 13,
+     "cls": "tilt_or_offtable",
+     "pos_err_final": 0.0068,
+     "yaw_err_final": 0.35,
+     "e": {
+      "0": 17.92,
+      "50": 3.08,
+      "100": 1.17,
+      "130": 1.17,
+      "150": 1.17
+     },
+     "max_tilt": 0.352,
+     "req_xy": 0.358,
+     "req_yaw": 0.892,
+     "goal_xy": [
+      0.087,
+      -0.085
+     ],
+     "ee_z_last20": [
+      1.0639,
+      1.0639
+     ]
+    },
+    {
+     "ep": 20,
+     "cls": "stalled",
+     "pos_err_final": 0.0273,
+     "yaw_err_final": 0.206,
+     "e": {
+      "0": 12.46,
+      "50": 1.36,
+      "100": 1.36,
+      "130": 1.36,
+      "150": 1.36
+     },
+     "max_tilt": 0.027,
+     "req_xy": 0.249,
+     "req_yaw": 1.248,
+     "goal_xy": [
+      -0.119,
+      0.19
+     ],
+     "ee_z_last20": [
+      1.06,
+      1.06
+     ]
+    },
+    {
+     "ep": 24,
+     "cls": "stalled",
+     "pos_err_final": 0.0039,
+     "yaw_err_final": 0.448,
+     "e": {
+      "0": 23.15,
+      "50": 8.85,
+      "100": 2.22,
+      "130": 1.49,
+      "150": 1.49
+     },
+     "max_tilt": 0.014,
+     "req_xy": 0.463,
+     "req_yaw": 2.459,
+     "goal_xy": [
+      -0.148,
+      0.197
+     ],
+     "ee_z_last20": [
+      1.0687,
+      1.0708
+     ]
+    },
+    {
+     "ep": 30,
+     "cls": "stalled",
+     "pos_err_final": 0.014,
+     "yaw_err_final": 0.304,
+     "e": {
+      "0": 13.64,
+      "50": 1.16,
+      "100": 1.09,
+      "130": 1.05,
+      "150": 1.01
+     },
+     "max_tilt": 0.019,
+     "req_xy": 0.273,
+     "req_yaw": 1.86,
+     "goal_xy": [
+      0.091,
+      0.086
+     ],
+     "ee_z_last20": [
+      1.0617,
+      1.0617
+     ]
+    },
+    {
+     "ep": 38,
+     "cls": "stalled",
+     "pos_err_final": 0.1541,
+     "yaw_err_final": 2.049,
+     "e": {
+      "0": 16.52,
+      "50": 8.24,
+      "100": 7.91,
+      "130": 7.71,
+      "150": 7.71
+     },
+     "max_tilt": 0.001,
+     "req_xy": 0.33,
+     "req_yaw": 1.771,
+     "goal_xy": [
+      -0.118,
+      -0.05
+     ],
+     "ee_z_last20": [
+      1.0651,
+      1.0731
+     ]
+    },
+    {
+     "ep": 41,
+     "cls": "stalled",
+     "pos_err_final": 0.0539,
+     "yaw_err_final": 0.071,
+     "e": {
+      "0": 6.15,
+      "50": 2.69,
+      "100": 2.69,
+      "130": 2.69,
+      "150": 2.69
+     },
+     "max_tilt": 0.004,
+     "req_xy": 0.123,
+     "req_yaw": 0.001,
+     "goal_xy": [
+      -0.106,
+      -0.145
+     ],
+     "ee_z_last20": [
+      1.0617,
+      1.0737
+     ]
+    },
+    {
+     "ep": 47,
+     "cls": "stalled",
+     "pos_err_final": 0.2481,
+     "yaw_err_final": 1.869,
+     "e": {
+      "0": 12.4,
+      "50": 12.4,
+      "100": 12.4,
+      "130": 12.4,
+      "150": 12.4
+     },
+     "max_tilt": 0.0,
+     "req_xy": 0.248,
+     "req_yaw": 1.869,
+     "goal_xy": [
+      0.092,
+      -0.08
+     ],
+     "ee_z_last20": [
+      1.0589,
+      1.0731
+     ]
+    },
+    {
+     "ep": 48,
+     "cls": "stalled",
+     "pos_err_final": 0.0215,
+     "yaw_err_final": 0.244,
+     "e": {
+      "0": 17.26,
+      "50": 0.84,
+      "100": 1.04,
+      "130": 1.07,
+      "150": 1.07
+     },
+     "max_tilt": 0.02,
+     "req_xy": 0.345,
+     "req_yaw": 0.558,
+     "goal_xy": [
+      -0.129,
+      0.118
+     ],
+     "ee_z_last20": [
+      1.0649,
+      1.0649
+     ]
+    },
+    {
+     "ep": 51,
+     "cls": "stalled",
+     "pos_err_final": 0.0186,
+     "yaw_err_final": 0.301,
+     "e": {
+      "0": 11.94,
+      "50": 1.0,
+      "100": 1.0,
+      "130": 1.0,
+      "150": 1.0
+     },
+     "max_tilt": 0.008,
+     "req_xy": 0.239,
+     "req_yaw": 2.84,
+     "goal_xy": [
+      0.12,
+      0.198
+     ],
+     "ee_z_last20": [
+      1.0551,
+      1.0551
+     ]
+    },
+    {
+     "ep": 54,
+     "cls": "stalled",
+     "pos_err_final": 0.2143,
+     "yaw_err_final": 2.599,
+     "e": {
+      "0": 10.71,
+      "50": 10.71,
+      "100": 10.71,
+      "130": 10.71,
+      "150": 10.71
+     },
+     "max_tilt": 0.0,
+     "req_xy": 0.214,
+     "req_yaw": 2.599,
+     "goal_xy": [
+      0.05,
+      0.127
+     ],
+     "ee_z_last20": [
+      1.0538,
+      1.0601
+     ]
+    },
+    {
+     "ep": 59,
+     "cls": "tilt_or_offtable",
+     "pos_err_final": 0.0798,
+     "yaw_err_final": 0.527,
+     "e": {
+      "0": 14.4,
+      "50": 3.99,
+      "100": 3.99,
+      "130": 3.99,
+      "150": 3.99
+     },
+     "max_tilt": 0.685,
+     "req_xy": 0.288,
+     "req_yaw": 1.308,
+     "goal_xy": [
+      0.079,
+      0.145
+     ],
+     "ee_z_last20": [
+      1.0653,
+      1.0653
+     ]
+    },
+    {
+     "ep": 60,
+     "cls": "tilt_or_offtable",
+     "pos_err_final": 0.0661,
+     "yaw_err_final": 0.559,
+     "e": {
+      "0": 19.34,
+      "50": 14.14,
+      "100": 3.31,
+      "130": 3.31,
+      "150": 3.31
+     },
+     "max_tilt": 0.308,
+     "req_xy": 0.387,
+     "req_yaw": 0.038,
+     "goal_xy": [
+      -0.139,
+      0.117
+     ],
+     "ee_z_last20": [
+      1.069,
+      1.0714
+     ]
+    },
+    {
+     "ep": 68,
+     "cls": "stalled",
+     "pos_err_final": 0.0289,
+     "yaw_err_final": 0.338,
+     "e": {
+      "0": 9.1,
+      "50": 1.44,
+      "100": 1.44,
+      "130": 1.44,
+      "150": 1.44
+     },
+     "max_tilt": 0.017,
+     "req_xy": 0.182,
+     "req_yaw": 0.067,
+     "goal_xy": [
+      -0.07,
+      -0.182
+     ],
+     "ee_z_last20": [
+      1.0653,
+      1.0653
+     ]
+    },
+    {
+     "ep": 69,
+     "cls": "stalled",
+     "pos_err_final": 0.0335,
+     "yaw_err_final": 0.195,
+     "e": {
+      "0": 16.05,
+      "50": 1.68,
+      "100": 1.68,
+      "130": 1.68,
+      "150": 1.68
+     },
+     "max_tilt": 0.023,
+     "req_xy": 0.321,
+     "req_yaw": 3.042,
+     "goal_xy": [
+      -0.119,
+      -0.149
+     ],
+     "ee_z_last20": [
+      1.0652,
+      1.0652
+     ]
+    },
+    {
+     "ep": 71,
+     "cls": "tilt_or_offtable",
+     "pos_err_final": 0.1636,
+     "yaw_err_final": 0.059,
+     "e": {
+      "0": 16.76,
+      "50": 12.6,
+      "100": 8.18,
+      "130": 8.18,
+      "150": 8.18
+     },
+     "max_tilt": 0.443,
+     "req_xy": 0.335,
+     "req_yaw": 0.421,
+     "goal_xy": [
+      0.004,
+      0.176
+     ],
+     "ee_z_last20": [
+      1.0653,
+      1.0653
+     ]
+    },
+    {
+     "ep": 76,
+     "cls": "stalled",
+     "pos_err_final": 0.0617,
+     "yaw_err_final": 0.506,
+     "e": {
+      "0": 14.26,
+      "50": 3.08,
+      "100": 3.08,
+      "130": 3.08,
+      "150": 3.08
+     },
+     "max_tilt": 0.004,
+     "req_xy": 0.285,
+     "req_yaw": 1.937,
+     "goal_xy": [
+      0.083,
+      -0.149
+     ],
+     "ee_z_last20": [
+      1.0652,
+      1.0652
+     ]
+    },
+    {
+     "ep": 77,
+     "cls": "stalled",
+     "pos_err_final": 0.0148,
+     "yaw_err_final": 0.451,
+     "e": {
+      "0": 6.71,
+      "50": 1.5,
+      "100": 1.5,
+      "130": 1.5,
+      "150": 1.5
+     },
+     "max_tilt": 0.009,
+     "req_xy": 0.134,
+     "req_yaw": 1.342,
+     "goal_xy": [
+      0.1,
+      0.09
+     ],
+     "ee_z_last20": [
+      1.065,
+      1.065
+     ]
+    },
+    {
+     "ep": 78,
+     "cls": "stalled",
+     "pos_err_final": 0.0218,
+     "yaw_err_final": 0.279,
+     "e": {
+      "0": 11.73,
+      "50": 1.09,
+      "100": 1.09,
+      "130": 1.09,
+      "150": 1.09
+     },
+     "max_tilt": 0.002,
+     "req_xy": 0.235,
+     "req_yaw": 0.34,
+     "goal_xy": [
+      -0.063,
+      -0.122
+     ],
+     "ee_z_last20": [
+      1.0648,
+      1.0648
+     ]
+    },
+    {
+     "ep": 82,
+     "cls": "stalled",
+     "pos_err_final": 0.0138,
+     "yaw_err_final": 0.402,
+     "e": {
+      "0": 17.32,
+      "50": 2.17,
+      "100": 1.34,
+      "130": 1.34,
+      "150": 1.34
+     },
+     "max_tilt": 0.042,
+     "req_xy": 0.346,
+     "req_yaw": 2.146,
+     "goal_xy": [
+      -0.147,
+      0.149
+     ],
+     "ee_z_last20": [
+      1.0648,
+      1.0648
+     ]
+    },
+    {
+     "ep": 93,
+     "cls": "stalled",
+     "pos_err_final": 0.0223,
+     "yaw_err_final": 0.265,
+     "e": {
+      "0": 6.07,
+      "50": 1.12,
+      "100": 1.12,
+      "130": 1.12,
+      "150": 1.12
+     },
+     "max_tilt": 0.002,
+     "req_xy": 0.05,
+     "req_yaw": 1.822,
+     "goal_xy": [
+      0.092,
+      -0.102
+     ],
+     "ee_z_last20": [
+      1.0645,
+      1.0645
+     ]
+    },
+    {
+     "ep": 99,
+     "cls": "stalled",
+     "pos_err_final": 0.0223,
+     "yaw_err_final": 0.247,
+     "e": {
+      "0": 15.0,
+      "50": 1.12,
+      "100": 1.12,
+      "130": 1.12,
+      "150": 1.12
+     },
+     "max_tilt": 0.005,
+     "req_xy": 0.3,
+     "req_yaw": 2.868,
+     "goal_xy": [
+      0.1,
+      -0.058
+     ],
+     "ee_z_last20": [
+      1.0639,
+      1.0639
+     ]
+    },
+    {
+     "ep": 105,
+     "cls": "stalled",
+     "pos_err_final": 0.0316,
+     "yaw_err_final": 0.613,
+     "e": {
+      "0": 15.41,
+      "50": 6.58,
+      "100": 2.04,
+      "130": 2.04,
+      "150": 2.04
+     },
+     "max_tilt": 0.014,
+     "req_xy": 0.308,
+     "req_yaw": 2.627,
+     "goal_xy": [
+      -0.149,
+      0.029
+     ],
+     "ee_z_last20": [
+      1.0644,
+      1.0644
+     ]
+    },
+    {
+     "ep": 107,
+     "cls": "stalled",
+     "pos_err_final": 0.1694,
+     "yaw_err_final": 2.411,
+     "e": {
+      "0": 17.84,
+      "50": 8.47,
+      "100": 8.47,
+      "130": 8.47,
+      "150": 8.47
+     },
+     "max_tilt": 0.0,
+     "req_xy": 0.357,
+     "req_yaw": 3.069,
+     "goal_xy": [
+      -0.087,
+      -0.155
+     ],
+     "ee_z_last20": [
+      1.075,
+      1.0754
+     ]
+    },
+    {
+     "ep": 113,
+     "cls": "stalled",
+     "pos_err_final": 0.0385,
+     "yaw_err_final": 0.278,
+     "e": {
+      "0": 8.46,
+      "50": 1.81,
+      "100": 1.92,
+      "130": 1.92,
+      "150": 1.92
+     },
+     "max_tilt": 0.004,
+     "req_xy": 0.169,
+     "req_yaw": 2.291,
+     "goal_xy": [
+      -0.036,
+      0.12
+     ],
+     "ee_z_last20": [
+      1.0649,
+      1.0649
+     ]
+    }
+   ],
+   "ee_z_all_steps": {
+    "min": 1.0359629392623901,
+    "median": 1.0592339038848877,
+    "max": 1.0978622436523438
+   }
+  },
+  "D2_gate_run": {
+   "rotation": {
+    "ks_p": 1.0,
+    "ks_stat": 0.0078,
+    "quantile_abs_diff": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "max_goal_yaw_shift": 5.000534882615426e-06
+  }
+ },
+ "summary": {
+  "G1_geometric_clearance": "PASS",
+  "G2_goal_stationary": "PASS",
+  "G3_arm_static": "PASS",
+  "C1_evaluator_target_equals_capture": "PASS",
+  "C2_policy_goal_equals_goal_image_encoding": "PASS",
+  "B1_fp_quat_target_is_captured": "PASS",
+  "C3b_goal_image_shows_captured_pose": "PASS",
+  "D2_required_motion_vs_intended": "PASS",
+  "E_expert_gate": "FAIL",
+  "P1_pose_genuinely_required": "PASS"
+ },
+ "diagnosis": {
+  "summary": "E fails (101/128 = 0.789 at step 150; 98/128 = 0.766 at step 100 of the same trajectories). Horizon is not the limit: 0 failures are still converging, only 3 first successes occur after step 100, median normalised error is 0.48 at 100 and 0.47 at 150. Goal construction is not the cause (all G criteria pass; goal yaw shift max 5e-6 rad).",
+  "push_deadlock": {
+   "episodes": [
+    0,
+    13,
+    20,
+    30,
+    48,
+    51,
+    59,
+    68,
+    69,
+    71,
+    76,
+    77,
+    78,
+    82,
+    93,
+    99,
+    105,
+    113
+   ],
+   "n": 18,
+   "kind": "control quality + contact strategy",
+   "evidence": "for the last 30 steps the expert commands its smallest push (|a| = 0.037 -> 4.0 mm commanded) and the EE executes 0.0 mm every step; over the whole run 89% of small commands (|a| < 0.1) issued within the EE disc radius of the T produce < 0.5 mm EE motion (n = 12077 steps), while no large command near the T and no small command in free space (executed/commanded 0.85-1.6) stalls. The OSC force from a few-mm goal offset does not overcome the contact/friction load, and the planner (kinematic displacement model, re-solved each step) re-selects the same push, so it never escalates. 8 of these have the EE centre over the T footprint (EE z 1.064-1.065 vs T top about 1.055): the fingers press on the T top edge rather than its side; the 3 tilt failures (13, 59, 71) are in this group."
+  },
+  "transit_escape_cycling": {
+   "episodes": [
+    1,
+    11,
+    24,
+    38,
+    41,
+    47,
+    54,
+    60,
+    107
+   ],
+   "n": 9,
+   "kind": "reachability / task geometry",
+   "evidence": "the EE moves normally (executed 16-47 mm per step) but alternates ESCAPE/TRANSIT 27-42 mm from the T without pushing; in 7 of 9 the EE sits at x = -0.19 to -0.25, next to the table's -x edge / OSC reach limit (REACH x 0.2675) behind a T whose goal is near the -x side, so the needed contact on the far side is not reachable with clearance. Episode 60 tilted the T earlier (tilt class)."
+  },
+  "not_done": "Per the instructions the expert was not modified and the horizon was not increased again; no tuning on these seeds.",
+  "suggestion": "A fix would target the expert's control layer (e.g. escalate the commanded push when the executed EE motion is ~0, push from a lower EE height / keep the fingertips below the T top), then be validated on new fresh seeds under a new pre-registration."
+ },
+ "cpu_tests": "experiments/v2/pusht/test_goalfix.py ALL PASS (flag absent/False identical to HEAD for env reset_idx+step and wrapper goal methods; round-1 mode True identical to HEAD; raised mode behaviour on stubs; collector --dry_run byte-identical)",
+ "gpu_h": {
+  "this_round": 0.2203,
+  "leases": [
+   "pusht:goalfix2_geom 18:44:11-18:44:31 (20 s)",
+   "pusht:goalfix2_gate 18:47:34-19:00:27 (773 s)"
+  ],
+  "spend_py_before": 28.9386,
+  "spend_py_after": 29.2022
+ },
+ "notes": [
+  "Goal image example (top: round-1 legacy goal scene, bottom: raised): results/goalfix2_goal_image_example.png. Raised: no part of the arm over the table; view 0 shows the upper arm at the image top edge, view 1 shows no arm. EE goal-state row (-0.441, 0.000) instead of legacy (-0.193, 0.002).",
+  "Gate run buffer (63+ MB validation artifact, not a training set): experiments/v2/pusht/data/goalfix2_gate128_fp150.",
+  "The expert (sha256 512c57a1...) is identical to round 1."
+ ],
+ "overall": "Parking strategy: all pre-registered goal-construction criteria PASS (G1, G2, G3, C1, C2, B1, C3b, D2, P1). Expert gate E FAILS at 150 steps (0.789 < 0.80)."
+}

@@ -50,7 +50,7 @@
     "median": 0.7168,
     "max": 1.1064
    },
-   "note": "the single goal T is sampled with the same RNG stream as t1_legacy (identical sampled goals, captured within 7 mm), hence identical counts"
+   "note": "the single goal T is sampled with the same RNG stream as t1_legacy (identical sampled goals), hence identical counts"
   },
   "t1_legacy": {
    "desc": "1T push_one_t orientation-only legacy (fullPose off; the ecdiffuser-data/push_t/1T config)",
@@ -154,6 +154,58 @@
    },
    "moved_dyaw_rad": null
   },
+  "t3_c3_raised": {
+   "desc": "EXTRA round 2: opt-in goalArmPark='raised' on 3T colors 3 (report only)",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 1,
+   "frac_moved_total": 0.0156,
+   "placements_moved_at_reset": 1,
+   "placements_moved_during_sweep": 0,
+   "objects_moved_total": 2,
+   "n_objects": 192,
+   "moved_dxy_m": {
+    "median": 0.0017,
+    "max": 0.0018
+   },
+   "moved_dyaw_rad": {
+    "median": 0.0185,
+    "max": 0.0367
+   },
+   "note": "the 1 moved placement moved at the reset's simulate (T-T spawn overlap allowed by the legacy 0.099 m minimum distance), not during arm parking"
+  },
+  "cubes3_raised": {
+   "desc": "EXTRA round 2: opt-in goalArmPark='raised' on 3C cubes (report only)",
+   "n_placements": 64,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 0,
+   "frac_moved_total": 0.0,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 0,
+   "objects_moved_total": 0,
+   "n_objects": 192,
+   "moved_dxy_m": null,
+   "moved_dyaw_rad": null
+  },
+  "cubes3_setgoal_rep0_raised": {
+   "desc": "EXTRA round 2: goalArmPark='raised' on the canonical replicate0_n96 goals (report only)",
+   "n_placements": 96,
+   "n_goal_objects": 3,
+   "goal_arm_park": false,
+   "full_pose": false,
+   "placements_moved_total": 0,
+   "frac_moved_total": 0.0,
+   "placements_moved_at_reset": 0,
+   "placements_moved_during_sweep": 0,
+   "objects_moved_total": 0,
+   "n_objects": 288,
+   "moved_dxy_m": null,
+   "moved_dyaw_rad": null
+  },
   "t3_c3_park": {
    "desc": "EXTRA: opt-in goalArmPark=True on 3T colors 3 (report only)",
    "n_placements": 64,
@@ -174,8 +226,12 @@
     "median": 0.0367,
     "max": 0.0604
    },
-   "note": "park mode: after_reset is the parked (off-table) state, so at_reset / during_sweep are not meaningful here; only the total (sampled -> captured) counts. 2/64 placements (3 objects) moved 1.6-1.8 mm / 0.04-0.06 rad: same hand-contact class as the 1T A1 failure."
+   "note": "park (round 1) mode: after_reset is the parked off-table state, so at_reset/during_sweep are not meaningful; only the total counts. 2/64 placements moved 1.6-1.8 mm / 0.04-0.06 rad: hand contact as in the 1T round-1 A1 failure."
   }
  },
- "headline": "Legacy goal construction moves goal objects in every audited configuration: 3T colors 3 15/64 placements (13 by the sweep, 3 by spawn overlap at reset), 3T colors 1 5/64, 1T orientation-only 5/64, get_set_goal 1T fullPose 4/64, get_set_goal 3T 12/64; extra: 3C cubes 13/64 random and 22/96 on the canonical replicate0_n96 set (median 6 cm). goalArmPark on 3T colors 3: 2/64 with <= 1.8 mm / 0.06 rad."
+ "headline": "Legacy goal construction moves goal objects in every audited configuration: 3T colors 3 15/64 placements (13 by the sweep, 3 by T-T spawn overlap at reset), 3T colors 1 5/64, 1T orientation-only 5/64, get_set_goal 1T fullPose 4/64, get_set_goal 3T 12/64; extra: 3C cubes 13/64 random and 22/96 on the canonical replicate0_n96 set (median 6 cm). Round 1 goalArmPark=True on 3T colors 3: 2/64 (<= 1.8 mm / 0.06 rad, hand contact). Round 2 goalArmPark='raised': 3T colors 3 1/64 (moved at reset by T-T spawn overlap, not by the arm), 3C cubes 0/64 random and 0/96 on replicate0_n96.",
+ "pandapush_limitation_note": {
+  "statement": "PandaPush (cubes) known limitation: in legacy goal construction (get_random_goal and get_set_goal) the two 'move arm back' steps can push goal cubes, so the SAMPLED / SET goal and the CAPTURED goal scene can differ: 13/64 placements on random goals and 22/96 on the canonical fixed set experiments/isaacgym_episode_sets/replicate0_n96.pkl (median displacement about 6 cm, max 16 cm). Scoring is consistent with what the policy sees: the wrapper's goal_pos (success test), goal image and DLP goal all come from the captured scene. Only the stored episode-set 'goal' arrays (recorded from env.goal_obs_dict = sampled) describe the pre-sweep state. Historical results are unchanged and remain valid as measured on the captured goals; they are not comparable to a protocol that uses the sampled goals.",
+  "opt_in_for_cubes": "goalArmPark='raised' (round 2) applies unchanged to the cube env (it only teleports the arm DOFs for the goal scene and replaces the move-back steps with zero-effort settling). Report-only check: 0/64 random and 0/96 replicate0_n96 goal cubes moved (results/goal_audit_cubes3_raised.npz, goal_audit_cubes3_setgoal_rep0_raised.npz). It changes the goal images (arm retracted and raised instead of at the post-sweep pose) and the EE goal-state row, so it would define a new cube benchmark configuration; the default stays legacy and no existing cube result is affected. goalArmPark=True (round 1) is not recommended (residual hand contact)."
+ }
 }

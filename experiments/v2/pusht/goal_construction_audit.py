@@ -9,7 +9,8 @@ motion during the arm sweep. Compared: sampled / set goal state (wrapper.goal_ob
 
   GPU: goal_construction_audit.py --config NAME [--seeds 9301,9302,9303,9304]  -> results/goal_audit_<NAME>.npz
   CPU: goal_construction_audit.py --summarize -> results/goal_construction_audit_other.json
-Configs: t3_c3, t3_c1, t1_legacy, t1_fp_setgoal, t3_c3_setgoal, cubes3, cubes3_setgoal_rep0, t3_c3_park
+Configs: t3_c3, t3_c1, t1_legacy, t1_fp_setgoal, t3_c3_setgoal, cubes3, cubes3_setgoal_rep0, t3_c3_park,
+         t3_c3_raised, cubes3_raised, cubes3_setgoal_rep0_raised (round 2)
 """
 import argparse, json, os, pickle, random, sys, types
 
@@ -36,6 +37,12 @@ CONFIGS = {
                    desc="EXTRA: 3C cubes (isaacgym_control canonical config), get_random_goal"),
     "cubes3_setgoal_rep0": dict(dir="env_config/generalization_num_cubes", env=dict(numObjects=3, episodeLength=100), path="episode_set",
                                 desc="EXTRA: 3C cubes get_set_goal on the canonical fixed set experiments/isaacgym_episode_sets/replicate0_n96.pkl"),
+    "t3_c3_raised": dict(dir="env_config/push_n_t", env=dict(numObjects=3, numColors=3, numGoalObjects=3, episodeLength=150, PushT=True, goalArmPark="raised"),
+                         path="random", desc="EXTRA round 2: opt-in goalArmPark='raised' on 3T colors 3 (report only)"),
+    "cubes3_raised": dict(dir="env_config/generalization_num_cubes", env=dict(numObjects=3, episodeLength=100, goalArmPark="raised"), path="random",
+                          desc="EXTRA round 2: opt-in goalArmPark='raised' on 3C cubes (report only)"),
+    "cubes3_setgoal_rep0_raised": dict(dir="env_config/generalization_num_cubes", env=dict(numObjects=3, episodeLength=100, goalArmPark="raised"),
+                                       path="episode_set", desc="EXTRA round 2: goalArmPark='raised' on the canonical replicate0_n96 goals (report only)"),
     "t3_c3_park": dict(dir="env_config/push_n_t", env=dict(numObjects=3, numColors=3, numGoalObjects=3, episodeLength=150, PushT=True, goalArmPark=True),
                        path="random", desc="EXTRA: opt-in goalArmPark=True on 3T colors 3 (report only)"),
 }
@@ -68,6 +75,16 @@ def run(name, seeds):
             snap["arm"] = False
         return orig_step(a)
     env.step = step
+    if hasattr(env, "goal_park_hold"):
+        orig_hold = env.goal_park_hold
+
+        def hold():
+            if snap.get("arm"):
+                env.gym.refresh_actor_root_state_tensor(env.sim)
+                snap["after_reset"] = np.stack([env._obj_state_dict[k].detach().cpu().numpy() for k in keys], 1).astype(np.float64)
+                snap["arm"] = False
+            return orig_hold()
+        env.goal_park_hold = hold
 
     def goal(set_states=None):
         snap["arm"] = True

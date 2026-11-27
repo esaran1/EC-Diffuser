@@ -132,7 +132,13 @@ class IsaacPandaPush(IsaacVecEnv):
         # OPT-IN goal-scene arm parking (experiments/v2/pusht/gates_goalfix.json). Default False: legacy goal construction.
         # On: during a goal reset the sampled goal objects are held off the table while the arm runs the legacy move-back
         # steps, then placed at their sampled states goalArmParkPlaceSubsteps physics substeps before the goal capture.
-        self.goal_arm_park = bool(self.cfg["env"].get("goalArmPark", False))
+        # Round 2 (gates_goalfix2.json): goalArmPark: 'raised' instead teleports the arm to the retracted, raised joint
+        # configuration goalArmParkQ for the goal scene (no move-back steps; see goal_park_hold). True = round-1 mode.
+        _gap = self.cfg["env"].get("goalArmPark", False)
+        self.goal_arm_park_mode = "raised" if _gap == "raised" else ("offtable" if _gap else None)
+        self.goal_arm_park = self.goal_arm_park_mode == "offtable"
+        self.goal_arm_park_q = [float(v) for v in self.cfg["env"].get("goalArmParkQ", [0.0, -1.6, 0.0, -2.5, 0.0, 0.9, 0.7854])]
+        self._goal_park_substep_hook = None   # optional read-only callback after every goal_park_hold substep (validation)
         self.goal_arm_park_place_substeps = int(self.cfg["env"].get("goalArmParkPlaceSubsteps", 3))
         self._goal_park_ids, self._goal_park_keys, self._goal_park_armed = None, [], False
 
@@ -718,6 +724,8 @@ class IsaacPandaPush(IsaacVecEnv):
 
         # Overwrite gripper init pos (no noise since these are always position controlled)
         pos[:, -2:] = self.franka_default_dof_pos[-2:]
+        if self.goal_arm_park_mode == "raised" and self.goal_reset:  # OPT-IN round 2: arm parked away from every T
+            pos[:, :7] = torch.tensor(self.goal_arm_park_q, dtype=pos.dtype, device=pos.device)
 
         # Reset the internal obs accordingly
         self._q[env_ids, :] = pos
@@ -772,6 +780,26 @@ class IsaacPandaPush(IsaacVecEnv):
             park[:, 6] = 1.0
             self._obj_state_dict[key][env_ids] = park
             self._goal_park_keys.append(key)
+
+    def goal_park_hold(self):
+        """OPT-IN goalArmPark='raised': after a goal reset, run 2 control periods of physics substeps with ZERO arm effort
+        (no OSC; the arm asset has gravity disabled, so the parked arm stays put) while the goal objects settle, then
+        render and observe. Returns obs_dict (the captured goal scene). Replaces the two legacy move-back steps."""
+        n = 2 * int(self.control_timestep / self.sim_timestep)
+        self._effort_control[:, :] = 0.0
+        self.gym.set_dof_actuation_force_tensor(self.sim, gymtorch.unwrap_tensor(self._effort_control))
+        for i in range(n):
+            self.gym.simulate(self.sim)
+            if self._goal_park_substep_hook is not None:
+                self._goal_park_substep_hook(i)
+        self.gym.fetch_results(self.sim, True)
+        self.gym.step_graphics(self.sim)
+        self.compute_observations()
+        self.obs_dict["obs"] = torch.clamp(self.obs_buf, -self.clip_obs, self.clip_obs).to(self.rl_device)
+        self.obs_dict["media"] = self.image_buf.to(self.rl_device)
+        if self.num_states > 0:
+            self.obs_dict["states"] = torch.clamp(self.states_buf, -self.clip_obs, self.clip_obs).to(self.rl_device)
+        return self.obs_dict
 
     def request_goal_park_placement(self):
         """OPT-IN goalArmPark: place the parked goal objects during the next step() (see step)."""
