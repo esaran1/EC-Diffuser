@@ -1,0 +1,2878 @@
+{
+ "preregistration": "experiments/v2/pusht/gates_expert_r2.json",
+ "runs": {
+  "r2_9870": {
+   "n": 128,
+   "T": 150,
+   "success_150": 0.859375,
+   "k150": 110,
+   "wilson95_150": [
+    0.7886,
+    0.9092
+   ],
+   "success_100": 0.859375,
+   "k100": 110,
+   "wilson95_100": [
+    0.7886,
+    0.9092
+   ],
+   "clamp_events": 0,
+   "gate_pass": true,
+   "final_pos_err": {
+    "median": 0.0070669751699686915,
+    "p90": 0.040582557435793115
+   },
+   "final_yaw_err": {
+    "median": 0.06945580161004461,
+    "p90": 0.18425275988341103
+   },
+   "exec_ratio_by_command": {
+    "near_T": [
+     {
+      "cmd_mm": [
+       2.0,
+       6.0
+      ],
+      "n": 152,
+      "exec_ratio_q10_q50_q90": [
+       0.368,
+       0.859,
+       1.346
+      ]
+     },
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 363,
+      "exec_ratio_q10_q50_q90": [
+       0.316,
+       0.756,
+       1.21
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 98,
+      "exec_ratio_q10_q50_q90": [
+       0.476,
+       0.808,
+       1.021
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 2393,
+      "exec_ratio_q10_q50_q90": [
+       0.728,
+       0.941,
+       1.035
+      ]
+     }
+    ],
+    "free": [
+     {
+      "cmd_mm": [
+       2.0,
+       6.0
+      ],
+      "n": 8,
+      "exec_ratio_q10_q50_q90": [
+       -1.126,
+       0.96,
+       1.815
+      ]
+     },
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 242,
+      "exec_ratio_q10_q50_q90": [
+       -0.142,
+       0.978,
+       1.11
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 892,
+      "exec_ratio_q10_q50_q90": [
+       0.432,
+       0.945,
+       1.039
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 2098,
+      "exec_ratio_q10_q50_q90": [
+       0.756,
+       0.967,
+       1.072
+      ]
+     },
+     {
+      "cmd_mm": [
+       50.0,
+       200.0
+      ],
+      "n": 1492,
+      "exec_ratio_q10_q50_q90": [
+       0.885,
+       1.001,
+       1.073
+      ]
+     }
+    ]
+   },
+   "ineffective_commands": {
+    "frac_of_steps": 0.0005208333333333333,
+    "near_T": 9,
+    "free": 1,
+    "steps_with_cmd_ge_2mm": 7738
+   },
+   "a_z_range": [
+    -0.2998676896095276,
+    0.05000000074505806
+   ],
+   "tilt_events_gt_0p1rad": 0,
+   "episodes_with_tilt": 0,
+   "off_table_events": 0,
+   "goal_settle_yaw_shift_max": 4.414369529470719e-06,
+   "contended_chunks": 0,
+   "config": {
+    "n": 128,
+    "seed": 9870,
+    "T": 150,
+    "envs": 16,
+    "success": "fullpose",
+    "keep": "all",
+    "dry_run": false,
+    "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+    "collector_sha256": "ff6bc82c06c8782c86c1dcee8c0ddb08e0c930486a8db64142719e538890028d",
+    "task_config": "pusht1T_fp150",
+    "goal_arm_park": "raised",
+    "expert": "r2",
+    "expert_r2_sha256": "2f4dd8e14ec719f014200c32d435b29d9b339c64ef4f41b81e088abe2bfaa31e",
+    "expert_r1_sha256": "da2ba6f96584c1328bfe6f2da5b63e3244ae15a5415686085db404904478a1e5",
+    "workers": 16
+   },
+   "phase_frac": {
+    "PUSH": 0.1549,
+    "TRANSIT": 0.1301,
+    "ESCAPE": 0.1057,
+    "DONE": 0.5356,
+    "BLOCKED": 0.0129,
+    "UNREACHABLE": 0.0608
+   },
+   "ee_z_near_T_q10_q50_q90": [
+    1.045,
+    1.045,
+    1.0477
+   ],
+   "ee_centre_over_T_steps_frac": 0.0,
+   "overshoot_push_steps": 10,
+   "first_success_step": {
+    "median": 31.0,
+    "p90": 47.20000000000002
+   },
+   "success_by_tertile": {
+    "req_xy": [
+     {
+      "tertile": 0,
+      "range": [
+       0.008,
+       0.141
+      ],
+      "success": 0.837,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       0.142,
+       0.264
+      ],
+      "success": 0.857,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       0.268,
+       0.433
+      ],
+      "success": 0.884,
+      "n": 43
+     }
+    ],
+    "req_yaw": [
+     {
+      "tertile": 0,
+      "range": [
+       0.054,
+       1.158
+      ],
+      "success": 0.93,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       1.232,
+       2.333
+      ],
+      "success": 0.905,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       2.357,
+       3.083
+      ],
+      "success": 0.744,
+      "n": 43
+     }
+    ]
+   },
+   "failure_mechanisms": {
+    "reachability": 16,
+    "contact_strategy": 2
+   },
+   "failures": [
+    {
+     "ep": 6,
+     "mech": "reachability",
+     "pos_err": 0.0486,
+     "yaw_err": 0.328,
+     "e": {
+      "0": 10.01,
+      "50": 2.43,
+      "100": 2.43,
+      "150": 2.43
+     },
+     "goal_xy": [
+      -0.099,
+      -0.076
+     ],
+     "last20_phases": {
+      "TRANSIT": 8,
+      "BLOCKED": 12
+     },
+     "stats": {
+      "blocked_backoffs": 48,
+      "cycle_bans": 3,
+      "esc_bans": 0,
+      "escalations": 3,
+      "ineffective_push": 3,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 21,
+     "mech": "reachability",
+     "pos_err": 0.0328,
+     "yaw_err": 0.066,
+     "e": {
+      "0": 10.09,
+      "50": 1.64,
+      "100": 1.64,
+      "150": 1.64
+     },
+     "goal_xy": [
+      -0.14,
+      -0.042
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 34,
+      "transit_stuck_bans": 0,
+      "unreachable": 116
+     }
+    },
+    {
+     "ep": 30,
+     "mech": "reachability",
+     "pos_err": 0.1684,
+     "yaw_err": 2.139,
+     "e": {
+      "0": 8.39,
+      "50": 8.42,
+      "100": 8.42,
+      "150": 8.42
+     },
+     "goal_xy": [
+      0.022,
+      -0.13
+     ],
+     "last20_phases": {
+      "TRANSIT": 2,
+      "ESCAPE": 18
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 7,
+      "esc_bans": 1,
+      "escalations": 3,
+      "ineffective_push": 5,
+      "plans": 150,
+      "transit_stuck_bans": 6,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 31,
+     "mech": "reachability",
+     "pos_err": 0.0302,
+     "yaw_err": 0.068,
+     "e": {
+      "0": 9.75,
+      "50": 1.68,
+      "100": 1.59,
+      "150": 1.51
+     },
+     "goal_xy": [
+      -0.144,
+      0.144
+     ],
+     "last20_phases": {
+      "TRANSIT": 8,
+      "ESCAPE": 12
+     },
+     "stats": {
+      "blocked_backoffs": 1,
+      "cycle_bans": 1,
+      "esc_bans": 1,
+      "escalations": 8,
+      "ineffective_push": 10,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 35,
+     "mech": "contact_strategy",
+     "pos_err": 0.0308,
+     "yaw_err": 0.374,
+     "e": {
+      "0": 15.29,
+      "50": 1.54,
+      "100": 1.54,
+      "150": 1.54
+     },
+     "goal_xy": [
+      -0.139,
+      -0.19
+     ],
+     "last20_phases": {
+      "PUSH": 6,
+      "TRANSIT": 7,
+      "ESCAPE": 7
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 1,
+      "esc_bans": 1,
+      "escalations": 3,
+      "ineffective_push": 5,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 41,
+     "mech": "reachability",
+     "pos_err": 0.2787,
+     "yaw_err": 0.507,
+     "e": {
+      "0": 13.77,
+      "50": 13.94,
+      "100": 13.94,
+      "150": 13.94
+     },
+     "goal_xy": [
+      0.129,
+      -0.177
+     ],
+     "last20_phases": {
+      "TRANSIT": 10,
+      "BLOCKED": 10
+     },
+     "stats": {
+      "blocked_backoffs": 69,
+      "cycle_bans": 6,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 44,
+     "mech": "reachability",
+     "pos_err": 0.0451,
+     "yaw_err": 0.103,
+     "e": {
+      "0": 12.37,
+      "50": 2.26,
+      "100": 2.26,
+      "150": 2.26
+     },
+     "goal_xy": [
+      -0.115,
+      -0.063
+     ],
+     "last20_phases": {
+      "TRANSIT": 9,
+      "ESCAPE": 11
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 10,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 54,
+     "mech": "reachability",
+     "pos_err": 0.0535,
+     "yaw_err": 0.314,
+     "e": {
+      "0": 18.05,
+      "50": 2.67,
+      "100": 2.67,
+      "150": 2.67
+     },
+     "goal_xy": [
+      -0.094,
+      0.166
+     ],
+     "last20_phases": {
+      "TRANSIT": 11,
+      "ESCAPE": 2,
+      "BLOCKED": 7
+     },
+     "stats": {
+      "blocked_backoffs": 36,
+      "cycle_bans": 6,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 57,
+     "mech": "contact_strategy",
+     "pos_err": 0.1214,
+     "yaw_err": 0.957,
+     "e": {
+      "0": 8.7,
+      "50": 6.07,
+      "100": 6.07,
+      "150": 6.07
+     },
+     "goal_xy": [
+      -0.084,
+      -0.076
+     ],
+     "last20_phases": {
+      "PUSH": 7,
+      "TRANSIT": 7,
+      "ESCAPE": 6
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 1,
+      "ineffective_push": 1,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 67,
+     "mech": "reachability",
+     "pos_err": 0.1409,
+     "yaw_err": 1.731,
+     "e": {
+      "0": 9.66,
+      "50": 7.11,
+      "100": 7.04,
+      "150": 7.04
+     },
+     "goal_xy": [
+      -0.044,
+      0.107
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 55,
+      "transit_stuck_bans": 0,
+      "unreachable": 95
+     }
+    },
+    {
+     "ep": 72,
+     "mech": "reachability",
+     "pos_err": 0.061,
+     "yaw_err": 0.15,
+     "e": {
+      "0": 9.13,
+      "50": 3.05,
+      "100": 3.05,
+      "150": 3.05
+     },
+     "goal_xy": [
+      -0.116,
+      0.132
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 29,
+      "transit_stuck_bans": 0,
+      "unreachable": 121
+     }
+    },
+    {
+     "ep": 85,
+     "mech": "reachability",
+     "pos_err": 0.2046,
+     "yaw_err": 0.438,
+     "e": {
+      "0": 12.38,
+      "50": 10.23,
+      "100": 10.23,
+      "150": 10.23
+     },
+     "goal_xy": [
+      -0.02,
+      -0.197
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 8,
+      "transit_stuck_bans": 0,
+      "unreachable": 142
+     }
+    },
+    {
+     "ep": 90,
+     "mech": "reachability",
+     "pos_err": 0.0438,
+     "yaw_err": 0.223,
+     "e": {
+      "0": 9.69,
+      "50": 2.19,
+      "100": 2.19,
+      "150": 2.19
+     },
+     "goal_xy": [
+      -0.139,
+      -0.192
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 2,
+      "ineffective_push": 2,
+      "plans": 17,
+      "transit_stuck_bans": 0,
+      "unreachable": 133
+     }
+    },
+    {
+     "ep": 92,
+     "mech": "reachability",
+     "pos_err": 0.0566,
+     "yaw_err": 1.875,
+     "e": {
+      "0": 9.32,
+      "50": 6.25,
+      "100": 6.25,
+      "150": 6.25
+     },
+     "goal_xy": [
+      -0.134,
+      0.066
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 1,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 18,
+      "transit_stuck_bans": 0,
+      "unreachable": 132
+     }
+    },
+    {
+     "ep": 103,
+     "mech": "reachability",
+     "pos_err": 0.0864,
+     "yaw_err": 1.014,
+     "e": {
+      "0": 9.19,
+      "50": 4.32,
+      "100": 4.32,
+      "150": 4.32
+     },
+     "goal_xy": [
+      -0.108,
+      -0.082
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 1,
+      "escalations": 5,
+      "ineffective_push": 7,
+      "plans": 44,
+      "transit_stuck_bans": 0,
+      "unreachable": 106
+     }
+    },
+    {
+     "ep": 110,
+     "mech": "reachability",
+     "pos_err": 0.0213,
+     "yaw_err": 0.022,
+     "e": {
+      "0": 1.0,
+      "50": 1.03,
+      "100": 1.05,
+      "150": 1.07
+     },
+     "goal_xy": [
+      -0.13,
+      0.073
+     ],
+     "last20_phases": {
+      "TRANSIT": 9,
+      "ESCAPE": 11
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 12,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 150,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 119,
+     "mech": "reachability",
+     "pos_err": 0.09,
+     "yaw_err": 0.798,
+     "e": {
+      "0": 17.89,
+      "50": 4.5,
+      "100": 4.5,
+      "150": 4.5
+     },
+     "goal_xy": [
+      0.111,
+      -0.164
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 1,
+      "escalations": 3,
+      "ineffective_push": 5,
+      "plans": 27,
+      "transit_stuck_bans": 0,
+      "unreachable": 123
+     }
+    },
+    {
+     "ep": 120,
+     "mech": "reachability",
+     "pos_err": 0.0392,
+     "yaw_err": 0.125,
+     "e": {
+      "0": 16.21,
+      "50": 1.96,
+      "100": 1.96,
+      "150": 1.96
+     },
+     "goal_xy": [
+      -0.141,
+      -0.148
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "blocked_backoffs": 0,
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "plans": 41,
+      "transit_stuck_bans": 0,
+      "unreachable": 109
+     }
+    }
+   ],
+   "r1_counters_total": {
+    "blocked_backoffs": 226,
+    "cycle_bans": 69,
+    "esc_bans": 13,
+    "escalations": 88,
+    "ineffective_push": 115,
+    "plans": 7749,
+    "transit_stuck_bans": 7,
+    "unreachable": 1168
+   },
+   "r1_counters_episodes_nonzero": {
+    "blocked_backoffs": 11,
+    "cycle_bans": 12,
+    "esc_bans": 12,
+    "escalations": 39,
+    "ineffective_push": 39,
+    "plans": 128,
+    "transit_stuck_bans": 2,
+    "unreachable": 10
+   },
+   "difficult": {
+    "base_side_goals": {
+     "n": 40,
+     "success": 0.675,
+     "wilson95": [
+      0.5202,
+      0.7992
+     ]
+    },
+    "other_goals": {
+     "n": 88,
+     "success": 0.9431818181818182
+    },
+    "start_x_lt_m0p10": {
+     "n": 32,
+     "success": 0.6875,
+     "wilson95": [
+      0.5143,
+      0.8205
+     ]
+    },
+    "expert_act_ms_mean": 16.387303570906322,
+    "wall_s_chunks": 534.5243122577667
+   }
+  },
+  "r1_9800": {
+   "n": 128,
+   "T": 150,
+   "success_150": 0.7578125,
+   "k150": 97,
+   "wilson95_150": [
+    0.6768,
+    0.8238
+   ],
+   "success_100": 0.75,
+   "k100": 96,
+   "wilson95_100": [
+    0.6684,
+    0.817
+   ],
+   "clamp_events": 0,
+   "gate_pass": false,
+   "final_pos_err": {
+    "median": 0.008885305804769986,
+    "p90": 0.11323098454190715
+   },
+   "final_yaw_err": {
+    "median": 0.06717910823330997,
+    "p90": 0.7753735321757483
+   },
+   "exec_ratio_by_command": {
+    "near_T": [
+     {
+      "cmd_mm": [
+       2.0,
+       6.0
+      ],
+      "n": 371,
+      "exec_ratio_q10_q50_q90": [
+       0.091,
+       0.682,
+       1.116
+      ]
+     },
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 209,
+      "exec_ratio_q10_q50_q90": [
+       0.264,
+       0.523,
+       0.952
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 181,
+      "exec_ratio_q10_q50_q90": [
+       -0.0,
+       0.678,
+       1.01
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 2055,
+      "exec_ratio_q10_q50_q90": [
+       0.769,
+       0.936,
+       1.037
+      ]
+     },
+     {
+      "cmd_mm": [
+       50.0,
+       200.0
+      ],
+      "n": 14,
+      "exec_ratio_q10_q50_q90": [
+       0.099,
+       0.37,
+       0.882
+      ]
+     }
+    ],
+    "free": [
+     {
+      "cmd_mm": [
+       2.0,
+       6.0
+      ],
+      "n": 4,
+      "exec_ratio_q10_q50_q90": [
+       -0.362,
+       -0.04,
+       0.463
+      ]
+     },
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 178,
+      "exec_ratio_q10_q50_q90": [
+       0.06,
+       0.9,
+       1.079
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 868,
+      "exec_ratio_q10_q50_q90": [
+       0.001,
+       0.965,
+       1.035
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 1826,
+      "exec_ratio_q10_q50_q90": [
+       0.784,
+       0.992,
+       1.065
+      ]
+     },
+     {
+      "cmd_mm": [
+       50.0,
+       200.0
+      ],
+      "n": 1503,
+      "exec_ratio_q10_q50_q90": [
+       0.897,
+       1.013,
+       1.072
+      ]
+     }
+    ]
+   },
+   "ineffective_commands": {
+    "frac_of_steps": 0.010729166666666666,
+    "near_T": 69,
+    "free": 137,
+    "steps_with_cmd_ge_2mm": 7209
+   },
+   "a_z_range": [
+    -0.1665133386850357,
+    0.05000000074505806
+   ],
+   "tilt_events_gt_0p1rad": 0,
+   "episodes_with_tilt": 0,
+   "off_table_events": 0,
+   "goal_settle_yaw_shift_max": 3.6055463787931785e-06,
+   "contended_chunks": 0,
+   "config": {
+    "n": 128,
+    "seed": 9800,
+    "T": 150,
+    "envs": 16,
+    "success": "fullpose",
+    "keep": "all",
+    "dry_run": false,
+    "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+    "collector_sha256": "58e3cc807b26592d04556d8ad879cef1cd6e21a010e6e8c82edf0b8ce926aa0d",
+    "task_config": "pusht1T_fp150",
+    "goal_arm_park": "raised",
+    "expert": "r1",
+    "expert_r1_sha256": "da2ba6f96584c1328bfe6f2da5b63e3244ae15a5415686085db404904478a1e5",
+    "workers": 16
+   },
+   "phase_frac": {
+    "PUSH": 0.1425,
+    "TRANSIT": 0.1227,
+    "ESCAPE": 0.095,
+    "DONE": 0.5029,
+    "BLOCKED": 0.108,
+    "UNREACHABLE": 0.029
+   },
+   "ee_z_near_T_q10_q50_q90": [
+    1.045,
+    1.045,
+    1.0477
+   ],
+   "ee_centre_over_T_steps_frac": 0.0,
+   "overshoot_push_steps": 23,
+   "first_success_step": {
+    "median": 28.0,
+    "p90": 48.400000000000006
+   },
+   "success_by_tertile": {
+    "req_xy": [
+     {
+      "tertile": 0,
+      "range": [
+       0.012,
+       0.183
+      ],
+      "success": 0.814,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       0.183,
+       0.269
+      ],
+      "success": 0.69,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       0.272,
+       0.423
+      ],
+      "success": 0.767,
+      "n": 43
+     }
+    ],
+    "req_yaw": [
+     {
+      "tertile": 0,
+      "range": [
+       0.026,
+       1.037
+      ],
+      "success": 0.791,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       1.045,
+       2.067
+      ],
+      "success": 0.857,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       2.077,
+       3.14
+      ],
+      "success": 0.628,
+      "n": 43
+     }
+    ]
+   },
+   "failure_mechanisms": {
+    "contact_strategy": 15,
+    "reachability": 16
+   },
+   "failures": [
+    {
+     "ep": 1,
+     "mech": "contact_strategy",
+     "pos_err": 0.0281,
+     "yaw_err": 0.677,
+     "e": {
+      "0": 10.69,
+      "50": 2.32,
+      "100": 2.26,
+      "150": 2.26
+     },
+     "goal_xy": [
+      -0.143,
+      -0.062
+     ],
+     "last20_phases": {
+      "PUSH": 6,
+      "TRANSIT": 9,
+      "ESCAPE": 5
+     },
+     "stats": {
+      "cycle_bans": 1,
+      "esc_bans": 1,
+      "escalations": 15,
+      "ineffective_push": 17,
+      "transit_stuck_bans": 0,
+      "unreachable": 1
+     }
+    },
+    {
+     "ep": 6,
+     "mech": "contact_strategy",
+     "pos_err": 0.0337,
+     "yaw_err": 0.988,
+     "e": {
+      "0": 8.92,
+      "50": 3.35,
+      "100": 3.29,
+      "150": 3.29
+     },
+     "goal_xy": [
+      -0.146,
+      -0.169
+     ],
+     "last20_phases": {
+      "PUSH": 7,
+      "TRANSIT": 7,
+      "ESCAPE": 6
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 9,
+     "mech": "reachability",
+     "pos_err": 0.0325,
+     "yaw_err": 0.305,
+     "e": {
+      "0": 21.05,
+      "50": 2.69,
+      "100": 1.63,
+      "150": 1.63
+     },
+     "goal_xy": [
+      -0.122,
+      0.183
+     ],
+     "last20_phases": {
+      "BLOCKED": 17,
+      "UNREACHABLE": 3
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 2,
+      "ineffective_push": 2,
+      "transit_stuck_bans": 0,
+      "unreachable": 13
+     }
+    },
+    {
+     "ep": 10,
+     "mech": "reachability",
+     "pos_err": 0.0203,
+     "yaw_err": 0.932,
+     "e": {
+      "0": 15.61,
+      "50": 3.11,
+      "100": 3.11,
+      "150": 3.11
+     },
+     "goal_xy": [
+      -0.122,
+      0.137
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 1,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 18,
+     "mech": "reachability",
+     "pos_err": 0.041,
+     "yaw_err": 1.375,
+     "e": {
+      "0": 8.66,
+      "50": 4.58,
+      "100": 4.58,
+      "150": 4.58
+     },
+     "goal_xy": [
+      -0.122,
+      0.102
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 1,
+      "esc_bans": 0,
+      "escalations": 1,
+      "ineffective_push": 1,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 20,
+     "mech": "contact_strategy",
+     "pos_err": 0.1331,
+     "yaw_err": 0.657,
+     "e": {
+      "0": 7.8,
+      "50": 6.65,
+      "100": 6.65,
+      "150": 6.65
+     },
+     "goal_xy": [
+      0.026,
+      0.161
+     ],
+     "last20_phases": {
+      "ESCAPE": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 2,
+      "ineffective_push": 2,
+      "transit_stuck_bans": 42,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 31,
+     "mech": "reachability",
+     "pos_err": 0.0094,
+     "yaw_err": 0.889,
+     "e": {
+      "0": 12.16,
+      "50": 2.96,
+      "100": 2.96,
+      "150": 2.96
+     },
+     "goal_xy": [
+      -0.141,
+      0.034
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 1,
+      "ineffective_push": 1,
+      "transit_stuck_bans": 0,
+      "unreachable": 113
+     }
+    },
+    {
+     "ep": 32,
+     "mech": "reachability",
+     "pos_err": 0.1826,
+     "yaw_err": 0.139,
+     "e": {
+      "0": 12.66,
+      "50": 9.13,
+      "100": 9.13,
+      "150": 9.13
+     },
+     "goal_xy": [
+      -0.115,
+      0.103
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 39,
+     "mech": "contact_strategy",
+     "pos_err": 0.0955,
+     "yaw_err": 0.083,
+     "e": {
+      "0": 9.01,
+      "50": 4.8,
+      "100": 4.8,
+      "150": 4.77
+     },
+     "goal_xy": [
+      -0.02,
+      -0.167
+     ],
+     "last20_phases": {
+      "PUSH": 1,
+      "TRANSIT": 6,
+      "ESCAPE": 3,
+      "BLOCKED": 10
+     },
+     "stats": {
+      "cycle_bans": 5,
+      "esc_bans": 0,
+      "escalations": 3,
+      "ineffective_push": 4,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 50,
+     "mech": "contact_strategy",
+     "pos_err": 0.3278,
+     "yaw_err": 0.102,
+     "e": {
+      "0": 16.39,
+      "50": 16.39,
+      "100": 16.39,
+      "150": 16.39
+     },
+     "goal_xy": [
+      0.059,
+      0.103
+     ],
+     "last20_phases": {
+      "TRANSIT": 7,
+      "ESCAPE": 6,
+      "BLOCKED": 7
+     },
+     "stats": {
+      "cycle_bans": 8,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 57,
+     "mech": "contact_strategy",
+     "pos_err": 0.0677,
+     "yaw_err": 0.478,
+     "e": {
+      "0": 9.49,
+      "50": 3.49,
+      "100": 3.44,
+      "150": 3.39
+     },
+     "goal_xy": [
+      0.149,
+      0.115
+     ],
+     "last20_phases": {
+      "PUSH": 7,
+      "TRANSIT": 6,
+      "ESCAPE": 7
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 59,
+     "mech": "contact_strategy",
+     "pos_err": 0.2991,
+     "yaw_err": 2.743,
+     "e": {
+      "0": 17.31,
+      "50": 14.96,
+      "100": 14.96,
+      "150": 14.96
+     },
+     "goal_xy": [
+      -0.071,
+      0.167
+     ],
+     "last20_phases": {
+      "PUSH": 7,
+      "TRANSIT": 7,
+      "ESCAPE": 6
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 61,
+     "mech": "contact_strategy",
+     "pos_err": 0.0799,
+     "yaw_err": 0.505,
+     "e": {
+      "0": 9.41,
+      "50": 4.0,
+      "100": 4.0,
+      "150": 4.0
+     },
+     "goal_xy": [
+      -0.02,
+      0.111
+     ],
+     "last20_phases": {
+      "TRANSIT": 5,
+      "ESCAPE": 15
+     },
+     "stats": {
+      "cycle_bans": 9,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 62,
+     "mech": "reachability",
+     "pos_err": 0.1253,
+     "yaw_err": 2.421,
+     "e": {
+      "0": 17.11,
+      "50": 8.07,
+      "100": 8.07,
+      "150": 8.07
+     },
+     "goal_xy": [
+      0.133,
+      0.2
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 135
+     }
+    },
+    {
+     "ep": 66,
+     "mech": "reachability",
+     "pos_err": 0.2058,
+     "yaw_err": 3.139,
+     "e": {
+      "0": 10.43,
+      "50": 10.46,
+      "100": 10.46,
+      "150": 10.46
+     },
+     "goal_xy": [
+      0.084,
+      -0.151
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 70,
+     "mech": "contact_strategy",
+     "pos_err": 0.0345,
+     "yaw_err": 2.503,
+     "e": {
+      "0": 10.05,
+      "50": 8.34,
+      "100": 8.34,
+      "150": 8.34
+     },
+     "goal_xy": [
+      0.143,
+      0.042
+     ],
+     "last20_phases": {
+      "PUSH": 10,
+      "TRANSIT": 4,
+      "ESCAPE": 6
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 71,
+     "mech": "reachability",
+     "pos_err": 0.0251,
+     "yaw_err": 0.405,
+     "e": {
+      "0": 14.5,
+      "50": 1.35,
+      "100": 1.35,
+      "150": 1.35
+     },
+     "goal_xy": [
+      -0.147,
+      -0.006
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 75,
+     "mech": "contact_strategy",
+     "pos_err": 0.0237,
+     "yaw_err": 0.072,
+     "e": {
+      "0": 11.55,
+      "50": 1.19,
+      "100": 1.19,
+      "150": 1.19
+     },
+     "goal_xy": [
+      0.141,
+      0.057
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 76,
+     "mech": "reachability",
+     "pos_err": 0.115,
+     "yaw_err": 0.666,
+     "e": {
+      "0": 5.75,
+      "50": 5.75,
+      "100": 5.75,
+      "150": 5.75
+     },
+     "goal_xy": [
+      -0.024,
+      0.159
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 90,
+     "mech": "reachability",
+     "pos_err": 0.0447,
+     "yaw_err": 0.463,
+     "e": {
+      "0": 12.34,
+      "50": 2.24,
+      "100": 2.24,
+      "150": 2.24
+     },
+     "goal_xy": [
+      -0.124,
+      0.046
+     ],
+     "last20_phases": {
+      "TRANSIT": 15,
+      "UNREACHABLE": 5
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 30,
+      "unreachable": 29
+     }
+    },
+    {
+     "ep": 93,
+     "mech": "reachability",
+     "pos_err": 0.0108,
+     "yaw_err": 0.466,
+     "e": {
+      "0": 16.01,
+      "50": 1.55,
+      "100": 1.55,
+      "150": 1.55
+     },
+     "goal_xy": [
+      -0.089,
+      0.158
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 1,
+      "ineffective_push": 1,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 94,
+     "mech": "reachability",
+     "pos_err": 0.0715,
+     "yaw_err": 0.71,
+     "e": {
+      "0": 6.67,
+      "50": 3.57,
+      "100": 3.57,
+      "150": 3.57
+     },
+     "goal_xy": [
+      -0.058,
+      0.106
+     ],
+     "last20_phases": {
+      "TRANSIT": 5,
+      "ESCAPE": 9,
+      "BLOCKED": 6
+     },
+     "stats": {
+      "cycle_bans": 7,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 95,
+     "mech": "reachability",
+     "pos_err": 0.1037,
+     "yaw_err": 1.388,
+     "e": {
+      "0": 17.0,
+      "50": 5.19,
+      "100": 5.19,
+      "150": 5.19
+     },
+     "goal_xy": [
+      -0.109,
+      0.095
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 4,
+      "ineffective_push": 4,
+      "transit_stuck_bans": 0,
+      "unreachable": 105
+     }
+    },
+    {
+     "ep": 98,
+     "mech": "reachability",
+     "pos_err": 0.1126,
+     "yaw_err": 0.727,
+     "e": {
+      "0": 10.09,
+      "50": 5.36,
+      "100": 5.63,
+      "150": 5.63
+     },
+     "goal_xy": [
+      -0.057,
+      0.152
+     ],
+     "last20_phases": {
+      "UNREACHABLE": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 2,
+      "ineffective_push": 2,
+      "transit_stuck_bans": 0,
+      "unreachable": 66
+     }
+    },
+    {
+     "ep": 100,
+     "mech": "reachability",
+     "pos_err": 0.1147,
+     "yaw_err": 1.66,
+     "e": {
+      "0": 12.31,
+      "50": 5.73,
+      "100": 5.73,
+      "150": 5.73
+     },
+     "goal_xy": [
+      -0.111,
+      -0.15
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 103,
+     "mech": "contact_strategy",
+     "pos_err": 0.2608,
+     "yaw_err": 0.019,
+     "e": {
+      "0": 13.45,
+      "50": 13.04,
+      "100": 13.04,
+      "150": 13.04
+     },
+     "goal_xy": [
+      0.146,
+      -0.081
+     ],
+     "last20_phases": {
+      "TRANSIT": 7,
+      "ESCAPE": 7,
+      "BLOCKED": 6
+     },
+     "stats": {
+      "cycle_bans": 8,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 104,
+     "mech": "contact_strategy",
+     "pos_err": 0.1719,
+     "yaw_err": 0.24,
+     "e": {
+      "0": 11.03,
+      "50": 8.6,
+      "100": 8.6,
+      "150": 8.6
+     },
+     "goal_xy": [
+      -0.103,
+      0.13
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 112,
+     "mech": "reachability",
+     "pos_err": 0.228,
+     "yaw_err": 1.055,
+     "e": {
+      "0": 12.13,
+      "50": 11.4,
+      "100": 11.4,
+      "150": 11.4
+     },
+     "goal_xy": [
+      -0.03,
+      0.175
+     ],
+     "last20_phases": {
+      "BLOCKED": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 116,
+     "mech": "contact_strategy",
+     "pos_err": 0.0183,
+     "yaw_err": 1.399,
+     "e": {
+      "0": 9.86,
+      "50": 4.66,
+      "100": 4.66,
+      "150": 4.66
+     },
+     "goal_xy": [
+      -0.148,
+      -0.104
+     ],
+     "last20_phases": {
+      "TRANSIT": 5,
+      "ESCAPE": 10,
+      "BLOCKED": 5
+     },
+     "stats": {
+      "cycle_bans": 7,
+      "esc_bans": 0,
+      "escalations": 1,
+      "ineffective_push": 1,
+      "transit_stuck_bans": 2,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 119,
+     "mech": "contact_strategy",
+     "pos_err": 0.3442,
+     "yaw_err": 0.471,
+     "e": {
+      "0": 17.21,
+      "50": 17.21,
+      "100": 17.21,
+      "150": 17.21
+     },
+     "goal_xy": [
+      0.086,
+      -0.155
+     ],
+     "last20_phases": {
+      "TRANSIT": 7,
+      "ESCAPE": 7,
+      "BLOCKED": 6
+     },
+     "stats": {
+      "cycle_bans": 8,
+      "esc_bans": 0,
+      "escalations": 0,
+      "ineffective_push": 0,
+      "transit_stuck_bans": 0,
+      "unreachable": 0
+     }
+    },
+    {
+     "ep": 124,
+     "mech": "contact_strategy",
+     "pos_err": 0.1641,
+     "yaw_err": 1.715,
+     "e": {
+      "0": 18.62,
+      "50": 8.21,
+      "100": 8.21,
+      "150": 8.21
+     },
+     "goal_xy": [
+      -0.134,
+      -0.16
+     ],
+     "last20_phases": {
+      "TRANSIT": 20
+     },
+     "stats": {
+      "cycle_bans": 0,
+      "esc_bans": 0,
+      "escalations": 6,
+      "ineffective_push": 6,
+      "transit_stuck_bans": 32,
+      "unreachable": 0
+     }
+    }
+   ],
+   "r1_counters_total": {
+    "cycle_bans": 56,
+    "esc_bans": 2,
+    "escalations": 121,
+    "ineffective_push": 127,
+    "transit_stuck_bans": 107,
+    "unreachable": 557
+   },
+   "r1_counters_episodes_nonzero": {
+    "cycle_bans": 11,
+    "esc_bans": 2,
+    "escalations": 63,
+    "ineffective_push": 63,
+    "transit_stuck_bans": 5,
+    "unreachable": 8
+   },
+   "difficult": {
+    "base_side_goals": {
+     "n": 38,
+     "success": 0.6052631578947368,
+     "wilson95": [
+      0.4472,
+      0.744
+     ]
+    },
+    "other_goals": {
+     "n": 90,
+     "success": 0.8222222222222222
+    },
+    "start_x_lt_m0p10": {
+     "n": 25,
+     "success": 0.44,
+     "wilson95": [
+      0.2667,
+      0.6293
+     ]
+    },
+    "expert_act_ms_mean": 11.338568416734537,
+    "wall_s_chunks": 432.1752755641937
+   }
+  },
+  "original_9700": {
+   "n": 128,
+   "T": 150,
+   "success_150": 0.7890625,
+   "k150": 101,
+   "wilson95_150": [
+    0.7105,
+    0.8508
+   ],
+   "success_100": 0.765625,
+   "k100": 98,
+   "wilson95_100": [
+    0.6852,
+    0.8306
+   ],
+   "clamp_events": 0,
+   "gate_pass": false,
+   "final_pos_err": {
+    "median": 0.009181417246976424,
+    "p90": 0.03216543284147082
+   },
+   "final_yaw_err": {
+    "median": 0.08633748997032198,
+    "p90": 0.3655997703080117
+   },
+   "exec_ratio_by_command": {
+    "near_T": [
+     {
+      "cmd_mm": [
+       2.0,
+       6.0
+      ],
+      "n": 4224,
+      "exec_ratio_q10_q50_q90": [
+       -0.001,
+       0.0,
+       0.945
+      ]
+     },
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 247,
+      "exec_ratio_q10_q50_q90": [
+       -0.0,
+       0.476,
+       1.019
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 178,
+      "exec_ratio_q10_q50_q90": [
+       0.656,
+       0.939,
+       1.01
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 2646,
+      "exec_ratio_q10_q50_q90": [
+       0.81,
+       0.959,
+       1.05
+      ]
+     }
+    ],
+    "free": [
+     {
+      "cmd_mm": [
+       6.0,
+       15.0
+      ],
+      "n": 119,
+      "exec_ratio_q10_q50_q90": [
+       -0.186,
+       -0.183,
+       1.11
+      ]
+     },
+     {
+      "cmd_mm": [
+       15.0,
+       25.0
+      ],
+      "n": 520,
+      "exec_ratio_q10_q50_q90": [
+       0.125,
+       0.942,
+       1.275
+      ]
+     },
+     {
+      "cmd_mm": [
+       25.0,
+       50.0
+      ],
+      "n": 1712,
+      "exec_ratio_q10_q50_q90": [
+       0.612,
+       0.992,
+       1.072
+      ]
+     },
+     {
+      "cmd_mm": [
+       50.0,
+       200.0
+      ],
+      "n": 1933,
+      "exec_ratio_q10_q50_q90": [
+       0.698,
+       0.987,
+       1.066
+      ]
+     }
+    ]
+   },
+   "ineffective_commands": {
+    "frac_of_steps": 0.16942708333333334,
+    "near_T": 3252,
+    "free": 1,
+    "steps_with_cmd_ge_2mm": 11579
+   },
+   "a_z_range": [
+    0.0,
+    0.0
+   ],
+   "tilt_events_gt_0p1rad": 21,
+   "episodes_with_tilt": 11,
+   "off_table_events": 0,
+   "goal_settle_yaw_shift_max": 5.000534882615426e-06,
+   "contended_chunks": 0,
+   "config": {
+    "n": 128,
+    "seed": 9700,
+    "T": 150,
+    "envs": 16,
+    "success": "fullpose",
+    "keep": "all",
+    "dry_run": false,
+    "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+    "collector_sha256": "98a414a3dc9592b4fe75a7f69775055fafcac0f3ebf50547707b05e2ff32d37d",
+    "task_config": "pusht1T_fp150",
+    "goal_arm_park": "raised"
+   },
+   "phase_frac": {
+    "PUSH": 0.3627,
+    "TRANSIT": 0.1256,
+    "ESCAPE": 0.1147,
+    "DONE": 0.396,
+    "BLOCKED": 0.001
+   },
+   "ee_z_near_T_q10_q50_q90": [
+    1.0501,
+    1.0596,
+    1.0649
+   ],
+   "ee_centre_over_T_steps_frac": 0.05223958333333333,
+   "overshoot_push_steps": 1,
+   "first_success_step": {
+    "median": 31.0,
+    "p90": 63.30000000000004
+   },
+   "success_by_tertile": {
+    "req_xy": [
+     {
+      "tertile": 0,
+      "range": [
+       0.042,
+       0.18
+      ],
+      "success": 0.884,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       0.181,
+       0.276
+      ],
+      "success": 0.81,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       0.279,
+       0.463
+      ],
+      "success": 0.674,
+      "n": 43
+     }
+    ],
+    "req_yaw": [
+     {
+      "tertile": 0,
+      "range": [
+       0.001,
+       1.058
+      ],
+      "success": 0.814,
+      "n": 43
+     },
+     {
+      "tertile": 1,
+      "range": [
+       1.065,
+       2.28
+      ],
+      "success": 0.762,
+      "n": 42
+     },
+     {
+      "tertile": 2,
+      "range": [
+       2.29,
+       3.129
+      ],
+      "success": 0.791,
+      "n": 43
+     }
+    ]
+   },
+   "failure_mechanisms": {
+    "control": 15,
+    "reachability": 5,
+    "contact_strategy": 3,
+    "tilt_or_offtable": 4
+   },
+   "failures": [
+    {
+     "ep": 0,
+     "mech": "control",
+     "pos_err": 0.0111,
+     "yaw_err": 0.319,
+     "e": {
+      "0": 6.22,
+      "50": 1.07,
+      "100": 1.06,
+      "150": 1.06
+     },
+     "goal_xy": [
+      0.113,
+      0.123
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 1,
+     "mech": "reachability",
+     "pos_err": 0.1171,
+     "yaw_err": 0.879,
+     "e": {
+      "0": 16.69,
+      "50": 5.86,
+      "100": 5.86,
+      "150": 5.86
+     },
+     "goal_xy": [
+      -0.133,
+      -0.078
+     ],
+     "last20_phases": {
+      "TRANSIT": 3,
+      "ESCAPE": 17
+     }
+    },
+    {
+     "ep": 11,
+     "mech": "contact_strategy",
+     "pos_err": 0.2006,
+     "yaw_err": 0.522,
+     "e": {
+      "0": 13.79,
+      "50": 10.48,
+      "100": 10.61,
+      "150": 10.03
+     },
+     "goal_xy": [
+      0.022,
+      -0.134
+     ],
+     "last20_phases": {
+      "PUSH": 5,
+      "TRANSIT": 7,
+      "ESCAPE": 8
+     }
+    },
+    {
+     "ep": 13,
+     "mech": "tilt_or_offtable",
+     "pos_err": 0.0068,
+     "yaw_err": 0.35,
+     "e": {
+      "0": 17.92,
+      "50": 3.08,
+      "100": 1.17,
+      "150": 1.17
+     },
+     "goal_xy": [
+      0.087,
+      -0.085
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 20,
+     "mech": "control",
+     "pos_err": 0.0273,
+     "yaw_err": 0.206,
+     "e": {
+      "0": 12.46,
+      "50": 1.36,
+      "100": 1.36,
+      "150": 1.36
+     },
+     "goal_xy": [
+      -0.119,
+      0.19
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 24,
+     "mech": "reachability",
+     "pos_err": 0.0039,
+     "yaw_err": 0.448,
+     "e": {
+      "0": 23.15,
+      "50": 8.85,
+      "100": 2.22,
+      "150": 1.49
+     },
+     "goal_xy": [
+      -0.148,
+      0.197
+     ],
+     "last20_phases": {
+      "TRANSIT": 5,
+      "ESCAPE": 15
+     }
+    },
+    {
+     "ep": 30,
+     "mech": "control",
+     "pos_err": 0.014,
+     "yaw_err": 0.304,
+     "e": {
+      "0": 13.64,
+      "50": 1.16,
+      "100": 1.09,
+      "150": 1.01
+     },
+     "goal_xy": [
+      0.091,
+      0.086
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 38,
+     "mech": "contact_strategy",
+     "pos_err": 0.1541,
+     "yaw_err": 2.049,
+     "e": {
+      "0": 16.52,
+      "50": 8.24,
+      "100": 7.91,
+      "150": 7.71
+     },
+     "goal_xy": [
+      -0.118,
+      -0.05
+     ],
+     "last20_phases": {
+      "TRANSIT": 2,
+      "ESCAPE": 18
+     }
+    },
+    {
+     "ep": 41,
+     "mech": "reachability",
+     "pos_err": 0.0539,
+     "yaw_err": 0.071,
+     "e": {
+      "0": 6.15,
+      "50": 2.69,
+      "100": 2.69,
+      "150": 2.69
+     },
+     "goal_xy": [
+      -0.106,
+      -0.145
+     ],
+     "last20_phases": {
+      "PUSH": 2,
+      "TRANSIT": 7,
+      "ESCAPE": 11
+     }
+    },
+    {
+     "ep": 47,
+     "mech": "reachability",
+     "pos_err": 0.2481,
+     "yaw_err": 1.869,
+     "e": {
+      "0": 12.4,
+      "50": 12.4,
+      "100": 12.4,
+      "150": 12.4
+     },
+     "goal_xy": [
+      0.092,
+      -0.08
+     ],
+     "last20_phases": {
+      "PUSH": 2,
+      "TRANSIT": 8,
+      "ESCAPE": 10
+     }
+    },
+    {
+     "ep": 48,
+     "mech": "control",
+     "pos_err": 0.0215,
+     "yaw_err": 0.244,
+     "e": {
+      "0": 17.26,
+      "50": 0.84,
+      "100": 1.04,
+      "150": 1.07
+     },
+     "goal_xy": [
+      -0.129,
+      0.118
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 51,
+     "mech": "control",
+     "pos_err": 0.0186,
+     "yaw_err": 0.301,
+     "e": {
+      "0": 11.94,
+      "50": 1.0,
+      "100": 1.0,
+      "150": 1.0
+     },
+     "goal_xy": [
+      0.12,
+      0.198
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 54,
+     "mech": "contact_strategy",
+     "pos_err": 0.2143,
+     "yaw_err": 2.599,
+     "e": {
+      "0": 10.71,
+      "50": 10.71,
+      "100": 10.71,
+      "150": 10.71
+     },
+     "goal_xy": [
+      0.05,
+      0.127
+     ],
+     "last20_phases": {
+      "PUSH": 5,
+      "TRANSIT": 5,
+      "ESCAPE": 10
+     }
+    },
+    {
+     "ep": 59,
+     "mech": "tilt_or_offtable",
+     "pos_err": 0.0798,
+     "yaw_err": 0.527,
+     "e": {
+      "0": 14.4,
+      "50": 3.99,
+      "100": 3.99,
+      "150": 3.99
+     },
+     "goal_xy": [
+      0.079,
+      0.145
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 60,
+     "mech": "tilt_or_offtable",
+     "pos_err": 0.0661,
+     "yaw_err": 0.559,
+     "e": {
+      "0": 19.34,
+      "50": 14.14,
+      "100": 3.31,
+      "150": 3.31
+     },
+     "goal_xy": [
+      -0.139,
+      0.117
+     ],
+     "last20_phases": {
+      "TRANSIT": 10,
+      "ESCAPE": 10
+     }
+    },
+    {
+     "ep": 68,
+     "mech": "control",
+     "pos_err": 0.0289,
+     "yaw_err": 0.338,
+     "e": {
+      "0": 9.1,
+      "50": 1.44,
+      "100": 1.44,
+      "150": 1.44
+     },
+     "goal_xy": [
+      -0.07,
+      -0.182
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 69,
+     "mech": "control",
+     "pos_err": 0.0335,
+     "yaw_err": 0.195,
+     "e": {
+      "0": 16.05,
+      "50": 1.68,
+      "100": 1.68,
+      "150": 1.68
+     },
+     "goal_xy": [
+      -0.119,
+      -0.149
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 71,
+     "mech": "tilt_or_offtable",
+     "pos_err": 0.1636,
+     "yaw_err": 0.059,
+     "e": {
+      "0": 16.76,
+      "50": 12.6,
+      "100": 8.18,
+      "150": 8.18
+     },
+     "goal_xy": [
+      0.004,
+      0.176
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 76,
+     "mech": "control",
+     "pos_err": 0.0617,
+     "yaw_err": 0.506,
+     "e": {
+      "0": 14.26,
+      "50": 3.08,
+      "100": 3.08,
+      "150": 3.08
+     },
+     "goal_xy": [
+      0.083,
+      -0.149
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 77,
+     "mech": "control",
+     "pos_err": 0.0148,
+     "yaw_err": 0.451,
+     "e": {
+      "0": 6.71,
+      "50": 1.5,
+      "100": 1.5,
+      "150": 1.5
+     },
+     "goal_xy": [
+      0.1,
+      0.09
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 78,
+     "mech": "control",
+     "pos_err": 0.0218,
+     "yaw_err": 0.279,
+     "e": {
+      "0": 11.73,
+      "50": 1.09,
+      "100": 1.09,
+      "150": 1.09
+     },
+     "goal_xy": [
+      -0.063,
+      -0.122
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 82,
+     "mech": "control",
+     "pos_err": 0.0138,
+     "yaw_err": 0.402,
+     "e": {
+      "0": 17.32,
+      "50": 2.17,
+      "100": 1.34,
+      "150": 1.34
+     },
+     "goal_xy": [
+      -0.147,
+      0.149
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 93,
+     "mech": "control",
+     "pos_err": 0.0223,
+     "yaw_err": 0.265,
+     "e": {
+      "0": 6.07,
+      "50": 1.12,
+      "100": 1.12,
+      "150": 1.12
+     },
+     "goal_xy": [
+      0.092,
+      -0.102
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 99,
+     "mech": "control",
+     "pos_err": 0.0223,
+     "yaw_err": 0.247,
+     "e": {
+      "0": 15.0,
+      "50": 1.12,
+      "100": 1.12,
+      "150": 1.12
+     },
+     "goal_xy": [
+      0.1,
+      -0.058
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 105,
+     "mech": "control",
+     "pos_err": 0.0316,
+     "yaw_err": 0.613,
+     "e": {
+      "0": 15.41,
+      "50": 6.58,
+      "100": 2.04,
+      "150": 2.04
+     },
+     "goal_xy": [
+      -0.149,
+      0.029
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    },
+    {
+     "ep": 107,
+     "mech": "reachability",
+     "pos_err": 0.1694,
+     "yaw_err": 2.411,
+     "e": {
+      "0": 17.84,
+      "50": 8.47,
+      "100": 8.47,
+      "150": 8.47
+     },
+     "goal_xy": [
+      -0.087,
+      -0.155
+     ],
+     "last20_phases": {
+      "TRANSIT": 20
+     }
+    },
+    {
+     "ep": 113,
+     "mech": "control",
+     "pos_err": 0.0385,
+     "yaw_err": 0.278,
+     "e": {
+      "0": 8.46,
+      "50": 1.81,
+      "100": 1.92,
+      "150": 1.92
+     },
+     "goal_xy": [
+      -0.036,
+      0.12
+     ],
+     "last20_phases": {
+      "PUSH": 20
+     }
+    }
+   ],
+   "difficult": {
+    "base_side_goals": {
+     "n": 36,
+     "success": 0.6944444444444444,
+     "wilson95": [
+      0.5314,
+      0.82
+     ]
+    },
+    "other_goals": {
+     "n": 92,
+     "success": 0.8260869565217391
+    },
+    "start_x_lt_m0p10": {
+     "n": 30,
+     "success": 0.7666666666666667,
+     "wilson95": [
+      0.5907,
+      0.8821
+     ]
+    },
+    "expert_act_ms_mean": 28.73199476550023,
+    "wall_s_chunks": 753.1214444637299
+   }
+  }
+ },
+ "gate": {
+  "rule": ">= 0.80 full-pose success at step 150 and clamp_events == 0",
+  "value": 0.859375,
+  "wilson95": [
+   0.7886,
+   0.9092
+  ],
+  "success_100": 0.859375,
+  "wilson95_100": [
+   0.7886,
+   0.9092
+  ],
+  "clamp_events": 0,
+  "result": "PASS"
+ },
+ "gpu_h": {
+  "r2_dev": 0.1903,
+  "r2_validation": 0.15,
+  "total": 0.3403,
+  "leases": [
+   "pusht:expert_r2_dev9850 21:52:32-21:59:06",
+   "pusht:expert_r2_dev9851 22:11:11-22:16:02",
+   "pusht:expert_r2_dev9850 22:18:54 (0 s: a duplicate earlier launch only re-merged the existing chunks)",
+   "pusht:expert_r2_val 22:19:31-22:28:31"
+  ]
+ },
+ "notes": [
+  "data/expert_r2_dev9850/summary.json was rewritten at 22:18:54 by a duplicate launch that only re-merged the existing chunks: its config hashes name the frozen r2 code, but the 9850 chunks were collected BEFORE the BLOCKED back-off was added (gates_expert_r2.json development_record).",
+  "Dev runs 9850 / 9851 and CPU stand-in seeds were used for development; 9700 / 9800 / 9870 were not used for tuning."
+ ],
+ "summary": {
+  "gate": "PASS",
+  "success_150": 0.859375,
+  "wilson95_150": [
+   0.7886,
+   0.9092
+  ],
+  "success_100": 0.859375,
+  "wilson95_100": [
+   0.7886,
+   0.9092
+  ],
+  "mechanisms": {
+   "reachability": 16,
+   "contact_strategy": 2
+  },
+  "overshoot_push_steps": {
+   "r2": 10,
+   "r1": 23,
+   "original": 1
+  },
+  "difficult": {
+   "base_side_goals": {
+    "n": 40,
+    "success": 0.675,
+    "wilson95": [
+     0.5202,
+     0.7992
+    ]
+   },
+   "other_goals": {
+    "n": 88,
+    "success": 0.9431818181818182
+   },
+   "start_x_lt_m0p10": {
+    "n": 32,
+    "success": 0.6875,
+    "wilson95": [
+     0.5143,
+     0.8205
+    ]
+   },
+   "expert_act_ms_mean": 16.387303570906322,
+   "wall_s_chunks": 534.5243122577667
+  }
+ }
+}

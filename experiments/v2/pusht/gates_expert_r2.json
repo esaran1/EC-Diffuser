@@ -1,0 +1,48 @@
+{
+ "title": "Pre-registration: FINAL expert revision r2 (short-horizon multi-push planner + graded workspace, keeping r1's control fixes), one validation on fresh scenarios; dataset only if the unchanged gate passes",
+ "timestamp": "2026-11-26T22:16:09-05:00",
+ "git_head": "eea39c963411ffb81261b2216c826b024c9e2fae",
+ "written_before": "the r2 validation run (seed 9870). Code frozen at the sha256s below.",
+ "rule": "One validation run. Gate and thresholds unchanged. FAIL -> write results/expert_r2_validation.json and STOP the expert-revision series (no r3, no horizon / tolerance / planner / validation-set changes). PASS -> collect the dataset below. Lease for every GPU command, preflight, no foreign-job interference, no commits, no default change.",
+
+ "kept_fixed": "task pusht1T_fp150 (push_one_t, fullPose, goalArmPark='raised', T = 150), OSC controller, action interface and limits, physics, goal / start distributions, success tolerances (0.02 m and 0.3 rad), the 0.80 gate. fullpose_expert.py and fullpose_expert_r1.py untouched.",
+
+ "code": {
+  "fullpose_expert_r2.py": {"sha256": "2f4dd8e14ec719f014200c32d435b29d9b339c64ef4f41b81e088abe2bfaa31e",
+   "class": "FullPoseExpertR2(fullpose_expert_r1.FullPoseExpertR1)",
+   "kept_from_r1": "executed-vs-commanded feedback with push escalation and escalation bans; contact-height z control (a_z towards 1.045 m within [-0.30, 0.05]); transit-stuck bans; cycle bans; UNREACHABLE labelling",
+   "changes": [
+    "graded workspace: executed fraction of -x motion 0.10 (x < -0.19), 0.58 ([-0.19, -0.15)), 1.0 above (measured, results/expert_r1_dev.json); contacts / push ends / transit targets admissible down to x = -0.21; modelled push displacement scaled and transit steps divided by the executed fraction (no hard cut at -0.19, no hand-set overshoot penalty, no r1 dead-end fallback rule)",
+    "short-horizon planner: sequences of up to 3 pushes through predicted intermediate poses (quasi-static model); root = 5 best expected-rate contacts x push lengths (6, 12, 20, 35) mm; the 4 best root branches continued with beam 2 (depth 2: 3 contacts x 2 lengths; depth 3: 2 contacts x 1 length), workspace-admissible contacts and transit cost at every stage; value = (J0 - J_end) / total steps, a root push is worth its best continuation; sequences ending in a non-DONE pose without an admissible descent contact are dead ends (-inf; if all are, the best one-push value is used); first push of the best sequence executed, replanned every step",
+    "escalation cap: escalated push length <= max(planned length, contact gap + 25 mm)",
+    "BLOCKED back-off: 4 cm along the first clear, reachable direction among (table centre, away from the T, +-45 deg from that, +x, +y, -y) instead of only towards the centre"]},
+  "fullpose_expert_r1.py": {"sha256": "da2ba6f96584c1328bfe6f2da5b63e3244ae15a5415686085db404904478a1e5"},
+  "expert_pool.py": {"sha256": "c0422e0adde503eb0eadd3ec1d49ea40cbd520e4a0bf241619a5d2550c4549a5", "check": "r2 serial == 2-worker pool on CPU (actions, phases, poses, stats identical)"},
+  "collect_fullpose.py": {"sha256": "ff6bc82c06c8782c86c1dcee8c0ddb08e0c930486a8db64142719e538890028d", "what": "--expert r2 added; default outputs byte-identical to HEAD (test_goalfix.test_collector)"},
+  "expert_r1_check.py": {"sha256": "e7aa6ee623becdc14f550866ca192aa5ca58b8cb50dc0c99ce08ff58e28a133f", "what": "analysis (mechanism rules as pre-registered in gates_expert_r1.json)"},
+  "fp150_dataset_check.py": {"sha256": "2a09ea5c03d08c47b29c368ce811c9b859e11ad7a3adadf43844199082193900"}
+ },
+
+ "development_record": {
+  "cpu_stand_in_dev_seeds_511_514": "original 60/64, r1 57/64, r2 (before the dead-end rule) 54/64, r2 + dead-end rule 54/64 (the stand-in does not reproduce the PhysX stalls; weak proxy)",
+  "gpu_dev_9850": "r2 without the BLOCKED back-off, 64 episodes: 47/64 = 0.734; mechanisms reachability 12 (incl. hands stuck BLOCKED at x ~ -0.205 next to the T for > 100 steps), contact_strategy 4, tilt 1; overshoot push steps 4; ineffective commands 0.08% of steps; expert 29 ms/env/step",
+  "gpu_dev_9851": "r2 final (with BLOCKED back-off), 64 episodes: 52/64 = 0.8125; mechanisms reachability 8, contact_strategy 4, tilt 0; overshoot push steps 2; expert 18.8 ms/env/step",
+  "note": "9850 and 9851 are different scenario sets; the dev numbers are not a like-for-like comparison and are not evidence for the gate. 9700 / 9800 were not used for tuning.",
+  "gpu_h_dev": "0.190 (leases 21:52:32-21:59:06 and 22:11:11-22:16:02)"
+ },
+
+ "validation": {
+  "command": "collect_fullpose.py --task_config pusht1T_fp150 --expert r2 --workers 16 --seed 9870 --n 128 --envs 16 --out data/expert_r2_val128",
+  "seed": "9870 (batch seeds 1666572304, 2830887931, 774179008, 4167433348, 763465931, 1721239461, 4189147005, 2976240859); never used before (earlier: 0, 1, 2, 2968811710, 9101-9108, 9200, 9301-9304, 9601-9608, 9650, 9700, 9800, 9850, 9851; CPU dev 501-505, 511-514, 600)",
+  "gate_unchanged": "full-pose success at the FINAL step 150 >= 0.80 AND clamp_events == 0, n = 128",
+  "reported": "as gates_expert_r1.json (success at 100 and 150 with Wilson 95%, position / orientation errors, executed / commanded motion near the T and in free space, ineffective commands, counters, EE z, failures by mechanism, new failure modes, tertiles) plus difficult starts (start x < -0.10; goals whose base-side pre-contact points lie beyond the measured workspace), overshoot counts vs r1 (9800) and original (9700), and planner latency (ms / env / step)"
+ },
+
+ "dataset_if_gate_passes": {
+  "command": "collect_fullpose.py --task_config pusht1T_fp150 --expert r2 --workers 24 --seed 9900 --n 2000 --envs 32 --keep all --success fullpose --out data/fp150_r2_2000 (resumable chunks; relaunched under further leases if needed)",
+  "envs_note": "32 envs per batch instead of 16 for throughput (independent envs; same physics, DLP encoder and episode semantics); seeds SeedSequence([9900, b]) for b = 0..62",
+  "budget_rule": "<= 2.5 GPU-h; if the cap would be exceeded, stop at the last complete chunk and report the episodes collected",
+  "checks": "fp150_dataset_check.py -> results/fp150_dataset_record.json: success flags, clamp 0, no teleports, tilt / off-table counts, action t moves obs t -> t+1, state EE row == sidecar EE, goal rows constant (captured goal pose, parked EE), terminals 0, GoalDataset (max_path_length 150, horizon 5, SafeLimitsNormalizer / ParticleLimitsNormalizer) window contents incl. padded windows, normaliser ranges, successful_episode_idxes == sum(info_goals_reached)"
+ },
+ "gpu_budget": "r2 dev + validation <= 0.8 GPU-h (dev used 0.19)"
+}

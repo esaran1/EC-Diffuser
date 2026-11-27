@@ -1,0 +1,251 @@
+{
+ "dataset": "experiments/v2/pusht/data/fp150_r2_2000/panda_push_replay_buffer_dlp.pkl",
+ "sha256": "38bc5390ffe7597ce6735ce2056538ec496e6c4444bebaae7cb2c1f0d4a7be71",
+ "bytes": 991232734,
+ "n_episodes": 2000,
+ "T": 150,
+ "keys": {
+  "info_goal_success_frac": [
+   [
+    2000
+   ],
+   "float64"
+  ],
+  "info_goals_reached": [
+   [
+    2000
+   ],
+   "float64"
+  ],
+  "goals": [
+   [
+    2000,
+    150,
+    40,
+    10
+   ],
+   "float32"
+  ],
+  "observations": [
+   [
+    2000,
+    150,
+    40,
+    10
+   ],
+   "float32"
+  ],
+  "state_observations": [
+   [
+    2000,
+    150,
+    2,
+    5
+   ],
+   "float32"
+  ],
+  "state_goals": [
+   [
+    2000,
+    150,
+    2,
+    5
+   ],
+   "float32"
+  ],
+  "actions": [
+   [
+    2000,
+    150,
+    3
+   ],
+   "float32"
+  ],
+  "rewards": [
+   [
+    2000,
+    150,
+    1
+   ],
+   "float32"
+  ],
+  "terminals": [
+   [
+    2000,
+    150,
+    1
+   ],
+   "int64"
+  ]
+ },
+ "collection": {
+  "n": 2000,
+  "seed": 9900,
+  "T": 150,
+  "envs": 32,
+  "success": "fullpose",
+  "keep": "all",
+  "dry_run": false,
+  "expert_sha256": "512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426",
+  "collector_sha256": "ff6bc82c06c8782c86c1dcee8c0ddb08e0c930486a8db64142719e538890028d",
+  "task_config": "pusht1T_fp150",
+  "goal_arm_park": "raised",
+  "expert": "r2",
+  "expert_r2_sha256": "2f4dd8e14ec719f014200c32d435b29d9b339c64ef4f41b81e088abe2bfaa31e",
+  "expert_r1_sha256": "da2ba6f96584c1328bfe6f2da5b63e3244ae15a5415686085db404904478a1e5",
+  "workers": 24
+ },
+ "chunk_status_counts": {
+  "INVALID_CONTENDED_DURING": 1,
+  "VALID": 62
+ },
+ "checks": {
+  "success": {
+   "fullpose_final": 0.823,
+   "k": 1646,
+   "wilson95": [
+    0.8057,
+    0.8391
+   ],
+   "flags_match_sidecar": true,
+   "success_at_100": 0.8205,
+   "legacy_orientation_final": 0.885
+  },
+  "physical": {
+   "clamp_events": 0,
+   "tilt_events_gt_0p1rad": 51,
+   "episodes_with_tilt": 31,
+   "off_table_events": 0,
+   "max_ee_step_m": 0.12591457106640563,
+   "max_T_step_m": 0.04538082662121397,
+   "no_teleport": false,
+   "goal_settle_yaw_shift_max": 9.130869776718953e-06,
+   "passed": false
+  },
+  "state_ee_row_equals_sidecar_ee": 0.0,
+  "action_alignment": {
+   "corr_dEE_t_vs_action_t": 0.9776741583730013,
+   "corr_dEE_t_vs_action_tm1": 0.23035121231630565,
+   "corr_dEE_t_vs_action_tp1": 0.1597237770413122,
+   "passed": true
+  },
+  "goal_rows": {
+   "goals_constant": true,
+   "state_goals_constant": true,
+   "goal_T_row_vs_goal_pose_xy": 0.0,
+   "goal_T_row_aa_vs_goal_yaw": 0.0,
+   "goal_EE_row_mean": [
+    -0.4408000111579895,
+    0.0
+   ],
+   "goal_EE_row_std": [
+    9.999999747378752e-06,
+    0.0
+   ]
+  },
+  "terminals_all_zero": true,
+  "a_z_range": [
+   -0.30000001192092896,
+   0.05000000074505806
+  ],
+  "goaldataset": {
+   "n_episodes": 2000,
+   "n_windows": 298000,
+   "path_lengths_all_T": true,
+   "successful_episode_idxes": 1646,
+   "equals_info_goals_reached": true,
+   "observation_dim": 400,
+   "action_dim": 3,
+   "particle_dim": 10,
+   "window_checks": {
+    "n_checked": 401,
+    "n_bad": 0,
+    "n_padded": 8,
+    "note": "GoalDataset: last row = goal (hindsight final obs for unsuccessful episodes) with the normalised zero action; windows that run past the episode end repeat the goal row (library behaviour, as for the original data)"
+   }
+  },
+  "normalizer": {
+   "observations": {
+    "mins": [
+     -1.3834999799728394,
+     -1.6985000371932983,
+     -1.8317999839782715,
+     -1.8655999898910522,
+     -2.02810001373291,
+     -8.30049991607666,
+     -12.428799629211426,
+     -9.952899932861328,
+     -12.871199607849121,
+     0.33000001311302185
+    ],
+    "maxs": [
+     0.8712999820709229,
+     1.2834999561309814,
+     -0.33500000834465027,
+     0.26179999113082886,
+     3.6982998847961426,
+     6.041800022125244,
+     11.485899925231934,
+     6.407599925994873,
+     10.982399940490723,
+     0.9993000030517578
+    ]
+   },
+   "actions": {
+    "mins": [
+     -0.8276000022888184,
+     -0.8276000022888184,
+     -0.30000001192092896
+    ],
+    "maxs": [
+     0.8276000022888184,
+     0.8276000022888184,
+     0.05000000074505806
+    ]
+   },
+   "rewards": {
+    "mins": [
+     -1.999400019645691
+    ],
+    "maxs": [
+     -0.0
+    ]
+   },
+   "terminals": {
+    "mins": [
+     -1.0
+    ],
+    "maxs": [
+     1.0
+    ]
+   }
+  },
+  "normalizer_actions_raw_range": {
+   "min": [
+    -0.8276000022888184,
+    -0.8276000022888184,
+    -0.30000001192092896
+   ],
+   "max": [
+    0.8276000022888184,
+    0.8276000022888184,
+    0.05000000074505806
+   ]
+  }
+ },
+ "all_checks_pass": false,
+ "no_teleport_check_diagnosis": {
+  "literal_result": "FAIL: max EE step 0.1259 m > 0.12 m (checker threshold, written before collection); 3 of 300000 steps exceed it (0.121, 0.125, 0.126 m)",
+  "diagnosis": "all 137 steps with EE motion > 0.10 m are free-space transit steps commanded at 0.090-0.103 m (|a_xy| <= 0.8276 per axis x 0.125 m), executed/commanded 0.97-1.30 (median 1.01), cosine to the command direction >= 0.963, T displacement 0.0 m at every one of them; 347 steps exceed 1.1 x command + 5 mm (max excess 0.030 m) = OSC tracking overshoot carried from the previous command. The T never moves more than 0.045 m per step. No motion is unexplained by the commanded action, i.e. no teleport.",
+  "decision": "documented deviation (2026-11-27, analyst): dataset used UNCHANGED (all 2000 episodes; no episode removed, threshold not edited in the checker); all other registered checks pass. Flagged in the report to the PI.",
+  "val128_max_ee_step_m": 0.1137
+ },
+ "training_windows": {
+  "rule": "registered: keep all; GoalDataset uses the captured goal for info_goals_reached==1 (full-pose success at step 150) and the hindsight final observation for the 354 failed episodes",
+  "successful_episodes_true_goal": 1646,
+  "failed_episodes_hindsight_goal": 354,
+  "windows_total": 298000,
+  "windows_per_episode": 149,
+  "note": "failed terminal configurations are never labelled as reaching the captured goal: their windows are conditioned on their OWN final observation (hindsight), the standard EC-Diffuser behaviour; the per-episode list is info_goals_reached in the buffer"
+ }
+}

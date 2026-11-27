@@ -345,8 +345,8 @@ def main(argv=None):
     ap.add_argument("--no_monitor", action="store_true", help="skip sub_eval.monitored (GPU path)")
     ap.add_argument("--goal_arm_park", action="store_true",
                     help="OPT-IN env.goalArmPark (gates_goalfix.json): goal T parked during the arm move-back; default off = legacy")
-    ap.add_argument("--expert", choices=("orig", "r1"), default="orig",
-                    help="r1 = fullpose_expert_r1.FullPoseExpertR1 (gates_expert_r1.json); default = original expert")
+    ap.add_argument("--expert", choices=("orig", "r1", "r2"), default="orig",
+                    help="r1 / r2 = fullpose_expert_r1 / _r2 (gates_expert_r1.json / gates_expert_r2.json); default = original expert")
     ap.add_argument("--workers", type=int, default=0, help="parallel expert processes (expert_pool.py); 0 = serial")
     ap.add_argument("--task_config", choices=("pusht1T_fp150",), default=None,
                     help="OPT-IN labeled config (gates_goalfix2.json): pusht1T_fp150 = 1T full pose, goalArmPark='raised', T=150")
@@ -366,6 +366,11 @@ def main(argv=None):
         import fullpose_expert_r1 as fe1
         expert_cls, phases = fe1.FullPoseExpertR1, fe1.PHASES
         cfg["expert"] = "r1"; cfg["expert_r1_sha256"] = sha256(fe1.__file__)
+    if a.expert == "r2":
+        import fullpose_expert_r1 as fe1
+        import fullpose_expert_r2 as fe2
+        expert_cls, phases = fe2.FullPoseExpertR2, fe2.PHASES
+        cfg["expert"] = "r2"; cfg["expert_r2_sha256"] = sha256(fe2.__file__); cfg["expert_r1_sha256"] = sha256(fe1.__file__)
     if a.workers:
         cfg["workers"] = a.workers
     if a.goal_arm_park:
