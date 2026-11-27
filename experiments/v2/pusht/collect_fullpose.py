@@ -219,13 +219,18 @@ class MockAdapter:
 
 
 # ----------------------------------------------------------------------------- collection
-def run_batch(adapter, T, seed, n_obj=1, expert_cls=fe.FullPoseExpert):
+def run_batch(adapter, T, seed, n_obj=1, expert_cls=fe.FullPoseExpert, pool=None):
     """One reset + T expert steps on every env of the adapter. Returns per-env arrays (leading axis num_envs)."""
     nE = adapter.num_envs
     g = adapter.reset(seed)
     goal_yaw = wrap_angle(g["goal_aa_z"])            # canonical aa_z of the settled goal scene == yaw while flat
     goals = np.concatenate([g["goal_xy"], goal_yaw[..., None]], -1)
-    experts = [expert_cls(n_obj) for _ in range(nE)]
+    phase_ids = {p: i for i, p in enumerate(getattr(sys.modules[expert_cls.__module__], "PHASES", fe.PHASES))}
+    use_z = getattr(expert_cls, "uses_z", False)   # r1 expert: EE xyz input (z from the adapter when available)
+    if pool is None:
+        experts = [expert_cls(n_obj) for _ in range(nE)]
+    else:
+        pool.reset(nE, n_obj); experts = None
     o0 = adapter.observe(); P, F = o0["dlp"].shape[1:]
     out = dict(observations=np.zeros((nE, T, P, F), np.float32), state=np.zeros((nE, T + 1) + o0["state"].shape[1:], np.float32),
                actions=np.zeros((nE, T, 3), np.float32), rewards=np.zeros((nE, T), np.float32),
@@ -246,9 +251,14 @@ def run_batch(adapter, T, seed, n_obj=1, expert_cls=fe.FullPoseExpert):
             break
         out["observations"][:, t] = o["dlp"]
         a = np.zeros((nE, 3), np.float32); t0 = time.time()
-        for e in range(nE):
-            a[e], ph = experts[e].act(o["ee"][e], out["poses"][e, t], goals[e])
-            out["phase"][e, t] = PHASE_IDS[ph]
+        ee_in = np.concatenate([o["ee"], o["ee_z"][:, None]], 1) if (use_z and "ee_z" in o) else o["ee"]
+        if pool is None:
+            for e in range(nE):
+                a[e], ph = experts[e].act(ee_in[e], out["poses"][e, t], goals[e])
+                out["phase"][e, t] = phase_ids[ph]
+        else:
+            a, phs = pool.act(ee_in, out["poses"][:, t], goals)
+            out["phase"][:, t] = [phase_ids[ph] for ph in phs]
         out["act_ms"][t] = 1e3 * (time.time() - t0) / nE
         out["actions"][:, t] = a
         s = adapter.step(a)
@@ -259,6 +269,10 @@ def run_batch(adapter, T, seed, n_obj=1, expert_cls=fe.FullPoseExpert):
                goal_yaw_init_quat=yaw_from_quat_xyzw(g["goal_quat_init"]),
                fp_success_t=fp["success"], fp_frac_t=fp["success_frac"], pos_err_t=fp["pos_err"].astype(np.float32),
                yaw_err_t=fp["yaw_err"].astype(np.float32), seed=np.full(nE, seed, np.int64))
+    if use_z:   # r1 expert: per-episode counters (ineffective pushes, escalations, bans, UNREACHABLE steps)
+        st = pool.stats() if pool is not None else [x.stats for x in experts]
+        out["expert_stats"] = np.array([[d[k] for k in sorted(d)] for d in st], np.int64)
+        out["expert_stats_keys"] = np.array([sorted(st[0])] * nE)
     return out
 
 
@@ -286,7 +300,7 @@ SIDECAR_KEYS = ("poses", "ee", "aa_z", "tilt", "z", "phase", "goal_pose", "goal_
                 "pos_err_t", "yaw_err_t", "legacy_frac_t", "hook_frac_t", "seed")
 
 
-def summarize(cat, T, table_z, extra=None):
+def summarize(cat, T, table_z, extra=None, phases=fe.PHASES):
     fs = cat["fp_success_t"]                       # (N, T+1); index t = state after t actions
     N = len(fs); ever = fs[:, 1:].any(1)
     first = np.where(ever, fs[:, 1:].argmax(1) + 1, -1)
@@ -294,7 +308,7 @@ def summarize(cat, T, table_z, extra=None):
     off = int((cat["z"] < table_z - 0.01).sum())
     flat = cat["tilt"] <= TILT_EVENT
     aa_vs_quat = np.abs(wrap_angle(cat["aa_z"] - cat["poses"][..., 2]))[flat]
-    ph = np.bincount(cat["phase"].ravel(), minlength=len(fe.PHASES)) / max(cat["phase"].size, 1)
+    ph = np.bincount(cat["phase"].ravel(), minlength=len(phases)) / max(cat["phase"].size, 1)
     hook_agree = float(((cat["hook_frac_t"][:, -1] == 1) == fs[:, -1]).mean())
     s = dict(n_episodes=int(N), steps_per_episode=int(T),
              fullpose_success_final=float(fs[:, -1].mean()), fullpose_ever=float(ever.mean()),
@@ -307,7 +321,7 @@ def summarize(cat, T, table_z, extra=None):
              clamp_events=clamp, tilt_events_gt_0p1rad=tilt_ev, off_table_events=off,
              aa_z_vs_quat_yaw_max_abs_err_flat=float(aa_vs_quat.max()) if aa_vs_quat.size else None,
              goal_settle_yaw_shift_max=float(np.abs(wrap_angle(cat["goal_pose"][..., 2] - cat["goal_yaw_init_quat"])).max()),
-             phase_frac={p: round(float(ph[i]), 4) for i, p in enumerate(fe.PHASES)},
+             phase_frac={p: round(float(ph[i]), 4) for i, p in enumerate(phases)},
              expert_act_ms_mean=float(cat["act_ms"].mean()) if "act_ms" in cat else None,
              acceptance_gate=dict(rule=">= 0.80 full-pose success at the final step and clamp_events == 0",
                                   passed=bool(fs[:, -1].mean() >= 0.8 and clamp == 0)))
@@ -331,6 +345,9 @@ def main(argv=None):
     ap.add_argument("--no_monitor", action="store_true", help="skip sub_eval.monitored (GPU path)")
     ap.add_argument("--goal_arm_park", action="store_true",
                     help="OPT-IN env.goalArmPark (gates_goalfix.json): goal T parked during the arm move-back; default off = legacy")
+    ap.add_argument("--expert", choices=("orig", "r1"), default="orig",
+                    help="r1 = fullpose_expert_r1.FullPoseExpertR1 (gates_expert_r1.json); default = original expert")
+    ap.add_argument("--workers", type=int, default=0, help="parallel expert processes (expert_pool.py); 0 = serial")
     ap.add_argument("--task_config", choices=("pusht1T_fp150",), default=None,
                     help="OPT-IN labeled config (gates_goalfix2.json): pusht1T_fp150 = 1T full pose, goalArmPark='raised', T=150")
     a = ap.parse_args(argv)
@@ -344,6 +361,13 @@ def main(argv=None):
                expert_sha256=sha256(fe.__file__), collector_sha256=sha256(os.path.abspath(__file__)))
     if a.task_config:
         cfg["task_config"] = a.task_config; cfg["goal_arm_park"] = park
+    expert_cls, phases = fe.FullPoseExpert, fe.PHASES
+    if a.expert == "r1":
+        import fullpose_expert_r1 as fe1
+        expert_cls, phases = fe1.FullPoseExpertR1, fe1.PHASES
+        cfg["expert"] = "r1"; cfg["expert_r1_sha256"] = sha256(fe1.__file__)
+    if a.workers:
+        cfg["workers"] = a.workers
     if a.goal_arm_park:
         cfg["goal_arm_park"] = True
         assert not a.dry_run, "--goal_arm_park needs the Isaac Gym env (the mock has no arm sweep)"
@@ -351,21 +375,28 @@ def main(argv=None):
     if todo:
         adapter = (MockAdapter(a.T, a.envs, noise=a.mock_noise) if a.dry_run else
                    IsaacAdapter(a.T, a.envs, goal_arm_park=park) if park else IsaacAdapter(a.T, a.envs))
-        monitored = None
+        monitored = None; pool = None
+        if a.workers:
+            from expert_pool import ExpertPool
+            pool = ExpertPool(a.workers, expert_cls.__module__, expert_cls.__name__)
         if not a.dry_run and not a.no_monitor:
             sys.path.insert(0, os.path.join(ROOT, "experiments/submission"))
             from sub_eval import monitored  # noqa: F811  (imports isaacgym first; already loaded)
         for b in todo:
             sd = batch_seed(a.seed, b); t0 = time.time()
             if monitored is None:
-                res, val = run_batch(adapter, a.T, sd), {"status": "UNMONITORED" if not a.dry_run else "DRY_RUN"}
+                res, val = run_batch(adapter, a.T, sd, expert_cls=expert_cls, pool=pool), {"status": "UNMONITORED" if not a.dry_run else "DRY_RUN"}
             else:
-                res, val = monitored(lambda: run_batch(adapter, a.T, sd))
+                res, val = monitored(lambda: run_batch(adapter, a.T, sd, expert_cls=expert_cls, pool=pool))
             if res is None:
                 print("chunk", b, val["status"], "-> stop; re-launch to resume", flush=True)
+                if pool is not None:
+                    pool.close()
                 return 7
             if a.strict and val["status"] != "VALID":
                 print("chunk", b, val["status"], "(strict) -> discarded; re-launch to resume", flush=True)
+                if pool is not None:
+                    pool.close()
                 return 7
             res["chunk_meta"] = dict(batch=b, seed=sd, wall_s=time.time() - t0, **{k: v for k, v in val.items()})
             tmp = os.path.join(cdir, "b%04d.pkl.tmp" % b)
@@ -373,6 +404,8 @@ def main(argv=None):
             print("chunk %d/%d seed %d %s fullpose %.3f wall %.0fs" % (b + 1, n_batches, sd, val["status"],
                   res["fp_success_t"][:, -1].mean(), time.time() - t0), flush=True)
         meta_env = adapter.meta; table_z = adapter.table_z
+        if pool is not None:
+            pool.close()
     else:
         meta_env, table_z = None, (MockAdapter.table_z if a.dry_run else 1.025)
     # ---- merge
@@ -389,8 +422,8 @@ def main(argv=None):
     assert not bad, bad
     pickle.dump(buf, open(os.path.join(out, "panda_push_replay_buffer_dlp.pkl"), "wb"), protocol=4)
     np.savez_compressed(os.path.join(out, "fullpose_sidecar.npz"), kept=keep,
-                        **{k: cat[k] for k in SIDECAR_KEYS + (("ee_z",) if "ee_z" in cat else ())})
-    summ = summarize(cat, a.T, table_z, dict(
+                        **{k: cat[k] for k in SIDECAR_KEYS + tuple(k for k in ("ee_z", "expert_stats", "expert_stats_keys") if k in cat)})
+    summ = summarize(cat, a.T, table_z, phases=phases, extra=dict(
         config=cfg, env=meta_env, n_written=int(keep.sum()), chunk_status=[m.get("status") for m in metas],
         contended_chunks=int(sum(m.get("status") not in ("VALID", "DRY_RUN", "UNMONITORED") for m in metas)),
         wall_s_chunks=float(sum(m["wall_s"] for m in metas)), wall_s_this_call=time.time() - t_start,

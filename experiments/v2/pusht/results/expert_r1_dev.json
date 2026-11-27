@@ -1,0 +1,466 @@
+{
+ "source": [
+  "data/goalfix_gate128 (seed 9200)",
+  "data/goalfix2_gate128_fp150 (seed 9700)"
+ ],
+ "n_steps": 32000,
+ "workspace_free_space_exec_ratio_by_ee_position": {
+  "cmd_-x": [
+   {
+    "ee_range": [
+     -0.25,
+     -0.21
+    ],
+    "n": 255,
+    "exec_ratio_median": 0.09
+   },
+   {
+    "ee_range": [
+     -0.21,
+     -0.19
+    ],
+    "n": 193,
+    "exec_ratio_median": 0.106
+   },
+   {
+    "ee_range": [
+     -0.19,
+     -0.17
+    ],
+    "n": 184,
+    "exec_ratio_median": 0.537
+   },
+   {
+    "ee_range": [
+     -0.17,
+     -0.15
+    ],
+    "n": 122,
+    "exec_ratio_median": 0.617
+   },
+   {
+    "ee_range": [
+     -0.15,
+     -0.1
+    ],
+    "n": 223,
+    "exec_ratio_median": 0.93
+   },
+   {
+    "ee_range": [
+     -0.1,
+     0.0
+    ],
+    "n": 930,
+    "exec_ratio_median": 0.993
+   },
+   {
+    "ee_range": [
+     0.0,
+     0.1
+    ],
+    "n": 797,
+    "exec_ratio_median": 0.957
+   },
+   {
+    "ee_range": [
+     0.1,
+     0.15
+    ],
+    "n": 332,
+    "exec_ratio_median": 0.896
+   },
+   {
+    "ee_range": [
+     0.15,
+     0.19
+    ],
+    "n": 250,
+    "exec_ratio_median": 0.854
+   },
+   {
+    "ee_range": [
+     0.19,
+     0.25
+    ],
+    "n": 306,
+    "exec_ratio_median": 0.836
+   },
+   {
+    "ee_range": [
+     0.25,
+     0.3
+    ],
+    "n": 55,
+    "exec_ratio_median": 0.698
+   }
+  ],
+  "cmd_+x": [
+   {
+    "ee_range": [
+     -0.3,
+     -0.25
+    ],
+    "n": 7,
+    "exec_ratio_median": 0.968
+   },
+   {
+    "ee_range": [
+     -0.25,
+     -0.21
+    ],
+    "n": 99,
+    "exec_ratio_median": 1.203
+   },
+   {
+    "ee_range": [
+     -0.21,
+     -0.19
+    ],
+    "n": 74,
+    "exec_ratio_median": 0.924
+   },
+   {
+    "ee_range": [
+     -0.19,
+     -0.17
+    ],
+    "n": 65,
+    "exec_ratio_median": 1.003
+   },
+   {
+    "ee_range": [
+     -0.17,
+     -0.15
+    ],
+    "n": 111,
+    "exec_ratio_median": 1.02
+   },
+   {
+    "ee_range": [
+     -0.15,
+     -0.1
+    ],
+    "n": 263,
+    "exec_ratio_median": 1.031
+   },
+   {
+    "ee_range": [
+     -0.1,
+     0.0
+    ],
+    "n": 867,
+    "exec_ratio_median": 0.998
+   },
+   {
+    "ee_range": [
+     0.0,
+     0.1
+    ],
+    "n": 738,
+    "exec_ratio_median": 1.04
+   },
+   {
+    "ee_range": [
+     0.1,
+     0.15
+    ],
+    "n": 188,
+    "exec_ratio_median": 1.074
+   },
+   {
+    "ee_range": [
+     0.15,
+     0.19
+    ],
+    "n": 168,
+    "exec_ratio_median": 1.036
+   },
+   {
+    "ee_range": [
+     0.19,
+     0.25
+    ],
+    "n": 54,
+    "exec_ratio_median": 1.058
+   }
+  ],
+  "cmd_-y": [
+   {
+    "ee_range": [
+     -0.3,
+     -0.25
+    ],
+    "n": 29,
+    "exec_ratio_median": 1.074
+   },
+   {
+    "ee_range": [
+     -0.25,
+     -0.21
+    ],
+    "n": 74,
+    "exec_ratio_median": 1.133
+   },
+   {
+    "ee_range": [
+     -0.21,
+     -0.19
+    ],
+    "n": 48,
+    "exec_ratio_median": 1.084
+   },
+   {
+    "ee_range": [
+     -0.19,
+     -0.17
+    ],
+    "n": 112,
+    "exec_ratio_median": 1.095
+   },
+   {
+    "ee_range": [
+     -0.17,
+     -0.15
+    ],
+    "n": 78,
+    "exec_ratio_median": 1.055
+   },
+   {
+    "ee_range": [
+     -0.15,
+     -0.1
+    ],
+    "n": 286,
+    "exec_ratio_median": 1.063
+   },
+   {
+    "ee_range": [
+     -0.1,
+     0.0
+    ],
+    "n": 808,
+    "exec_ratio_median": 1.032
+   },
+   {
+    "ee_range": [
+     0.0,
+     0.1
+    ],
+    "n": 837,
+    "exec_ratio_median": 1.0
+   },
+   {
+    "ee_range": [
+     0.1,
+     0.15
+    ],
+    "n": 317,
+    "exec_ratio_median": 0.904
+   },
+   {
+    "ee_range": [
+     0.15,
+     0.19
+    ],
+    "n": 220,
+    "exec_ratio_median": 0.92
+   },
+   {
+    "ee_range": [
+     0.19,
+     0.25
+    ],
+    "n": 271,
+    "exec_ratio_median": 0.901
+   },
+   {
+    "ee_range": [
+     0.25,
+     0.3
+    ],
+    "n": 128,
+    "exec_ratio_median": 0.869
+   }
+  ],
+  "cmd_+y": [
+   {
+    "ee_range": [
+     -0.3,
+     -0.25
+    ],
+    "n": 113,
+    "exec_ratio_median": 0.867
+   },
+   {
+    "ee_range": [
+     -0.25,
+     -0.21
+    ],
+    "n": 159,
+    "exec_ratio_median": 0.884
+   },
+   {
+    "ee_range": [
+     -0.21,
+     -0.19
+    ],
+    "n": 157,
+    "exec_ratio_median": 0.926
+   },
+   {
+    "ee_range": [
+     -0.19,
+     -0.17
+    ],
+    "n": 95,
+    "exec_ratio_median": 0.915
+   },
+   {
+    "ee_range": [
+     -0.17,
+     -0.15
+    ],
+    "n": 124,
+    "exec_ratio_median": 0.941
+   },
+   {
+    "ee_range": [
+     -0.15,
+     -0.1
+    ],
+    "n": 222,
+    "exec_ratio_median": 1.01
+   },
+   {
+    "ee_range": [
+     -0.1,
+     0.0
+    ],
+    "n": 745,
+    "exec_ratio_median": 1.028
+   },
+   {
+    "ee_range": [
+     0.0,
+     0.1
+    ],
+    "n": 718,
+    "exec_ratio_median": 1.037
+   },
+   {
+    "ee_range": [
+     0.1,
+     0.15
+    ],
+    "n": 273,
+    "exec_ratio_median": 1.031
+   },
+   {
+    "ee_range": [
+     0.15,
+     0.19
+    ],
+    "n": 226,
+    "exec_ratio_median": 1.044
+   },
+   {
+    "ee_range": [
+     0.19,
+     0.25
+    ],
+    "n": 149,
+    "exec_ratio_median": 1.058
+   },
+   {
+    "ee_range": [
+     0.25,
+     0.3
+    ],
+    "n": 39,
+    "exec_ratio_median": 1.044
+   }
+  ]
+ },
+ "push_effectiveness_near_T_by_command": [
+  {
+   "cmd_mm": [
+    2.0,
+    6.0
+   ],
+   "n_near_T": 6291,
+   "exec_ratio_median": 0.0,
+   "frac_exec_below_0p5mm": 0.729
+  },
+  {
+   "cmd_mm": [
+    6.0,
+    10.0
+   ],
+   "n_near_T": 6,
+   "exec_ratio_median": 0.968,
+   "frac_exec_below_0p5mm": 0.167
+  },
+  {
+   "cmd_mm": [
+    10.0,
+    15.0
+   ],
+   "n_near_T": 471,
+   "exec_ratio_median": 0.538,
+   "frac_exec_below_0p5mm": 0.363
+  },
+  {
+   "cmd_mm": [
+    15.0,
+    25.0
+   ],
+   "n_near_T": 458,
+   "exec_ratio_median": 0.792,
+   "frac_exec_below_0p5mm": 0.271
+  },
+  {
+   "cmd_mm": [
+    25.0,
+    40.0
+   ],
+   "n_near_T": 4929,
+   "exec_ratio_median": 0.959,
+   "frac_exec_below_0p5mm": 0.01
+  },
+  {
+   "cmd_mm": [
+    40.0,
+    70.0
+   ],
+   "n_near_T": 6,
+   "exec_ratio_median": 0.978,
+   "frac_exec_below_0p5mm": 0.0
+  }
+ ],
+ "ee_z_9700": {
+  "all_q01_q10_q50_q90_q99": [
+   1.0394,
+   1.0493,
+   1.0592,
+   1.0651,
+   1.075
+  ],
+  "near_T_q01_q10_q50_q90": [
+   1.0443,
+   1.0501,
+   1.0596,
+   1.0649
+  ],
+  "note": "fingertip boxes centred at the grip site, half height 6.5 mm; T top about 1.055 m; OSC z limits [1.045, 1.060]"
+ },
+ "demo_1T_a_z_quantiles_0_1_5_50_95_99_100": [
+  -0.996,
+  -0.374,
+  -0.131,
+  -0.031,
+  0.018,
+  0.056,
+  0.899
+ ]
+}

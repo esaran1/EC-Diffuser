@@ -1,0 +1,48 @@
+{
+ "title": "Pre-registration: ONE revision (r1) of the 1T full-pose PushT expert, evaluated once on fresh scenarios; dataset collection only if the unchanged gate passes",
+ "timestamp": "2026-11-26T19:46:47-05:00",
+ "git_head": "e7500cd0ad6be34138cff674cbeb72f854566082",
+ "written_before": "any simulator run of the revised expert. Development used only CPU analysis of the existing gate runs (seed 9200: data/goalfix_gate128; seed 9700: data/goalfix2_gate128_fp150; results/expert_r1_dev.json, results/diag_gate128.json, results/goalfix2_validation.json) and a CPU kinematic stand-in on development seeds 501-505 (not validation seeds).",
+ "rule": "One version, one validation run. Thresholds fixed; failures recorded, not re-defined. If the gate fails: report and STOP (no horizon change, no second revision). Lease for every GPU command; no foreign-job interference; no commits; no default change.",
+
+ "kept_fixed": "task pusht1T_fp150 (env_config/push_one_t, fullPose, goalArmPark='raised', T=150), OSC torque controller, action interface and limits (|a| <= 1 per axis, 0.125 m per unit, gripper closed), physics, goal and start distributions (no resampling, no easier goals), no teleporting. The original fullpose_expert.py is untouched (sha256 512c57a118892a6e3e5c470331ab810a267beedd7a7f93e4676eb144ac920426).",
+
+ "code": {
+  "fullpose_expert_r1.py": {"sha256": "da2ba6f96584c1328bfe6f2da5b63e3244ae15a5415686085db404904478a1e5",
+   "class": "FullPoseExpertR1(fullpose_expert.FullPoseExpert); geometry, push model, candidate set, cost, done tolerances, transit/orbit logic reused; changes:",
+   "a_motion_feasibility": "executed EE displacement along the previous command is measured each step. A PUSH command >= 2 mm issued with the EE point within R_EE + 10 mm of the T footprint that executes < 30% is ineffective -> escalation level +1 (commanded push displacement x 2^level, level <= 3, then clipped to |a| <= 1); an executed (>= 60%) push lowers the level by 1; a new contact resets it; 2 more ineffective pushes at level 3 ban the contact (point, direction) for 6 steps -> the planner switches contact/direction. Counters per episode (ineffective_push, escalations, esc_bans).",
+   "b_contact_height": "a_z = clip((1.045 - ee_z) / (0.125 * 0.87), -0.30, 0.05): the hand is driven to the OSC lower position limit 1.045 m (fingertip boxes then span 1.0385-1.0515 m, below the T top ~1.055 and above the table 1.025). a_z range [-0.30, 0.05] lies inside the 1-99% range [-0.374, 0.056] of the original 1T demos. (Original expert: a_z = 0, grip site drifted to median 1.059-1.065 m near the T.)",
+   "c_reachability": "measured base-side workspace x >= X_MIN_MEAS = -0.19 m (free-space -x commands execute 9-11% below -0.19, 54-62% in [-0.19,-0.15), >= 93% above; push_one_t gate runs) replaces -0.2675 m for pre-contact points, push end points, transit/orbit/escape targets and the final target clip; transit executing < 30% for 3 steps, or 12 TRANSIT/ESCAPE steps without a PUSH, bans the committed contact; one-step lookahead avoids improving pushes whose predicted pose has no workspace-feasible descent contact (unless all are such); when the goal's base-side pre-contact points are outside the workspace, predicted outcomes get an overshoot penalty 10 * max(goal COF x - T COF x, 0)^2 (cost units, m^2) so the T is not pushed past its goal toward the base; no admissible contact -> phase UNREACHABLE (xy action 0, z control kept), labelled instead of cycling. PHASES = original + ('UNREACHABLE',)."},
+  "expert_pool.py": {"sha256": "c0422e0adde503eb0eadd3ec1d49ea40cbd520e4a0bf241619a5d2550c4549a5", "what": "deterministic process-parallel experts (spawn workers, env e -> worker e % W); test_expert_r1.test_pool: serial == 4-worker pool on CPU (actions, phases, poses, EE, success, stats identical)"},
+  "collect_fullpose.py": {"sha256": "58e3cc807b26592d04556d8ad879cef1cd6e21a010e6e8c82edf0b8ce926aa0d", "what": "--expert {orig,r1} (default orig), --workers W (default 0 = serial); r1 receives EE xyz; sidecar adds expert_stats(_keys) for r1; default outputs byte-identical to HEAD (test_goalfix.test_collector)"},
+  "tests": "test_expert_r1.py (escalation, z range, workspace, pool determinism: PASS) ; test_goalfix.py ALL PASS",
+  "cpu_stand_in_dev_report": "kinematic stand-in with a near-T deadband (< 10 mm commands do not move the EE in contact) and the measured -x workspace slowdown, dev seeds 501-504, T=150: original 63/64, r1 59/64 (r1 refuses base-side contacts beyond -0.19 that the stand-in still lets execute slowly; the stand-in does not reproduce the PhysX stalls, where the original scores 0.789). Recorded as a known risk, not as evidence of improvement.",
+  "expert_act_ms": "stand-in: r1 25.3 ms / env / step (original 27.7)"
+ },
+
+ "validation": {
+  "command": "collect_fullpose.py --task_config pusht1T_fp150 --expert r1 --workers 16 --seed 9800 --n 128 --envs 16 --out data/expert_r1_val128",
+  "seeds": "9800 (batch seeds SeedSequence([9800, b]): 1436814687, 1372084333, 3153856376, 1131390177, ...); never used before (earlier: 0, 1, 2, 2968811710, 9101-9108, 9200, 9301-9304, 9601-9608, 9650, 9700; dev 501-505 CPU only)",
+  "gate_unchanged": "full-pose success at the FINAL step 150 >= 0.80 AND clamp_events == 0 (n = 128)",
+  "reported": ["success at steps 100 and 150 with Wilson 95% CIs", "final position and orientation errors (median, p90)",
+               "executed / commanded hand motion: distribution of the executed ratio near the T (EE point within 3 cm of the footprint) and in free space, by command size",
+               "frequency of physically ineffective commands: steps with < 0.5 mm executed for >= 2 mm commanded (near T / free), vs the original-expert run 9700",
+               "r1 counters: ineffective pushes, escalations, escalation bans, transit-stuck bans, cycle bans, UNREACHABLE steps / episodes",
+               "EE z distribution near the T; a_z range",
+               "failures by mechanism (rules applied to steps 130-150): tilt_or_offtable (tilt > 0.1 rad or T below the table at any step) / reachability (UNREACHABLE phase or EE at x < -0.18 in >= 50% of the last 20 steps) / control (>= 50% of the last 20 steps are pushes executing < 30%) / contact_strategy (other stalled: normalised error change < 20% from 130 to 150) / other",
+               "NEW failure modes vs the 9700 run: off-table events, tilt events / episodes, steps with the EE centre over the T footprint, overshoot (normalised error rising by > 1 within 5 steps after a push)",
+               "success by tertiles of required translation and of required rotation",
+               "goal-construction sanity: goal yaw shift (captured vs sampled) max"]
+ },
+
+ "dataset_if_gate_passes": {
+  "command": "collect_fullpose.py --task_config pusht1T_fp150 --expert r1 --workers 16 --seed 9900 --n 2000 --envs 16 --keep all --success fullpose --out data/fp150_r1_2000",
+  "seeds": "9900 (batch seeds SeedSequence([9900, b]), b = 0..124), disjoint from all validation seeds",
+  "contents": "all 2000 episodes x 150 steps; info_goals_reached / info_goal_success_frac = full-pose success at the final step (per-episode flags); DLP encoding exactly as the existing collector (latent_rep_chkpts/dlp_push_T, 40 x 10 particles)",
+  "physical_validity_checks": "clamp_events == 0; no teleports (EE step <= 0.12 m and T step <= 0.12 m between consecutive states); tilt and off-table counts reported",
+  "training_window_checks": "load through diffuser datasets.GoalDataset (max_path_length 150, horizon 5, use_padding True, SafeLimitsNormalizer / ParticleLimitsNormalizer, mode 1C_dlp_pusht features_dim 10): action t moves obs t -> t+1 (executed EE displacement correlates with action t, not t-1 / t+1); state_observations EE row == sidecar EE; goal rows constant and equal to the captured goal (T row = goal pose, EE row = parked EE); terminals all 0; window contents incl. padded end windows; normaliser ranges; successful_episode_idxes count == sum(info_goals_reached)",
+  "record": "results/fp150_dataset_record.json",
+  "budget": "<= 2.5 GPU-h; expected about 1.2 (125 batches, parallel experts)"
+ },
+ "gpu_budget": "revision + validation <= 0.6 GPU-h (spend.py 29.2022 at start of this round)"
+}
