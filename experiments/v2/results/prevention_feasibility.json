@@ -1,0 +1,7835 @@
+{
+ "corr3_D0-D7@-0.17": {
+  "n_episodes": 768,
+  "n_failed": 80,
+  "n_unrecoverable_failure_cubes": 38,
+  "episodes_with_unrecoverable_failure": 35,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.438,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.289,
+  "among_ever_recoverable": {
+   "n": 38,
+   "direct_contact_reachable_at_t_pre": 0.289,
+   "alt_contact_only_at_t_pre": 0.711,
+   "completable_from_t_pre": 0.632,
+   "entry_by_ee_toward_base": 0.868,
+   "entry_goal_directed_overshoot": 0.579,
+   "entry_wrong_way": 0.763,
+   "t_star_quantiles": [
+    5.0,
+    16.0,
+    94.30000000000001
+   ],
+   "cube_x_pre_median": -0.16895
+  },
+  "preventable_frac_of_unrecoverable": 0.632,
+  "rows": [
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 25,
+    "cube": 1,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.0729,
+    "goal_in_strip": false,
+    "cube_x_end": -0.213,
+    "t_pre": 2,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1414,
+    "ee_minus_cube_pre": [
+     0.0256,
+     -0.0057
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.913,
+      "goal_dist_drop": -0.0207
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.998,
+      "goal_dist_drop": -0.0507
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0419
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.936,
+      "goal_dist_drop": -0.0276
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 30,
+    "cube": 2,
+    "t_star": 6,
+    "ever_recoverable": true,
+    "goal_x": -0.1256,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2228,
+    "t_pre": 5,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1785,
+    "ee_minus_cube_pre": [
+     0.0262,
+     0.0432
+    ],
+    "entry_pushes": [
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.87,
+      "goal_dist_drop": 0.0299
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.639,
+      "goal_dist_drop": -0.0198
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.798,
+      "goal_dist_drop": 0.0352
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.023
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 50,
+    "cube": 2,
+    "t_star": 29,
+    "ever_recoverable": true,
+    "goal_x": -0.1261,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2399,
+    "t_pre": 28,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1674,
+    "ee_minus_cube_pre": [
+     0.0244,
+     0.019
+    ],
+    "entry_pushes": [
+     {
+      "t": 24,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.624,
+      "goal_dist_drop": 0.0066
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.556,
+      "goal_dist_drop": 0.0123
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.107,
+      "goal_dist_drop": -0.0003
+     },
+     {
+      "t": 27,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.688,
+      "goal_dist_drop": -0.0078
+     },
+     {
+      "t": 28,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.376,
+      "goal_dist_drop": -0.0214
+     },
+     {
+      "t": 29,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.022,
+      "goal_dist_drop": -0.001
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 7,
+    "cube": 2,
+    "t_star": 5,
+    "ever_recoverable": true,
+    "goal_x": -0.1209,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2013,
+    "t_pre": 4,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1729,
+    "ee_minus_cube_pre": [
+     0.0327,
+     0.0279
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.346,
+      "goal_dist_drop": -0.0157
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.933,
+      "goal_dist_drop": -0.006
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.034,
+      "goal_dist_drop": -0.0027
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 11,
+    "cube": 1,
+    "t_star": 25,
+    "ever_recoverable": true,
+    "goal_x": -0.0657,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1864,
+    "t_pre": 24,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1491,
+    "ee_minus_cube_pre": [
+     0.0271,
+     -0.0043
+    ],
+    "entry_pushes": [
+     {
+      "t": 21,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.586,
+      "goal_dist_drop": 0.0069
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.135,
+      "goal_dist_drop": -0.0052
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.501,
+      "goal_dist_drop": -0.0244
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.985,
+      "goal_dist_drop": -0.0298
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 13,
+    "cube": 1,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": -0.0345,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2422,
+    "t_pre": 19,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1838,
+    "ee_minus_cube_pre": [
+     0.1046,
+     0.031
+    ],
+    "entry_pushes": [
+     {
+      "t": 19,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.292,
+      "goal_dist_drop": -0.0056
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 63,
+    "cube": 1,
+    "t_star": 26,
+    "ever_recoverable": true,
+    "goal_x": -0.1449,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2001,
+    "t_pre": 25,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1957,
+    "ee_minus_cube_pre": [
+     0.0246,
+     0.0289
+    ],
+    "entry_pushes": [
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.154,
+      "goal_dist_drop": 0.0007
+     },
+     {
+      "t": 18,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.983,
+      "goal_dist_drop": 0.0068
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0266
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.837,
+      "goal_dist_drop": 0.0276
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.76,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.993,
+      "goal_dist_drop": -0.0034
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 74,
+    "cube": 2,
+    "t_star": 47,
+    "ever_recoverable": true,
+    "goal_x": -0.1402,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2351,
+    "t_pre": 46,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1738,
+    "ee_minus_cube_pre": [
+     0.0343,
+     0.0006
+    ],
+    "entry_pushes": [
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.256,
+      "goal_dist_drop": -0.0081
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.837,
+      "goal_dist_drop": 0.0046
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.719,
+      "goal_dist_drop": -0.0093
+     },
+     {
+      "t": 47,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.667,
+      "goal_dist_drop": -0.0144
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 79,
+    "cube": 1,
+    "t_star": 9,
+    "ever_recoverable": true,
+    "goal_x": -0.0324,
+    "goal_in_strip": false,
+    "cube_x_end": -0.201,
+    "t_pre": 8,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1705,
+    "ee_minus_cube_pre": [
+     0.0171,
+     0.0405
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.401,
+      "goal_dist_drop": -0.0097
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.49,
+      "goal_dist_drop": 0.0259
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 86,
+    "cube": 0,
+    "t_star": 77,
+    "ever_recoverable": true,
+    "goal_x": -0.1067,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1949,
+    "t_pre": 76,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1522,
+    "ee_minus_cube_pre": [
+     0.0263,
+     -0.0006
+    ],
+    "entry_pushes": [
+     {
+      "t": 74,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.951,
+      "goal_dist_drop": 0.0075
+     },
+     {
+      "t": 75,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.76,
+      "goal_dist_drop": 0.0267
+     },
+     {
+      "t": 76,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.363,
+      "goal_dist_drop": -0.0074
+     },
+     {
+      "t": 77,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.52,
+      "goal_dist_drop": -0.0059
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 86,
+    "cube": 2,
+    "t_star": 34,
+    "ever_recoverable": true,
+    "goal_x": -0.0879,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1886,
+    "t_pre": 33,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1381,
+    "ee_minus_cube_pre": [
+     0.0754,
+     0.0203
+    ],
+    "entry_pushes": [
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.212,
+      "goal_dist_drop": -0.0044
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.798,
+      "goal_dist_drop": 0.0587
+     },
+     {
+      "t": 31,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.955,
+      "goal_dist_drop": -0.037
+     },
+     {
+      "t": 32,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.821,
+      "goal_dist_drop": -0.0164
+     },
+     {
+      "t": 33,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.083,
+      "goal_dist_drop": -0.0046
+     },
+     {
+      "t": 34,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.424,
+      "goal_dist_drop": 0.013
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 22,
+    "cube": 0,
+    "t_star": 96,
+    "ever_recoverable": true,
+    "goal_x": -0.0916,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1861,
+    "t_pre": 95,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.166,
+    "ee_minus_cube_pre": [
+     -0.0079,
+     0.0114
+    ],
+    "entry_pushes": [
+     {
+      "t": 86,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.999,
+      "goal_dist_drop": 0.0038
+     },
+     {
+      "t": 87,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.965,
+      "goal_dist_drop": 0.0161
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.975,
+      "goal_dist_drop": 0.0148
+     },
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.971,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.8,
+      "goal_dist_drop": -0.0093
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 0,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": -0.2087,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2282,
+    "t_pre": 19,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1993,
+    "ee_minus_cube_pre": [
+     0.0242,
+     0.0126
+    ],
+    "entry_pushes": [
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.39,
+      "goal_dist_drop": 0.0049
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.958,
+      "goal_dist_drop": 0.0832
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.328,
+      "goal_dist_drop": 0.0031
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.353,
+      "goal_dist_drop": 0.0031
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.385,
+      "goal_dist_drop": -0.0103
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 45,
+    "cube": 1,
+    "t_star": 2,
+    "ever_recoverable": true,
+    "goal_x": 0.1368,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2272,
+    "t_pre": 1,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.0869,
+    "ee_minus_cube_pre": [
+     0.0266,
+     0.0173
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0325
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.952,
+      "goal_dist_drop": -0.0689
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.985,
+      "goal_dist_drop": -0.0154
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 66,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.1603,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2404,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1355,
+    "ee_minus_cube_pre": [
+     0.0633,
+     0.0116
+    ],
+    "entry_pushes": [
+     {
+      "t": 6,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.771,
+      "goal_dist_drop": 0.0264
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.972,
+      "goal_dist_drop": 0.0664
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.981,
+      "goal_dist_drop": 0.0692
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.217,
+      "goal_dist_drop": -0.0011
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.007,
+      "goal_dist_drop": -0.0004
+     },
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.019,
+      "goal_dist_drop": -0.0204
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.564,
+      "goal_dist_drop": -0.0078
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 71,
+    "cube": 2,
+    "t_star": 13,
+    "ever_recoverable": true,
+    "goal_x": -0.0682,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2364,
+    "t_pre": 12,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1514,
+    "ee_minus_cube_pre": [
+     0.0635,
+     0.0203
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.464,
+      "goal_dist_drop": 0.0042
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.592,
+      "goal_dist_drop": 0.0075
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.597,
+      "goal_dist_drop": -0.0383
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0389
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.928,
+      "goal_dist_drop": -0.0335
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 5,
+    "cube": 2,
+    "t_star": 10,
+    "ever_recoverable": true,
+    "goal_x": -0.0667,
+    "goal_in_strip": false,
+    "cube_x_end": -0.212,
+    "t_pre": 9,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1654,
+    "ee_minus_cube_pre": [
+     0.027,
+     0.0007
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.51,
+      "goal_dist_drop": 0.0193
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.464,
+      "goal_dist_drop": -0.018
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.259,
+      "goal_dist_drop": -0.0175
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.191,
+      "goal_dist_drop": 0.0006
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 0,
+    "t_star": 22,
+    "ever_recoverable": true,
+    "goal_x": -0.0641,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2356,
+    "t_pre": 21,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1888,
+    "ee_minus_cube_pre": [
+     0.0172,
+     0.0334
+    ],
+    "entry_pushes": [
+     {
+      "t": 18,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.807,
+      "goal_dist_drop": 0.0216
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.964,
+      "goal_dist_drop": 0.0434
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.838,
+      "goal_dist_drop": -0.0199
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.436,
+      "goal_dist_drop": 0.0104
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.211,
+      "goal_dist_drop": -0.0012
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 38,
+    "cube": 1,
+    "t_star": 11,
+    "ever_recoverable": true,
+    "goal_x": -0.1177,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2173,
+    "t_pre": 10,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1921,
+    "ee_minus_cube_pre": [
+     0.0175,
+     0.0671
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.341,
+      "goal_dist_drop": -0.006
+     },
+     {
+      "t": 2,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.329,
+      "goal_dist_drop": 0.0082
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.247,
+      "goal_dist_drop": 0.0018
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.045,
+      "goal_dist_drop": 0.0002
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.971,
+      "goal_dist_drop": -0.0105
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.49,
+      "goal_dist_drop": 0.0125
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 5,
+    "ever_recoverable": true,
+    "goal_x": 0.1349,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2333,
+    "t_pre": 4,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1084,
+    "ee_minus_cube_pre": [
+     0.113,
+     0.0376
+    ],
+    "entry_pushes": [
+     {
+      "t": 4,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.7,
+      "goal_dist_drop": -0.0425
+     },
+     {
+      "t": 5,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.609,
+      "goal_dist_drop": -0.0515
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 1,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": -0.2083,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2249,
+    "t_pre": 19,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1845,
+    "ee_minus_cube_pre": [
+     0.0264,
+     0.0071
+    ],
+    "entry_pushes": [
+     {
+      "t": 11,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.106,
+      "goal_dist_drop": 0.0015
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.88,
+      "goal_dist_drop": 0.0533
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.521,
+      "goal_dist_drop": 0.0267
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.346,
+      "goal_dist_drop": 0.0156
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.154,
+      "goal_dist_drop": -0.0072
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.598,
+      "goal_dist_drop": 0.0322
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.884,
+      "goal_dist_drop": 0.0491
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.32,
+      "goal_dist_drop": 0.0067
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.573,
+      "goal_dist_drop": -0.0206
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.666,
+      "goal_dist_drop": 0.0237
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 48,
+    "cube": 2,
+    "t_star": 2,
+    "ever_recoverable": true,
+    "goal_x": 0.0625,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2286,
+    "t_pre": 1,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1175,
+    "ee_minus_cube_pre": [
+     0.0263,
+     0.0116
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0376
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.0593
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0343
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 61,
+    "cube": 0,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2131,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2298,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1907,
+    "ee_minus_cube_pre": [
+     0.0186,
+     0.0314
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.114,
+      "goal_dist_drop": 0.001
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.975,
+      "goal_dist_drop": 0.0972
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.286,
+      "goal_dist_drop": 0.004
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.498,
+      "goal_dist_drop": 0.01
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.956,
+      "goal_dist_drop": 0.0246
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 75,
+    "ever_recoverable": true,
+    "goal_x": 0.0184,
+    "goal_in_strip": false,
+    "cube_x_end": -0.205,
+    "t_pre": 74,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1652,
+    "ee_minus_cube_pre": [
+     0.0252,
+     0.0029
+    ],
+    "entry_pushes": [
+     {
+      "t": 69,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.933,
+      "goal_dist_drop": -0.0195
+     },
+     {
+      "t": 70,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.979,
+      "goal_dist_drop": -0.0092
+     },
+     {
+      "t": 71,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.954,
+      "goal_dist_drop": -0.0257
+     },
+     {
+      "t": 72,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0261
+     },
+     {
+      "t": 73,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.034
+     },
+     {
+      "t": 74,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.923,
+      "goal_dist_drop": -0.0084
+     },
+     {
+      "t": 75,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.499,
+      "goal_dist_drop": -0.0079
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 12,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.0315,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2396,
+    "t_pre": 15,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1489,
+    "ee_minus_cube_pre": [
+     0.0753,
+     0.0489
+    ],
+    "entry_pushes": [
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.569,
+      "goal_dist_drop": -0.0113
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.292,
+      "goal_dist_drop": -0.0127
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 20,
+    "cube": 0,
+    "t_star": 11,
+    "ever_recoverable": true,
+    "goal_x": -0.205,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2213,
+    "t_pre": 10,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1756,
+    "ee_minus_cube_pre": [
+     0.0427,
+     0.0462
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.17,
+      "goal_dist_drop": 0.0018
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.079,
+      "goal_dist_drop": -0.0112
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.919,
+      "goal_dist_drop": 0.038
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.899,
+      "goal_dist_drop": 0.0311
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 25,
+    "cube": 1,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.099,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2102,
+    "t_pre": 15,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1793,
+    "ee_minus_cube_pre": [
+     0.0272,
+     0.0232
+    ],
+    "entry_pushes": [
+     {
+      "t": 6,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.766,
+      "goal_dist_drop": 0.0129
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.837,
+      "goal_dist_drop": -0.0073
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.907,
+      "goal_dist_drop": 0.0158
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.913,
+      "goal_dist_drop": 0.0054
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.798,
+      "goal_dist_drop": -0.0325
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.573,
+      "goal_dist_drop": -0.0107
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.582,
+      "goal_dist_drop": 0.0116
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 59,
+    "cube": 2,
+    "t_star": 15,
+    "ever_recoverable": true,
+    "goal_x": 0.0421,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1734,
+    "t_pre": 14,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1304,
+    "ee_minus_cube_pre": [
+     0.0999,
+     -0.0315
+    ],
+    "entry_pushes": [
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.911,
+      "goal_dist_drop": -0.0334
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 63,
+    "cube": 0,
+    "t_star": 8,
+    "ever_recoverable": true,
+    "goal_x": 0.0188,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2171,
+    "t_pre": 7,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1796,
+    "ee_minus_cube_pre": [
+     0.0214,
+     0.0268
+    ],
+    "entry_pushes": [
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.935,
+      "goal_dist_drop": -0.0186
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.536,
+      "goal_dist_drop": -0.0074
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.695,
+      "goal_dist_drop": 0.0116
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.036,
+      "goal_dist_drop": -0.0012
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.424,
+      "goal_dist_drop": 0.0048
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.959,
+      "goal_dist_drop": -0.0084
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 75,
+    "cube": 2,
+    "t_star": 99,
+    "ever_recoverable": true,
+    "goal_x": -0.2036,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2358,
+    "t_pre": 98,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1952,
+    "ee_minus_cube_pre": [
+     0.0357,
+     0.013
+    ],
+    "entry_pushes": [
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.887,
+      "goal_dist_drop": 0.0063
+     },
+     {
+      "t": 93,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.207,
+      "goal_dist_drop": 0.0032
+     },
+     {
+      "t": 94,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.379,
+      "goal_dist_drop": 0.0093
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.025,
+      "goal_dist_drop": -0.0
+     },
+     {
+      "t": 96,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.827,
+      "goal_dist_drop": 0.0463
+     },
+     {
+      "t": 97,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.218,
+      "goal_dist_drop": -0.0014
+     },
+     {
+      "t": 98,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.195,
+      "goal_dist_drop": 0.0018
+     },
+     {
+      "t": 99,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.039,
+      "goal_dist_drop": -0.0014
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 0,
+    "t_star": 11,
+    "ever_recoverable": true,
+    "goal_x": -0.1365,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2309,
+    "t_pre": 10,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1366,
+    "ee_minus_cube_pre": [
+     0.0226,
+     -0.0241
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0374
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.988,
+      "goal_dist_drop": 0.0775
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.385,
+      "goal_dist_drop": -0.0534
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.853,
+      "goal_dist_drop": -0.0303
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 0,
+    "t_star": 97,
+    "ever_recoverable": true,
+    "goal_x": -0.1364,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2051,
+    "t_pre": 96,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1814,
+    "ee_minus_cube_pre": [
+     0.019,
+     -0.0396
+    ],
+    "entry_pushes": [
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.222,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 93,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.866,
+      "goal_dist_drop": 0.0365
+     },
+     {
+      "t": 94,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.441,
+      "goal_dist_drop": -0.022
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.765,
+      "goal_dist_drop": -0.0125
+     },
+     {
+      "t": 96,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.869,
+      "goal_dist_drop": -0.0111
+     },
+     {
+      "t": 97,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.057,
+      "goal_dist_drop": -0.0
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 1,
+    "t_star": 94,
+    "ever_recoverable": true,
+    "goal_x": -0.0826,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2034,
+    "t_pre": 93,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1168,
+    "ee_minus_cube_pre": [
+     0.061,
+     -0.0414
+    ],
+    "entry_pushes": [
+     {
+      "t": 84,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.761,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.726,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 92,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.678,
+      "goal_dist_drop": -0.0104
+     },
+     {
+      "t": 93,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.188,
+      "goal_dist_drop": -0.0244
+     },
+     {
+      "t": 94,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.899,
+      "goal_dist_drop": -0.0227
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 2,
+    "t_star": 95,
+    "ever_recoverable": true,
+    "goal_x": -0.1897,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2441,
+    "t_pre": 94,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2069,
+    "ee_minus_cube_pre": [
+     0.098,
+     -0.0306
+    ],
+    "entry_pushes": [
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.596,
+      "goal_dist_drop": -0.0059
+     },
+     {
+      "t": 86,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.751,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 92,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.931,
+      "goal_dist_drop": 0.0086
+     },
+     {
+      "t": 93,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.816,
+      "goal_dist_drop": 0.0089
+     },
+     {
+      "t": 94,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.762,
+      "goal_dist_drop": -0.0217
+     },
+     {
+      "t": 95,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0117
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 57,
+    "cube": 0,
+    "t_star": 8,
+    "ever_recoverable": true,
+    "goal_x": -0.066,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2131,
+    "t_pre": 7,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1748,
+    "ee_minus_cube_pre": [
+     0.0264,
+     -0.0182
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.996,
+      "goal_dist_drop": -0.0179
+     },
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": -0.061,
+      "goal_dist_drop": -0.0026
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.968,
+      "goal_dist_drop": 0.0603
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.117,
+      "goal_dist_drop": -0.0055
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.567,
+      "goal_dist_drop": 0.0283
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.218,
+      "goal_dist_drop": -0.0044
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.472,
+      "goal_dist_drop": -0.0158
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.481,
+      "goal_dist_drop": -0.0154
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.784,
+      "goal_dist_drop": -0.0086
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 95,
+    "cube": 0,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": 0.0865,
+    "goal_in_strip": false,
+    "cube_x_end": -0.207,
+    "t_pre": 19,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1162,
+    "ee_minus_cube_pre": [
+     0.0236,
+     0.0037
+    ],
+    "entry_pushes": [
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0445
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.666,
+      "goal_dist_drop": -0.024
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.887,
+      "goal_dist_drop": -0.0479
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0161
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D7_teacheroff_R1.npz",
+    "ep": 30,
+    "cube": 1,
+    "t_star": 45,
+    "ever_recoverable": true,
+    "goal_x": -0.0274,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2201,
+    "t_pre": 44,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1855,
+    "ee_minus_cube_pre": [
+     0.0257,
+     0.0153
+    ],
+    "entry_pushes": [
+     {
+      "t": 35,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.047,
+      "goal_dist_drop": 0.0004
+     },
+     {
+      "t": 43,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.83,
+      "goal_dist_drop": -0.011
+     },
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.348,
+      "goal_dist_drop": 0.0084
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.181,
+      "goal_dist_drop": -0.0022
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D7_teacheroff_R1.npz",
+    "ep": 95,
+    "cube": 2,
+    "t_star": 14,
+    "ever_recoverable": true,
+    "goal_x": 0.0269,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2146,
+    "t_pre": 13,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": 0.0141,
+    "ee_minus_cube_pre": [
+     0.0261,
+     0.0118
+    ],
+    "entry_pushes": [
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.979,
+      "goal_dist_drop": 0.0825
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.727,
+      "goal_dist_drop": 0.0011
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.427,
+      "goal_dist_drop": -0.3731
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.954,
+      "goal_dist_drop": 0.0834
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   }
+  ]
+ },
+ "ctl10k_D0-D7@-0.17": {
+  "n_episodes": 768,
+  "n_failed": 91,
+  "n_unrecoverable_failure_cubes": 15,
+  "episodes_with_unrecoverable_failure": 15,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.165,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.533,
+  "among_ever_recoverable": {
+   "n": 15,
+   "direct_contact_reachable_at_t_pre": 0.333,
+   "alt_contact_only_at_t_pre": 0.667,
+   "completable_from_t_pre": 0.667,
+   "entry_by_ee_toward_base": 0.933,
+   "entry_goal_directed_overshoot": 0.733,
+   "entry_wrong_way": 0.8,
+   "t_star_quantiles": [
+    8.4,
+    16.0,
+    87.0
+   ],
+   "cube_x_pre_median": -0.1724
+  },
+  "preventable_frac_of_unrecoverable": 0.667,
+  "rows": [
+   {
+    "file": "dxk_D0_teacheroff_R1.npz",
+    "ep": 5,
+    "cube": 1,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.1812,
+    "goal_in_strip": true,
+    "cube_x_end": -0.216,
+    "t_pre": 11,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2042,
+    "ee_minus_cube_pre": [
+     0.0257,
+     -0.0052
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0835
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.1174
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.983,
+      "goal_dist_drop": 0.0011
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.0155
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D1_teacheroff_R1.npz",
+    "ep": 93,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.1286,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2154,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1345,
+    "ee_minus_cube_pre": [
+     0.0283,
+     0.0216
+    ],
+    "entry_pushes": [
+     {
+      "t": 11,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.453,
+      "goal_dist_drop": 0.006
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.982,
+      "goal_dist_drop": 0.0741
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.998,
+      "goal_dist_drop": 0.0917
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.913,
+      "goal_dist_drop": 0.0131
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.436,
+      "goal_dist_drop": -0.0431
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.851,
+      "goal_dist_drop": -0.0327
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 1,
+    "t_star": 13,
+    "ever_recoverable": true,
+    "goal_x": 0.0518,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2393,
+    "t_pre": 12,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1371,
+    "ee_minus_cube_pre": [
+     0.0971,
+     -0.0074
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0222
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.864,
+      "goal_dist_drop": -0.0083
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 0,
+    "t_star": 15,
+    "ever_recoverable": true,
+    "goal_x": -0.2068,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2343,
+    "t_pre": 14,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1894,
+    "ee_minus_cube_pre": [
+     0.0217,
+     0.0262
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.954,
+      "goal_dist_drop": 0.0817
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.116,
+      "goal_dist_drop": 0.0007
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.429,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.98,
+      "goal_dist_drop": 0.0626
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 42,
+    "cube": 1,
+    "t_star": 5,
+    "ever_recoverable": true,
+    "goal_x": -0.1462,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2143,
+    "t_pre": 4,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1724,
+    "ee_minus_cube_pre": [
+     0.0113,
+     -0.0329
+    ],
+    "entry_pushes": [
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.482,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.95,
+      "goal_dist_drop": 0.0487
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.898,
+      "goal_dist_drop": 0.0681
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.826,
+      "goal_dist_drop": 0.0531
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 66,
+    "cube": 2,
+    "t_star": 18,
+    "ever_recoverable": true,
+    "goal_x": -0.1601,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2101,
+    "t_pre": 17,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1648,
+    "ee_minus_cube_pre": [
+     0.0766,
+     0.0033
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.014,
+      "goal_dist_drop": -0.0005
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.971,
+      "goal_dist_drop": 0.0711
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.959,
+      "goal_dist_drop": 0.0617
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.68,
+      "goal_dist_drop": 0.0124
+     },
+     {
+      "t": 17,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.117,
+      "goal_dist_drop": -0.0232
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 38,
+    "cube": 0,
+    "t_star": 6,
+    "ever_recoverable": true,
+    "goal_x": -0.1491,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2232,
+    "t_pre": 5,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1588,
+    "ee_minus_cube_pre": [
+     0.0251,
+     -0.026
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.889,
+      "goal_dist_drop": 0.0473
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.304,
+      "goal_dist_drop": -0.0089
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.794,
+      "goal_dist_drop": 0.0298
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.994,
+      "goal_dist_drop": 0.0846
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.715,
+      "goal_dist_drop": 0.0298
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0227
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 1,
+    "t_star": 22,
+    "ever_recoverable": true,
+    "goal_x": 0.113,
+    "goal_in_strip": false,
+    "cube_x_end": 0.064,
+    "t_pre": 21,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": 0.0645,
+    "ee_minus_cube_pre": [
+     0.0125,
+     -0.0398
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.64,
+      "goal_dist_drop": -0.0434
+     },
+     {
+      "t": 13,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.966,
+      "goal_dist_drop": -0.0113
+     },
+     {
+      "t": 20,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.997,
+      "goal_dist_drop": 0.005
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.679,
+      "goal_dist_drop": 0.0175
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 58,
+    "cube": 2,
+    "t_star": 93,
+    "ever_recoverable": true,
+    "goal_x": -0.2105,
+    "goal_in_strip": true,
+    "cube_x_end": -0.1812,
+    "t_pre": 92,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.197,
+    "ee_minus_cube_pre": [
+     -0.026,
+     -0.0088
+    ],
+    "entry_pushes": [
+     {
+      "t": 83,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.961,
+      "goal_dist_drop": -0.0037
+     },
+     {
+      "t": 84,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.975,
+      "goal_dist_drop": -0.016
+     },
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.029
+     },
+     {
+      "t": 86,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0259
+     },
+     {
+      "t": 87,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0217
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.591,
+      "goal_dist_drop": -0.0032
+     },
+     {
+      "t": 89,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.539,
+      "goal_dist_drop": 0.0098
+     },
+     {
+      "t": 90,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.212,
+      "goal_dist_drop": -0.0015
+     },
+     {
+      "t": 91,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.409,
+      "goal_dist_drop": -0.007
+     },
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.143,
+      "goal_dist_drop": -0.0032
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 89,
+    "ever_recoverable": true,
+    "goal_x": 0.1349,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1959,
+    "t_pre": 88,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1088,
+    "ee_minus_cube_pre": [
+     0.0359,
+     -0.0116
+    ],
+    "entry_pushes": [
+     {
+      "t": 87,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.994,
+      "goal_dist_drop": -0.0948
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.931,
+      "goal_dist_drop": -0.0608
+     },
+     {
+      "t": 89,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.885,
+      "goal_dist_drop": -0.0161
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D4_teacheroff_R1.npz",
+    "ep": 90,
+    "cube": 1,
+    "t_star": 40,
+    "ever_recoverable": true,
+    "goal_x": -0.1012,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2275,
+    "t_pre": 39,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1906,
+    "ee_minus_cube_pre": [
+     0.0248,
+     0.022
+    ],
+    "entry_pushes": [
+     {
+      "t": 38,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.674,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 39,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.374,
+      "goal_dist_drop": -0.0048
+     },
+     {
+      "t": 40,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.297,
+      "goal_dist_drop": -0.0031
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D6_teacheroff_R1.npz",
+    "ep": 54,
+    "cube": 2,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2063,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2357,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1981,
+    "ee_minus_cube_pre": [
+     0.029,
+     0.0287
+    ],
+    "entry_pushes": [
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.865,
+      "goal_dist_drop": 0.067
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.252,
+      "goal_dist_drop": 0.0049
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.297,
+      "goal_dist_drop": 0.0104
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.028,
+      "goal_dist_drop": -0.0058
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.819,
+      "goal_dist_drop": 0.053
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.499,
+      "goal_dist_drop": -0.0077
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.716,
+      "goal_dist_drop": 0.0279
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D6_teacheroff_R1.npz",
+    "ep": 59,
+    "cube": 1,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.0903,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2106,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1895,
+    "ee_minus_cube_pre": [
+     0.0243,
+     0.0191
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.814,
+      "goal_dist_drop": 0.0255
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.846,
+      "goal_dist_drop": 0.0445
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.488,
+      "goal_dist_drop": -0.0084
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.105,
+      "goal_dist_drop": 0.001
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.795,
+      "goal_dist_drop": 0.0275
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D7_teacheroff_R1.npz",
+    "ep": 14,
+    "cube": 1,
+    "t_star": 84,
+    "ever_recoverable": true,
+    "goal_x": -0.1737,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2159,
+    "t_pre": 83,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2124,
+    "ee_minus_cube_pre": [
+     0.0221,
+     0.0283
+    ],
+    "entry_pushes": [
+     {
+      "t": 78,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.166,
+      "goal_dist_drop": 0.0003
+     },
+     {
+      "t": 79,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.881,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 80,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.853,
+      "goal_dist_drop": -0.0035
+     },
+     {
+      "t": 82,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.992,
+      "goal_dist_drop": -0.0091
+     },
+     {
+      "t": 83,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.985,
+      "goal_dist_drop": -0.0031
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D7_teacheroff_R1.npz",
+    "ep": 18,
+    "cube": 0,
+    "t_star": 31,
+    "ever_recoverable": true,
+    "goal_x": 0.1099,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2191,
+    "t_pre": 30,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1619,
+    "ee_minus_cube_pre": [
+     0.0415,
+     -0.0065
+    ],
+    "entry_pushes": [
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.476,
+      "goal_dist_drop": 0.0153
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.04
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.951,
+      "goal_dist_drop": -0.0257
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.989,
+      "goal_dist_drop": -0.0514
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.94,
+      "goal_dist_drop": -0.0341
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.324,
+      "goal_dist_drop": -0.0146
+     },
+     {
+      "t": 27,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.677,
+      "goal_dist_drop": -0.0327
+     },
+     {
+      "t": 30,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.676,
+      "goal_dist_drop": -0.0106
+     },
+     {
+      "t": 31,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.956,
+      "goal_dist_drop": -0.0362
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   }
+  ]
+ },
+ "corr3_H00-H03@-0.17": {
+  "n_episodes": 384,
+  "n_failed": 48,
+  "n_unrecoverable_failure_cubes": 16,
+  "episodes_with_unrecoverable_failure": 15,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.312,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.375,
+  "among_ever_recoverable": {
+   "n": 16,
+   "direct_contact_reachable_at_t_pre": 0.375,
+   "alt_contact_only_at_t_pre": 0.625,
+   "completable_from_t_pre": 0.625,
+   "entry_by_ee_toward_base": 0.75,
+   "entry_goal_directed_overshoot": 0.562,
+   "entry_wrong_way": 0.625,
+   "t_star_quantiles": [
+    3.5,
+    16.5,
+    74.0
+   ],
+   "cube_x_pre_median": -0.166
+  },
+  "preventable_frac_of_unrecoverable": 0.625,
+  "rows": [
+   {
+    "file": "hvo_H00_teacheroff_R1.npz",
+    "ep": 13,
+    "cube": 2,
+    "t_star": 10,
+    "ever_recoverable": true,
+    "goal_x": 0.1353,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1898,
+    "t_pre": 9,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1299,
+    "ee_minus_cube_pre": [
+     0.0607,
+     0.0221
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.977,
+      "goal_dist_drop": -0.044
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.929,
+      "goal_dist_drop": -0.0354
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0161
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H00_teacheroff_R1.npz",
+    "ep": 66,
+    "cube": 2,
+    "t_star": 26,
+    "ever_recoverable": true,
+    "goal_x": -0.0769,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1926,
+    "t_pre": 25,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1908,
+    "ee_minus_cube_pre": [
+     0.0233,
+     0.0164
+    ],
+    "entry_pushes": [
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.936,
+      "goal_dist_drop": -0.0122
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.797,
+      "goal_dist_drop": -0.0167
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.084,
+      "goal_dist_drop": -0.0005
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.385,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.896,
+      "goal_dist_drop": 0.0085
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0038
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.902,
+      "goal_dist_drop": -0.0089
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.842,
+      "goal_dist_drop": 0.0057
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H01_teacheroff_R1.npz",
+    "ep": 28,
+    "cube": 2,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.128,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2259,
+    "t_pre": 2,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1498,
+    "ee_minus_cube_pre": [
+     0.0254,
+     0.0128
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.949,
+      "goal_dist_drop": -0.0248
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0499
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.578,
+      "goal_dist_drop": -0.0322
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.742,
+      "goal_dist_drop": -0.0124
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H01_teacheroff_R1.npz",
+    "ep": 82,
+    "cube": 0,
+    "t_star": 13,
+    "ever_recoverable": true,
+    "goal_x": -0.1333,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2152,
+    "t_pre": 12,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1923,
+    "ee_minus_cube_pre": [
+     0.0124,
+     0.0334
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.969,
+      "goal_dist_drop": 0.0426
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.249,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.832,
+      "goal_dist_drop": 0.0783
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.141,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.583,
+      "goal_dist_drop": 0.0087
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.779,
+      "goal_dist_drop": 0.0054
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 2,
+    "t_star": 89,
+    "ever_recoverable": true,
+    "goal_x": -0.2019,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2222,
+    "t_pre": 88,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2208,
+    "ee_minus_cube_pre": [
+     -0.0101,
+     0.0323
+    ],
+    "entry_pushes": [
+     {
+      "t": 82,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.958,
+      "goal_dist_drop": 0.0132
+     },
+     {
+      "t": 83,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.831,
+      "goal_dist_drop": 0.0146
+     },
+     {
+      "t": 84,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.693,
+      "goal_dist_drop": 0.0021
+     },
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.063,
+      "goal_dist_drop": -0.0014
+     },
+     {
+      "t": 87,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.337,
+      "goal_dist_drop": -0.0073
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.782,
+      "goal_dist_drop": -0.0182
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 31,
+    "cube": 0,
+    "t_star": 4,
+    "ever_recoverable": true,
+    "goal_x": -0.0604,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2118,
+    "t_pre": 3,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.15,
+    "ee_minus_cube_pre": [
+     0.0267,
+     -0.0225
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.526,
+      "goal_dist_drop": 0.0196
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.45,
+      "goal_dist_drop": 0.0202
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.56,
+      "goal_dist_drop": -0.0321
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0139
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 31,
+    "cube": 1,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.1398,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2017,
+    "t_pre": 2,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1109,
+    "ee_minus_cube_pre": [
+     0.0586,
+     -0.0465
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0086
+     },
+     {
+      "t": 2,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0824
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.998,
+      "goal_dist_drop": -0.0386
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 47,
+    "cube": 2,
+    "t_star": 17,
+    "ever_recoverable": true,
+    "goal_x": -0.205,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2179,
+    "t_pre": 16,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1991,
+    "ee_minus_cube_pre": [
+     0.0292,
+     -0.0157
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.986,
+      "goal_dist_drop": 0.0791
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.413,
+      "goal_dist_drop": 0.0085
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.972,
+      "goal_dist_drop": 0.084
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.408,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.946,
+      "goal_dist_drop": 0.0788
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.475,
+      "goal_dist_drop": 0.008
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.216,
+      "goal_dist_drop": -0.001
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 53,
+    "cube": 0,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": 0.0637,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2117,
+    "t_pre": 19,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1728,
+    "ee_minus_cube_pre": [
+     0.0261,
+     -0.0035
+    ],
+    "entry_pushes": [
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.368,
+      "goal_dist_drop": -0.0135
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.219,
+      "goal_dist_drop": 0.0077
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.269,
+      "goal_dist_drop": -0.0087
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0096
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.732,
+      "goal_dist_drop": 0.0489
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.907,
+      "goal_dist_drop": 0.0763
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.23,
+      "goal_dist_drop": 0.0016
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.554,
+      "goal_dist_drop": 0.0245
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.993,
+      "goal_dist_drop": -0.0078
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.99,
+      "goal_dist_drop": -0.0227
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0047
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 65,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": 0.071,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1849,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.122,
+    "ee_minus_cube_pre": [
+     0.0765,
+     0.0021
+    ],
+    "entry_pushes": [
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.941,
+      "goal_dist_drop": -0.0591
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 20,
+    "cube": 0,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.0213,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2212,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1236,
+    "ee_minus_cube_pre": [
+     0.0635,
+     -0.0057
+    ],
+    "entry_pushes": [
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.894,
+      "goal_dist_drop": 0.0531
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.994,
+      "goal_dist_drop": 0.0809
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.576,
+      "goal_dist_drop": 0.0022
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.108,
+      "goal_dist_drop": -0.0134
+     },
+     {
+      "t": 13,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.992,
+      "goal_dist_drop": -0.0181
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.851,
+      "goal_dist_drop": -0.0663
+     },
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.971,
+      "goal_dist_drop": -0.0715
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.947,
+      "goal_dist_drop": -0.0083
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 29,
+    "cube": 2,
+    "t_star": 42,
+    "ever_recoverable": true,
+    "goal_x": -0.1967,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2098,
+    "t_pre": 41,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1999,
+    "ee_minus_cube_pre": [
+     0.0263,
+     0.0213
+    ],
+    "entry_pushes": [
+     {
+      "t": 32,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.919,
+      "goal_dist_drop": 0.0085
+     },
+     {
+      "t": 33,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.797,
+      "goal_dist_drop": 0.012
+     },
+     {
+      "t": 34,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.901,
+      "goal_dist_drop": -0.0045
+     },
+     {
+      "t": 35,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.937,
+      "goal_dist_drop": 0.0147
+     },
+     {
+      "t": 36,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.029,
+      "goal_dist_drop": 0.0001
+     },
+     {
+      "t": 40,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.997,
+      "goal_dist_drop": 0.0379
+     },
+     {
+      "t": 41,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.896,
+      "goal_dist_drop": 0.0115
+     },
+     {
+      "t": 42,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.226,
+      "goal_dist_drop": -0.0008
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 32,
+    "cube": 2,
+    "t_star": 90,
+    "ever_recoverable": true,
+    "goal_x": -0.1231,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2162,
+    "t_pre": 89,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1589,
+    "ee_minus_cube_pre": [
+     0.0363,
+     0.023
+    ],
+    "entry_pushes": [
+     {
+      "t": 83,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.281,
+      "goal_dist_drop": -0.0016
+     },
+     {
+      "t": 86,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.235,
+      "goal_dist_drop": -0.0015
+     },
+     {
+      "t": 88,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.138,
+      "goal_dist_drop": -0.0007
+     },
+     {
+      "t": 89,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.035,
+      "goal_dist_drop": -0.0052
+     },
+     {
+      "t": 90,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.469,
+      "goal_dist_drop": 0.0039
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 46,
+    "cube": 0,
+    "t_star": 47,
+    "ever_recoverable": true,
+    "goal_x": 0.0737,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2091,
+    "t_pre": 46,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1592,
+    "ee_minus_cube_pre": [
+     0.0115,
+     -0.0354
+    ],
+    "entry_pushes": [
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.247,
+      "goal_dist_drop": -0.0135
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.111,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.003,
+      "goal_dist_drop": -0.0039
+     },
+     {
+      "t": 47,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.21,
+      "goal_dist_drop": -0.0051
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 59,
+    "cube": 1,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2116,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2161,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1952,
+    "ee_minus_cube_pre": [
+     0.0227,
+     0.0175
+    ],
+    "entry_pushes": [
+     {
+      "t": 4,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.842,
+      "goal_dist_drop": 0.0072
+     },
+     {
+      "t": 5,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.65,
+      "goal_dist_drop": 0.0313
+     },
+     {
+      "t": 6,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.05,
+      "goal_dist_drop": 0.0001
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.341,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.917,
+      "goal_dist_drop": 0.0383
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.469,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.462,
+      "goal_dist_drop": 0.0071
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 88,
+    "cube": 1,
+    "t_star": 59,
+    "ever_recoverable": true,
+    "goal_x": -0.2122,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2414,
+    "t_pre": 58,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.2051,
+    "ee_minus_cube_pre": [
+     0.0309,
+     -0.0149
+    ],
+    "entry_pushes": [
+     {
+      "t": 52,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.016
+     },
+     {
+      "t": 54,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.816,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 57,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.988,
+      "goal_dist_drop": -0.018
+     },
+     {
+      "t": 58,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.707,
+      "goal_dist_drop": -0.0093
+     },
+     {
+      "t": 59,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.655,
+      "goal_dist_drop": -0.0058
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   }
+  ]
+ },
+ "corr3_D0-D7@-0.19": {
+  "n_episodes": 768,
+  "n_failed": 80,
+  "n_unrecoverable_failure_cubes": 31,
+  "episodes_with_unrecoverable_failure": 29,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.362,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.226,
+  "among_ever_recoverable": {
+   "n": 31,
+   "direct_contact_reachable_at_t_pre": 0.226,
+   "alt_contact_only_at_t_pre": 0.774,
+   "completable_from_t_pre": 0.645,
+   "entry_by_ee_toward_base": 0.903,
+   "entry_goal_directed_overshoot": 0.645,
+   "entry_wrong_way": 0.806,
+   "t_star_quantiles": [
+    6.0,
+    18.0,
+    95.0
+   ],
+   "cube_x_pre_median": -0.1859
+  },
+  "preventable_frac_of_unrecoverable": 0.645,
+  "rows": [
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 25,
+    "cube": 1,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.0729,
+    "goal_in_strip": false,
+    "cube_x_end": -0.213,
+    "t_pre": 2,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1414,
+    "ee_minus_cube_pre": [
+     0.0256,
+     -0.0057
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.913,
+      "goal_dist_drop": -0.0207
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.998,
+      "goal_dist_drop": -0.0507
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0419
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.936,
+      "goal_dist_drop": -0.0276
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 30,
+    "cube": 2,
+    "t_star": 8,
+    "ever_recoverable": true,
+    "goal_x": -0.1256,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2228,
+    "t_pre": 7,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2111,
+    "ee_minus_cube_pre": [
+     0.0223,
+     0.026
+    ],
+    "entry_pushes": [
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.87,
+      "goal_dist_drop": 0.0299
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.639,
+      "goal_dist_drop": -0.0198
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.798,
+      "goal_dist_drop": 0.0352
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.023
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.647,
+      "goal_dist_drop": -0.0084
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D0_teacheroff_R1.npz",
+    "ep": 50,
+    "cube": 2,
+    "t_star": 29,
+    "ever_recoverable": true,
+    "goal_x": -0.1261,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2399,
+    "t_pre": 28,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1674,
+    "ee_minus_cube_pre": [
+     0.0244,
+     0.019
+    ],
+    "entry_pushes": [
+     {
+      "t": 24,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.624,
+      "goal_dist_drop": 0.0066
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.556,
+      "goal_dist_drop": 0.0123
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.107,
+      "goal_dist_drop": -0.0003
+     },
+     {
+      "t": 27,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.688,
+      "goal_dist_drop": -0.0078
+     },
+     {
+      "t": 28,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.376,
+      "goal_dist_drop": -0.0214
+     },
+     {
+      "t": 29,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.022,
+      "goal_dist_drop": -0.001
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 13,
+    "cube": 1,
+    "t_star": 33,
+    "ever_recoverable": true,
+    "goal_x": -0.0345,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2422,
+    "t_pre": 32,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.2025,
+    "ee_minus_cube_pre": [
+     0.0329,
+     -0.0163
+    ],
+    "entry_pushes": [
+     {
+      "t": 32,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.741,
+      "goal_dist_drop": -0.009
+     },
+     {
+      "t": 33,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.877,
+      "goal_dist_drop": -0.0084
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 74,
+    "cube": 2,
+    "t_star": 48,
+    "ever_recoverable": true,
+    "goal_x": -0.1402,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2351,
+    "t_pre": 47,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1859,
+    "ee_minus_cube_pre": [
+     0.0338,
+     0.0069
+    ],
+    "entry_pushes": [
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.256,
+      "goal_dist_drop": -0.0081
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.837,
+      "goal_dist_drop": 0.0046
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.719,
+      "goal_dist_drop": -0.0093
+     },
+     {
+      "t": 47,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.667,
+      "goal_dist_drop": -0.0144
+     },
+     {
+      "t": 48,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.535,
+      "goal_dist_drop": -0.0141
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D1_teacheroff_R1.npz",
+    "ep": 79,
+    "cube": 1,
+    "t_star": 9,
+    "ever_recoverable": true,
+    "goal_x": -0.0324,
+    "goal_in_strip": false,
+    "cube_x_end": -0.201,
+    "t_pre": 8,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1705,
+    "ee_minus_cube_pre": [
+     0.0171,
+     0.0405
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.401,
+      "goal_dist_drop": -0.0097
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.49,
+      "goal_dist_drop": 0.0259
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 22,
+    "cube": 0,
+    "t_star": 99,
+    "ever_recoverable": true,
+    "goal_x": -0.0916,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1861,
+    "t_pre": 98,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1768,
+    "ee_minus_cube_pre": [
+     -0.02,
+     0.0376
+    ],
+    "entry_pushes": [
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.971,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.8,
+      "goal_dist_drop": -0.0093
+     },
+     {
+      "t": 98,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.649,
+      "goal_dist_drop": -0.0069
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 0,
+    "t_star": 20,
+    "ever_recoverable": true,
+    "goal_x": -0.2087,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2282,
+    "t_pre": 19,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1993,
+    "ee_minus_cube_pre": [
+     0.0242,
+     0.0126
+    ],
+    "entry_pushes": [
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.39,
+      "goal_dist_drop": 0.0049
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.958,
+      "goal_dist_drop": 0.0832
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.328,
+      "goal_dist_drop": 0.0031
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.353,
+      "goal_dist_drop": 0.0031
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.385,
+      "goal_dist_drop": -0.0103
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 45,
+    "cube": 1,
+    "t_star": 4,
+    "ever_recoverable": true,
+    "goal_x": 0.1368,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2272,
+    "t_pre": 3,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1729,
+    "ee_minus_cube_pre": [
+     0.0266,
+     0.017
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0325
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.952,
+      "goal_dist_drop": -0.0689
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.985,
+      "goal_dist_drop": -0.0154
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.019
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.998,
+      "goal_dist_drop": -0.0178
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 66,
+    "cube": 2,
+    "t_star": 17,
+    "ever_recoverable": true,
+    "goal_x": -0.1603,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2404,
+    "t_pre": 16,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1914,
+    "ee_minus_cube_pre": [
+     0.0658,
+     -0.0083
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.972,
+      "goal_dist_drop": 0.0664
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.981,
+      "goal_dist_drop": 0.0692
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.217,
+      "goal_dist_drop": -0.0011
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.007,
+      "goal_dist_drop": -0.0004
+     },
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.019,
+      "goal_dist_drop": -0.0204
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.564,
+      "goal_dist_drop": -0.0078
+     },
+     {
+      "t": 17,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.231,
+      "goal_dist_drop": -0.0142
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D2_teacheroff_R1.npz",
+    "ep": 71,
+    "cube": 2,
+    "t_star": 13,
+    "ever_recoverable": true,
+    "goal_x": -0.0682,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2364,
+    "t_pre": 12,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1514,
+    "ee_minus_cube_pre": [
+     0.0635,
+     0.0203
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.464,
+      "goal_dist_drop": 0.0042
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.592,
+      "goal_dist_drop": 0.0075
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.597,
+      "goal_dist_drop": -0.0383
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0389
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.928,
+      "goal_dist_drop": -0.0335
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 5,
+    "cube": 2,
+    "t_star": 10,
+    "ever_recoverable": true,
+    "goal_x": -0.0667,
+    "goal_in_strip": false,
+    "cube_x_end": -0.212,
+    "t_pre": 9,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1654,
+    "ee_minus_cube_pre": [
+     0.027,
+     0.0007
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.51,
+      "goal_dist_drop": 0.0193
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.464,
+      "goal_dist_drop": -0.018
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.259,
+      "goal_dist_drop": -0.0175
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.191,
+      "goal_dist_drop": 0.0006
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 0,
+    "t_star": 27,
+    "ever_recoverable": true,
+    "goal_x": -0.0641,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2356,
+    "t_pre": 26,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2072,
+    "ee_minus_cube_pre": [
+     0.0283,
+     0.0415
+    ],
+    "entry_pushes": [
+     {
+      "t": 18,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.807,
+      "goal_dist_drop": 0.0216
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.964,
+      "goal_dist_drop": 0.0434
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.838,
+      "goal_dist_drop": -0.0199
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.436,
+      "goal_dist_drop": 0.0104
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.211,
+      "goal_dist_drop": -0.0012
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.728,
+      "goal_dist_drop": 0.0028
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.648,
+      "goal_dist_drop": 0.0062
+     },
+     {
+      "t": 27,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.82,
+      "goal_dist_drop": 0.0197
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 38,
+    "cube": 1,
+    "t_star": 18,
+    "ever_recoverable": true,
+    "goal_x": -0.1177,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2173,
+    "t_pre": 17,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.206,
+    "ee_minus_cube_pre": [
+     0.0325,
+     -0.0152
+    ],
+    "entry_pushes": [
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.49,
+      "goal_dist_drop": 0.0125
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.692,
+      "goal_dist_drop": 0.0022
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.364,
+      "goal_dist_drop": -0.0037
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.063,
+      "goal_dist_drop": -0.0004
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D3_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 6,
+    "ever_recoverable": true,
+    "goal_x": 0.1349,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2333,
+    "t_pre": 5,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1642,
+    "ee_minus_cube_pre": [
+     0.0629,
+     0.026
+    ],
+    "entry_pushes": [
+     {
+      "t": 4,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.7,
+      "goal_dist_drop": -0.0425
+     },
+     {
+      "t": 5,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.609,
+      "goal_dist_drop": -0.0515
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 1,
+    "t_star": 26,
+    "ever_recoverable": true,
+    "goal_x": -0.2083,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2249,
+    "t_pre": 25,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2106,
+    "ee_minus_cube_pre": [
+     0.0248,
+     0.0109
+    ],
+    "entry_pushes": [
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.598,
+      "goal_dist_drop": 0.0322
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.884,
+      "goal_dist_drop": 0.0491
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.32,
+      "goal_dist_drop": 0.0067
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.573,
+      "goal_dist_drop": -0.0206
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.666,
+      "goal_dist_drop": 0.0237
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0095
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.892,
+      "goal_dist_drop": 0.0203
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.771,
+      "goal_dist_drop": 0.0035
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.065,
+      "goal_dist_drop": 0.0004
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.107,
+      "goal_dist_drop": 0.0007
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 48,
+    "cube": 2,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.0625,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2286,
+    "t_pre": 2,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1771,
+    "ee_minus_cube_pre": [
+     0.0257,
+     0.0125
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0376
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.0593
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0343
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 61,
+    "cube": 0,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2131,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2298,
+    "t_pre": 11,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1907,
+    "ee_minus_cube_pre": [
+     0.0186,
+     0.0314
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.114,
+      "goal_dist_drop": 0.001
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.975,
+      "goal_dist_drop": 0.0972
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.286,
+      "goal_dist_drop": 0.004
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.498,
+      "goal_dist_drop": 0.01
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.956,
+      "goal_dist_drop": 0.0246
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D4_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 77,
+    "ever_recoverable": true,
+    "goal_x": 0.0184,
+    "goal_in_strip": false,
+    "cube_x_end": -0.205,
+    "t_pre": 76,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1838,
+    "ee_minus_cube_pre": [
+     0.0231,
+     0.0019
+    ],
+    "entry_pushes": [
+     {
+      "t": 69,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.933,
+      "goal_dist_drop": -0.0195
+     },
+     {
+      "t": 70,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.979,
+      "goal_dist_drop": -0.0092
+     },
+     {
+      "t": 71,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.954,
+      "goal_dist_drop": -0.0257
+     },
+     {
+      "t": 72,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0261
+     },
+     {
+      "t": 73,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.034
+     },
+     {
+      "t": 74,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.923,
+      "goal_dist_drop": -0.0084
+     },
+     {
+      "t": 75,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.499,
+      "goal_dist_drop": -0.0079
+     },
+     {
+      "t": 76,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.941,
+      "goal_dist_drop": -0.0043
+     },
+     {
+      "t": 77,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.969,
+      "goal_dist_drop": -0.0093
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 12,
+    "cube": 2,
+    "t_star": 17,
+    "ever_recoverable": true,
+    "goal_x": -0.0315,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2396,
+    "t_pre": 16,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1674,
+    "ee_minus_cube_pre": [
+     0.0565,
+     0.0474
+    ],
+    "entry_pushes": [
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.569,
+      "goal_dist_drop": -0.0113
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.292,
+      "goal_dist_drop": -0.0127
+     },
+     {
+      "t": 17,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.25,
+      "goal_dist_drop": -0.0119
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 20,
+    "cube": 0,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.205,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2213,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1981,
+    "ee_minus_cube_pre": [
+     0.0171,
+     0.0433
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.17,
+      "goal_dist_drop": 0.0018
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.079,
+      "goal_dist_drop": -0.0112
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.919,
+      "goal_dist_drop": 0.038
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.899,
+      "goal_dist_drop": 0.0311
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.967,
+      "goal_dist_drop": 0.0442
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 63,
+    "cube": 0,
+    "t_star": 47,
+    "ever_recoverable": true,
+    "goal_x": 0.0188,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2171,
+    "t_pre": 46,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.197,
+    "ee_minus_cube_pre": [
+     0.0337,
+     0.0105
+    ],
+    "entry_pushes": [
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.032,
+      "goal_dist_drop": 0.0001
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.76,
+      "goal_dist_drop": -0.0043
+     },
+     {
+      "t": 47,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.113,
+      "goal_dist_drop": 0.0012
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D5_teacheroff_R1.npz",
+    "ep": 75,
+    "cube": 2,
+    "t_star": 99,
+    "ever_recoverable": true,
+    "goal_x": -0.2036,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2358,
+    "t_pre": 98,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1952,
+    "ee_minus_cube_pre": [
+     0.0357,
+     0.013
+    ],
+    "entry_pushes": [
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.887,
+      "goal_dist_drop": 0.0063
+     },
+     {
+      "t": 93,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.207,
+      "goal_dist_drop": 0.0032
+     },
+     {
+      "t": 94,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.379,
+      "goal_dist_drop": 0.0093
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.025,
+      "goal_dist_drop": -0.0
+     },
+     {
+      "t": 96,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.827,
+      "goal_dist_drop": 0.0463
+     },
+     {
+      "t": 97,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.218,
+      "goal_dist_drop": -0.0014
+     },
+     {
+      "t": 98,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.195,
+      "goal_dist_drop": 0.0018
+     },
+     {
+      "t": 99,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.039,
+      "goal_dist_drop": -0.0014
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 0,
+    "t_star": 11,
+    "ever_recoverable": true,
+    "goal_x": -0.1365,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2309,
+    "t_pre": 10,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1366,
+    "ee_minus_cube_pre": [
+     0.0226,
+     -0.0241
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0374
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.988,
+      "goal_dist_drop": 0.0775
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.385,
+      "goal_dist_drop": -0.0534
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.853,
+      "goal_dist_drop": -0.0303
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 0,
+    "t_star": 98,
+    "ever_recoverable": true,
+    "goal_x": -0.1364,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2051,
+    "t_pre": 97,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1928,
+    "ee_minus_cube_pre": [
+     -0.0134,
+     -0.0513
+    ],
+    "entry_pushes": [
+     {
+      "t": 92,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.222,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 93,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.866,
+      "goal_dist_drop": 0.0365
+     },
+     {
+      "t": 94,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.441,
+      "goal_dist_drop": -0.022
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.765,
+      "goal_dist_drop": -0.0125
+     },
+     {
+      "t": 96,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.869,
+      "goal_dist_drop": -0.0111
+     },
+     {
+      "t": 97,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.057,
+      "goal_dist_drop": -0.0
+     },
+     {
+      "t": 98,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.875,
+      "goal_dist_drop": -0.0045
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 1,
+    "t_star": 94,
+    "ever_recoverable": true,
+    "goal_x": -0.0826,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2034,
+    "t_pre": 93,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1168,
+    "ee_minus_cube_pre": [
+     0.061,
+     -0.0414
+    ],
+    "entry_pushes": [
+     {
+      "t": 84,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.761,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.726,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 92,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.678,
+      "goal_dist_drop": -0.0104
+     },
+     {
+      "t": 93,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.188,
+      "goal_dist_drop": -0.0244
+     },
+     {
+      "t": 94,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.899,
+      "goal_dist_drop": -0.0227
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 36,
+    "cube": 2,
+    "t_star": 95,
+    "ever_recoverable": true,
+    "goal_x": -0.1897,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2441,
+    "t_pre": 94,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2069,
+    "ee_minus_cube_pre": [
+     0.098,
+     -0.0306
+    ],
+    "entry_pushes": [
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.596,
+      "goal_dist_drop": -0.0059
+     },
+     {
+      "t": 86,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.751,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 92,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.931,
+      "goal_dist_drop": 0.0086
+     },
+     {
+      "t": 93,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.816,
+      "goal_dist_drop": 0.0089
+     },
+     {
+      "t": 94,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.762,
+      "goal_dist_drop": -0.0217
+     },
+     {
+      "t": 95,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0117
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 57,
+    "cube": 0,
+    "t_star": 8,
+    "ever_recoverable": true,
+    "goal_x": -0.066,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2131,
+    "t_pre": 7,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1748,
+    "ee_minus_cube_pre": [
+     0.0264,
+     -0.0182
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.996,
+      "goal_dist_drop": -0.0179
+     },
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": -0.061,
+      "goal_dist_drop": -0.0026
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.968,
+      "goal_dist_drop": 0.0603
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.117,
+      "goal_dist_drop": -0.0055
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.567,
+      "goal_dist_drop": 0.0283
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.218,
+      "goal_dist_drop": -0.0044
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.472,
+      "goal_dist_drop": -0.0158
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.481,
+      "goal_dist_drop": -0.0154
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.784,
+      "goal_dist_drop": -0.0086
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D6_teacheroff_R1.npz",
+    "ep": 95,
+    "cube": 0,
+    "t_star": 27,
+    "ever_recoverable": true,
+    "goal_x": 0.0865,
+    "goal_in_strip": false,
+    "cube_x_end": -0.207,
+    "t_pre": 26,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1864,
+    "ee_minus_cube_pre": [
+     0.034,
+     -0.0347
+    ],
+    "entry_pushes": [
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0445
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.666,
+      "goal_dist_drop": -0.024
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.887,
+      "goal_dist_drop": -0.0479
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0161
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.933,
+      "goal_dist_drop": 0.0041
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.693,
+      "goal_dist_drop": -0.0174
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.207,
+      "goal_dist_drop": -0.0046
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.429,
+      "goal_dist_drop": -0.0081
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D7_teacheroff_R1.npz",
+    "ep": 30,
+    "cube": 1,
+    "t_star": 78,
+    "ever_recoverable": true,
+    "goal_x": -0.0274,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2201,
+    "t_pre": 77,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2082,
+    "ee_minus_cube_pre": [
+     0.0227,
+     0.0203
+    ],
+    "entry_pushes": [
+     {
+      "t": 70,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.93,
+      "goal_dist_drop": 0.0032
+     },
+     {
+      "t": 71,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.946,
+      "goal_dist_drop": -0.0031
+     },
+     {
+      "t": 76,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.615,
+      "goal_dist_drop": 0.006
+     },
+     {
+      "t": 77,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.943,
+      "goal_dist_drop": -0.0086
+     },
+     {
+      "t": 78,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.745,
+      "goal_dist_drop": 0.0063
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxc_D7_teacheroff_R1.npz",
+    "ep": 95,
+    "cube": 2,
+    "t_star": 14,
+    "ever_recoverable": true,
+    "goal_x": 0.0269,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2146,
+    "t_pre": 13,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": 0.0141,
+    "ee_minus_cube_pre": [
+     0.0261,
+     0.0118
+    ],
+    "entry_pushes": [
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.979,
+      "goal_dist_drop": 0.0825
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.727,
+      "goal_dist_drop": 0.0011
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.427,
+      "goal_dist_drop": -0.3731
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.954,
+      "goal_dist_drop": 0.0834
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   }
+  ]
+ },
+ "ctl10k_D0-D7@-0.19": {
+  "n_episodes": 768,
+  "n_failed": 91,
+  "n_unrecoverable_failure_cubes": 14,
+  "episodes_with_unrecoverable_failure": 14,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.154,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.357,
+  "among_ever_recoverable": {
+   "n": 14,
+   "direct_contact_reachable_at_t_pre": 0.286,
+   "alt_contact_only_at_t_pre": 0.714,
+   "completable_from_t_pre": 0.571,
+   "entry_by_ee_toward_base": 0.929,
+   "entry_goal_directed_overshoot": 0.714,
+   "entry_wrong_way": 0.857,
+   "t_star_quantiles": [
+    12.0,
+    19.5,
+    88.2
+   ],
+   "cube_x_pre_median": -0.1996
+  },
+  "preventable_frac_of_unrecoverable": 0.571,
+  "rows": [
+   {
+    "file": "dxk_D0_teacheroff_R1.npz",
+    "ep": 5,
+    "cube": 1,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.1812,
+    "goal_in_strip": true,
+    "cube_x_end": -0.216,
+    "t_pre": 11,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2042,
+    "ee_minus_cube_pre": [
+     0.0257,
+     -0.0052
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.0835
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.1174
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.983,
+      "goal_dist_drop": 0.0011
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.0155
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D1_teacheroff_R1.npz",
+    "ep": 93,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.1286,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2154,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1345,
+    "ee_minus_cube_pre": [
+     0.0283,
+     0.0216
+    ],
+    "entry_pushes": [
+     {
+      "t": 11,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.453,
+      "goal_dist_drop": 0.006
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.982,
+      "goal_dist_drop": 0.0741
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.998,
+      "goal_dist_drop": 0.0917
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.913,
+      "goal_dist_drop": 0.0131
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.436,
+      "goal_dist_drop": -0.0431
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.851,
+      "goal_dist_drop": -0.0327
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 1,
+    "t_star": 21,
+    "ever_recoverable": true,
+    "goal_x": 0.0518,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2393,
+    "t_pre": 20,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.177,
+    "ee_minus_cube_pre": [
+     0.0279,
+     0.012
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0222
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.864,
+      "goal_dist_drop": -0.0083
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.721,
+      "goal_dist_drop": -0.0041
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.989,
+      "goal_dist_drop": -0.0038
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.004
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.986,
+      "goal_dist_drop": -0.0119
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.019
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 0,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.2068,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2343,
+    "t_pre": 15,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2096,
+    "ee_minus_cube_pre": [
+     0.0074,
+     0.039
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.954,
+      "goal_dist_drop": 0.0817
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.116,
+      "goal_dist_drop": 0.0007
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.429,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.98,
+      "goal_dist_drop": 0.0626
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.078,
+      "goal_dist_drop": -0.0042
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 42,
+    "cube": 1,
+    "t_star": 6,
+    "ever_recoverable": true,
+    "goal_x": -0.1462,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2143,
+    "t_pre": 5,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.2011,
+    "ee_minus_cube_pre": [
+     0.0125,
+     -0.0312
+    ],
+    "entry_pushes": [
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.482,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.95,
+      "goal_dist_drop": 0.0487
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.898,
+      "goal_dist_drop": 0.0681
+     },
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.826,
+      "goal_dist_drop": 0.0531
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.491,
+      "goal_dist_drop": -0.0309
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D2_teacheroff_R1.npz",
+    "ep": 66,
+    "cube": 2,
+    "t_star": 18,
+    "ever_recoverable": true,
+    "goal_x": -0.1601,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2101,
+    "t_pre": 17,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1648,
+    "ee_minus_cube_pre": [
+     0.0766,
+     0.0033
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.014,
+      "goal_dist_drop": -0.0005
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.971,
+      "goal_dist_drop": 0.0711
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.959,
+      "goal_dist_drop": 0.0617
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.68,
+      "goal_dist_drop": 0.0124
+     },
+     {
+      "t": 17,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.117,
+      "goal_dist_drop": -0.0232
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 38,
+    "cube": 0,
+    "t_star": 97,
+    "ever_recoverable": true,
+    "goal_x": -0.1491,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2232,
+    "t_pre": 96,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.2059,
+    "ee_minus_cube_pre": [
+     0.0217,
+     -0.0026
+    ],
+    "entry_pushes": [
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.911,
+      "goal_dist_drop": 0.0069
+     },
+     {
+      "t": 89,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.58,
+      "goal_dist_drop": -0.0034
+     },
+     {
+      "t": 95,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.709,
+      "goal_dist_drop": 0.0128
+     },
+     {
+      "t": 96,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.817,
+      "goal_dist_drop": -0.0113
+     },
+     {
+      "t": 97,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.152,
+      "goal_dist_drop": -0.0011
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 41,
+    "cube": 1,
+    "t_star": 22,
+    "ever_recoverable": true,
+    "goal_x": 0.113,
+    "goal_in_strip": false,
+    "cube_x_end": 0.064,
+    "t_pre": 21,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": 0.0645,
+    "ee_minus_cube_pre": [
+     0.0125,
+     -0.0398
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.64,
+      "goal_dist_drop": -0.0434
+     },
+     {
+      "t": 13,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.966,
+      "goal_dist_drop": -0.0113
+     },
+     {
+      "t": 20,
+      "by_ee": false,
+      "toward_base": false,
+      "cos_goal": 0.997,
+      "goal_dist_drop": 0.005
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.679,
+      "goal_dist_drop": 0.0175
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "dxk_D3_teacheroff_R1.npz",
+    "ep": 81,
+    "cube": 2,
+    "t_star": 90,
+    "ever_recoverable": true,
+    "goal_x": 0.1349,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1959,
+    "t_pre": 89,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1725,
+    "ee_minus_cube_pre": [
+     0.0237,
+     -0.0254
+    ],
+    "entry_pushes": [
+     {
+      "t": 87,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.994,
+      "goal_dist_drop": -0.0948
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.931,
+      "goal_dist_drop": -0.0608
+     },
+     {
+      "t": 89,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.885,
+      "goal_dist_drop": -0.0161
+     },
+     {
+      "t": 90,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.482,
+      "goal_dist_drop": -0.0146
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D4_teacheroff_R1.npz",
+    "ep": 90,
+    "cube": 1,
+    "t_star": 41,
+    "ever_recoverable": true,
+    "goal_x": -0.1012,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2275,
+    "t_pre": 40,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2027,
+    "ee_minus_cube_pre": [
+     0.0198,
+     0.0271
+    ],
+    "entry_pushes": [
+     {
+      "t": 38,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.674,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 39,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.374,
+      "goal_dist_drop": -0.0048
+     },
+     {
+      "t": 40,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.297,
+      "goal_dist_drop": -0.0031
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D6_teacheroff_R1.npz",
+    "ep": 54,
+    "cube": 2,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2063,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2357,
+    "t_pre": 11,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1981,
+    "ee_minus_cube_pre": [
+     0.029,
+     0.0287
+    ],
+    "entry_pushes": [
+     {
+      "t": 5,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.865,
+      "goal_dist_drop": 0.067
+     },
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.252,
+      "goal_dist_drop": 0.0049
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.297,
+      "goal_dist_drop": 0.0104
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.028,
+      "goal_dist_drop": -0.0058
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.819,
+      "goal_dist_drop": 0.053
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.499,
+      "goal_dist_drop": -0.0077
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.716,
+      "goal_dist_drop": 0.0279
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D6_teacheroff_R1.npz",
+    "ep": 59,
+    "cube": 1,
+    "t_star": 13,
+    "ever_recoverable": true,
+    "goal_x": -0.0903,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2106,
+    "t_pre": 12,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2018,
+    "ee_minus_cube_pre": [
+     0.0071,
+     0.0518
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.814,
+      "goal_dist_drop": 0.0255
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.846,
+      "goal_dist_drop": 0.0445
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.488,
+      "goal_dist_drop": -0.0084
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.105,
+      "goal_dist_drop": 0.001
+     },
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.795,
+      "goal_dist_drop": 0.0275
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D7_teacheroff_R1.npz",
+    "ep": 14,
+    "cube": 1,
+    "t_star": 84,
+    "ever_recoverable": true,
+    "goal_x": -0.1737,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2159,
+    "t_pre": 83,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2124,
+    "ee_minus_cube_pre": [
+     0.0221,
+     0.0283
+    ],
+    "entry_pushes": [
+     {
+      "t": 78,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.166,
+      "goal_dist_drop": 0.0003
+     },
+     {
+      "t": 79,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.881,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 80,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.853,
+      "goal_dist_drop": -0.0035
+     },
+     {
+      "t": 82,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.992,
+      "goal_dist_drop": -0.0091
+     },
+     {
+      "t": 83,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.985,
+      "goal_dist_drop": -0.0031
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "dxk_D7_teacheroff_R1.npz",
+    "ep": 18,
+    "cube": 0,
+    "t_star": 32,
+    "ever_recoverable": true,
+    "goal_x": 0.1099,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2191,
+    "t_pre": 31,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1764,
+    "ee_minus_cube_pre": [
+     0.0242,
+     -0.0227
+    ],
+    "entry_pushes": [
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.04
+     },
+     {
+      "t": 23,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.951,
+      "goal_dist_drop": -0.0257
+     },
+     {
+      "t": 24,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.989,
+      "goal_dist_drop": -0.0514
+     },
+     {
+      "t": 25,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.94,
+      "goal_dist_drop": -0.0341
+     },
+     {
+      "t": 26,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.324,
+      "goal_dist_drop": -0.0146
+     },
+     {
+      "t": 27,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.677,
+      "goal_dist_drop": -0.0327
+     },
+     {
+      "t": 30,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.676,
+      "goal_dist_drop": -0.0106
+     },
+     {
+      "t": 31,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.956,
+      "goal_dist_drop": -0.0362
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   }
+  ]
+ },
+ "corr3_H00-H03@-0.19": {
+  "n_episodes": 384,
+  "n_failed": 48,
+  "n_unrecoverable_failure_cubes": 14,
+  "episodes_with_unrecoverable_failure": 13,
+  "frac_failed_episodes_with_unrecoverable_cube": 0.271,
+  "frac_ever_recoverable": 1.0,
+  "goal_in_strip_frac": 0.286,
+  "among_ever_recoverable": {
+   "n": 14,
+   "direct_contact_reachable_at_t_pre": 0.357,
+   "alt_contact_only_at_t_pre": 0.643,
+   "completable_from_t_pre": 0.571,
+   "entry_by_ee_toward_base": 0.714,
+   "entry_goal_directed_overshoot": 0.5,
+   "entry_wrong_way": 0.571,
+   "t_star_quantiles": [
+    4.3,
+    16.5,
+    80.30000000000003
+   ],
+   "cube_x_pre_median": -0.1943
+  },
+  "preventable_frac_of_unrecoverable": 0.571,
+  "rows": [
+   {
+    "file": "hvo_H00_teacheroff_R1.npz",
+    "ep": 13,
+    "cube": 2,
+    "t_star": 11,
+    "ever_recoverable": true,
+    "goal_x": 0.1353,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1898,
+    "t_pre": 10,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1661,
+    "ee_minus_cube_pre": [
+     0.0593,
+     0.0264
+    ],
+    "entry_pushes": [
+     {
+      "t": 8,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.977,
+      "goal_dist_drop": -0.044
+     },
+     {
+      "t": 9,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.929,
+      "goal_dist_drop": -0.0354
+     },
+     {
+      "t": 10,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.999,
+      "goal_dist_drop": -0.0161
+     },
+     {
+      "t": 11,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.857,
+      "goal_dist_drop": -0.0079
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H01_teacheroff_R1.npz",
+    "ep": 28,
+    "cube": 2,
+    "t_star": 3,
+    "ever_recoverable": true,
+    "goal_x": 0.128,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2259,
+    "t_pre": 2,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1498,
+    "ee_minus_cube_pre": [
+     0.0254,
+     0.0128
+    ],
+    "entry_pushes": [
+     {
+      "t": 0,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.949,
+      "goal_dist_drop": -0.0248
+     },
+     {
+      "t": 1,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -1.0,
+      "goal_dist_drop": -0.0499
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.578,
+      "goal_dist_drop": -0.0322
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.742,
+      "goal_dist_drop": -0.0124
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H01_teacheroff_R1.npz",
+    "ep": 82,
+    "cube": 0,
+    "t_star": 49,
+    "ever_recoverable": true,
+    "goal_x": -0.1333,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2152,
+    "t_pre": 48,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2109,
+    "ee_minus_cube_pre": [
+     0.023,
+     -0.0019
+    ],
+    "entry_pushes": [
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.986,
+      "goal_dist_drop": 0.0064
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.586,
+      "goal_dist_drop": 0.0034
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.967,
+      "goal_dist_drop": -0.0083
+     },
+     {
+      "t": 48,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.68,
+      "goal_dist_drop": 0.002
+     },
+     {
+      "t": 49,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.996,
+      "goal_dist_drop": -0.0062
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 19,
+    "cube": 2,
+    "t_star": 89,
+    "ever_recoverable": true,
+    "goal_x": -0.2019,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2222,
+    "t_pre": 88,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.2208,
+    "ee_minus_cube_pre": [
+     -0.0101,
+     0.0323
+    ],
+    "entry_pushes": [
+     {
+      "t": 82,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.958,
+      "goal_dist_drop": 0.0132
+     },
+     {
+      "t": 83,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.831,
+      "goal_dist_drop": 0.0146
+     },
+     {
+      "t": 84,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.693,
+      "goal_dist_drop": 0.0021
+     },
+     {
+      "t": 85,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.063,
+      "goal_dist_drop": -0.0014
+     },
+     {
+      "t": 87,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.337,
+      "goal_dist_drop": -0.0073
+     },
+     {
+      "t": 88,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.782,
+      "goal_dist_drop": -0.0182
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 31,
+    "cube": 0,
+    "t_star": 5,
+    "ever_recoverable": true,
+    "goal_x": -0.0604,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2118,
+    "t_pre": 4,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1997,
+    "ee_minus_cube_pre": [
+     0.0171,
+     -0.0334
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.526,
+      "goal_dist_drop": 0.0196
+     },
+     {
+      "t": 2,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.45,
+      "goal_dist_drop": 0.0202
+     },
+     {
+      "t": 3,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.56,
+      "goal_dist_drop": -0.0321
+     },
+     {
+      "t": 4,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0139
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 31,
+    "cube": 1,
+    "t_star": 4,
+    "ever_recoverable": true,
+    "goal_x": 0.1398,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2017,
+    "t_pre": 3,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.1847,
+    "ee_minus_cube_pre": [
+     0.0614,
+     -0.0341
+    ],
+    "entry_pushes": [
+     {
+      "t": 1,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.997,
+      "goal_dist_drop": -0.0086
+     },
+     {
+      "t": 2,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0824
+     },
+     {
+      "t": 3,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.998,
+      "goal_dist_drop": -0.0386
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 47,
+    "cube": 2,
+    "t_star": 17,
+    "ever_recoverable": true,
+    "goal_x": -0.205,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2179,
+    "t_pre": 16,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1991,
+    "ee_minus_cube_pre": [
+     0.0292,
+     -0.0157
+    ],
+    "entry_pushes": [
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.986,
+      "goal_dist_drop": 0.0791
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.413,
+      "goal_dist_drop": 0.0085
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.972,
+      "goal_dist_drop": 0.084
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.408,
+      "goal_dist_drop": 0.0074
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.946,
+      "goal_dist_drop": 0.0788
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.475,
+      "goal_dist_drop": 0.008
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.216,
+      "goal_dist_drop": -0.001
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 53,
+    "cube": 0,
+    "t_star": 22,
+    "ever_recoverable": true,
+    "goal_x": 0.0637,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2117,
+    "t_pre": 21,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1934,
+    "ee_minus_cube_pre": [
+     0.0177,
+     0.0381
+    ],
+    "entry_pushes": [
+     {
+      "t": 12,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.269,
+      "goal_dist_drop": -0.0087
+     },
+     {
+      "t": 13,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.995,
+      "goal_dist_drop": -0.0096
+     },
+     {
+      "t": 14,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.732,
+      "goal_dist_drop": 0.0489
+     },
+     {
+      "t": 15,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.907,
+      "goal_dist_drop": 0.0763
+     },
+     {
+      "t": 16,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.23,
+      "goal_dist_drop": 0.0016
+     },
+     {
+      "t": 17,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.554,
+      "goal_dist_drop": 0.0245
+     },
+     {
+      "t": 18,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.993,
+      "goal_dist_drop": -0.0078
+     },
+     {
+      "t": 19,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.99,
+      "goal_dist_drop": -0.0227
+     },
+     {
+      "t": 20,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.97,
+      "goal_dist_drop": -0.0047
+     },
+     {
+      "t": 21,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.427,
+      "goal_dist_drop": -0.0027
+     },
+     {
+      "t": 22,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.081,
+      "goal_dist_drop": -0.0008
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H02_teacheroff_R1.npz",
+    "ep": 65,
+    "cube": 2,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": 0.071,
+    "goal_in_strip": false,
+    "cube_x_end": -0.1849,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.122,
+    "ee_minus_cube_pre": [
+     0.0765,
+     0.0021
+    ],
+    "entry_pushes": [
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.941,
+      "goal_dist_drop": -0.0591
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 20,
+    "cube": 0,
+    "t_star": 16,
+    "ever_recoverable": true,
+    "goal_x": -0.0213,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2212,
+    "t_pre": 15,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": false,
+    "cube_x_pre": -0.1236,
+    "ee_minus_cube_pre": [
+     0.0635,
+     -0.0057
+    ],
+    "entry_pushes": [
+     {
+      "t": 6,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.894,
+      "goal_dist_drop": 0.0531
+     },
+     {
+      "t": 7,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.994,
+      "goal_dist_drop": 0.0809
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.576,
+      "goal_dist_drop": 0.0022
+     },
+     {
+      "t": 12,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.108,
+      "goal_dist_drop": -0.0134
+     },
+     {
+      "t": 13,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.992,
+      "goal_dist_drop": -0.0181
+     },
+     {
+      "t": 14,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.851,
+      "goal_dist_drop": -0.0663
+     },
+     {
+      "t": 15,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.971,
+      "goal_dist_drop": -0.0715
+     },
+     {
+      "t": 16,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.947,
+      "goal_dist_drop": -0.0083
+     }
+    ],
+    "entry_by_ee_toward_base": false,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 32,
+    "cube": 2,
+    "t_star": 100,
+    "ever_recoverable": true,
+    "goal_x": -0.1231,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2162,
+    "t_pre": 99,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": false,
+    "cube_x_pre": -0.2051,
+    "ee_minus_cube_pre": [
+     0.0656,
+     0.0229
+    ],
+    "entry_pushes": [
+     {
+      "t": 90,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.469,
+      "goal_dist_drop": 0.0039
+     },
+     {
+      "t": 91,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.449,
+      "goal_dist_drop": 0.0015
+     },
+     {
+      "t": 96,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.658,
+      "goal_dist_drop": -0.0026
+     },
+     {
+      "t": 99,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": -0.281,
+      "goal_dist_drop": -0.0034
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 46,
+    "cube": 0,
+    "t_star": 48,
+    "ever_recoverable": true,
+    "goal_x": 0.0737,
+    "goal_in_strip": false,
+    "cube_x_end": -0.2091,
+    "t_pre": 47,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.1846,
+    "ee_minus_cube_pre": [
+     0.0156,
+     -0.0353
+    ],
+    "entry_pushes": [
+     {
+      "t": 44,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.247,
+      "goal_dist_drop": -0.0135
+     },
+     {
+      "t": 45,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.111,
+      "goal_dist_drop": 0.0017
+     },
+     {
+      "t": 46,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.003,
+      "goal_dist_drop": -0.0039
+     },
+     {
+      "t": 47,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.21,
+      "goal_dist_drop": -0.0051
+     },
+     {
+      "t": 48,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.259,
+      "goal_dist_drop": 0.0057
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": false,
+    "entry_wrong_way": true
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 59,
+    "cube": 1,
+    "t_star": 12,
+    "ever_recoverable": true,
+    "goal_x": -0.2116,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2161,
+    "t_pre": 11,
+    "direct_contact_reachable": true,
+    "alt_contact_only": false,
+    "completable": true,
+    "cube_x_pre": -0.1952,
+    "ee_minus_cube_pre": [
+     0.0227,
+     0.0175
+    ],
+    "entry_pushes": [
+     {
+      "t": 4,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.842,
+      "goal_dist_drop": 0.0072
+     },
+     {
+      "t": 5,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.65,
+      "goal_dist_drop": 0.0313
+     },
+     {
+      "t": 6,
+      "by_ee": false,
+      "toward_base": true,
+      "cos_goal": 0.05,
+      "goal_dist_drop": 0.0001
+     },
+     {
+      "t": 8,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 0.341,
+      "goal_dist_drop": 0.0029
+     },
+     {
+      "t": 9,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.917,
+      "goal_dist_drop": 0.0383
+     },
+     {
+      "t": 10,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.469,
+      "goal_dist_drop": 0.0061
+     },
+     {
+      "t": 11,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.462,
+      "goal_dist_drop": 0.0071
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": false
+   },
+   {
+    "file": "hvo_H03_teacheroff_R1.npz",
+    "ep": 88,
+    "cube": 1,
+    "t_star": 60,
+    "ever_recoverable": true,
+    "goal_x": -0.2122,
+    "goal_in_strip": true,
+    "cube_x_end": -0.2414,
+    "t_pre": 59,
+    "direct_contact_reachable": false,
+    "alt_contact_only": true,
+    "completable": true,
+    "cube_x_pre": -0.2132,
+    "ee_minus_cube_pre": [
+     0.0258,
+     -0.0252
+    ],
+    "entry_pushes": [
+     {
+      "t": 52,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": 1.0,
+      "goal_dist_drop": 0.016
+     },
+     {
+      "t": 54,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.816,
+      "goal_dist_drop": -0.0049
+     },
+     {
+      "t": 57,
+      "by_ee": true,
+      "toward_base": false,
+      "cos_goal": -0.988,
+      "goal_dist_drop": -0.018
+     },
+     {
+      "t": 58,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.707,
+      "goal_dist_drop": -0.0093
+     },
+     {
+      "t": 59,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": -0.655,
+      "goal_dist_drop": -0.0058
+     },
+     {
+      "t": 60,
+      "by_ee": true,
+      "toward_base": true,
+      "cos_goal": 0.008,
+      "goal_dist_drop": -0.0002
+     }
+    ],
+    "entry_by_ee_toward_base": true,
+    "entry_goal_directed_overshoot": true,
+    "entry_wrong_way": true
+   }
+  ]
+ }
+}

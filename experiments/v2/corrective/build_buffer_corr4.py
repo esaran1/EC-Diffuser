@@ -25,7 +25,10 @@ def take(keep, budget, exact=False):
 
 def main(r2tag, r2sets, name):
     M = json.load(open(os.path.join(B.OUT, "corr3_manifest.json")))
-    k2, s2 = B.select(r2tag, r2sets, verify); k3, s3 = B.select(M["tag"], M["sets"], verify)
+    vnew = verify
+    if os.environ.get("NEW_VERIFY") == "prev":   # gates_prev.json: new half must also leave the target recoverable
+        from prevention_stage import verify_prev as vnew
+    k2, s2 = B.select(r2tag, r2sets, vnew); k3, s3 = B.select(M["tag"], M["sets"], verify)
     a, w2 = take(k2, TOTAL // 2); b, w3 = take(k3, TOTAL - w2, exact=True)
     stats = dict(round2=s2, corr3_verified=s3, round2_windows=w2, corr3_windows=w3, total_windows=w2 + w3,
                  total_target=TOTAL, round2_available_windows=int(sum(k["n_teacher"] for k in k2)),

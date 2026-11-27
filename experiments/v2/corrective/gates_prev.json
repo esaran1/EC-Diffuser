@@ -1,0 +1,66 @@
+{
+ "registered": "2026-11-26 ~19:40 EST, before ANY rollout with the prevention trigger or teacher v3m; sets P00-P07 (seeds 20281400-07) and PX00.. (seeds 20281500..) never used",
+ "experiment": "prv: reachability-aware PREVENTION corrections (PI approval 2026-11-26). Instead of recovering cubes from the base-side dead zone (physically infeasible, results/hover_route_closure.json), correct the corr3 student at the last recoverable states where the hand is positioned to push a cube toward that zone.",
+ "design_evidence_dev_only": {
+  "prevention_feasibility": "results/prevention_feasibility.json (D0-D7 and H00-H03 teacher-off logs; already-seen diagnostic data, not confirmation): corr3 35/80 failed episodes end with an unrecoverable unsolved cube (ctl10k 15/91); 100% of those cubes were recoverable earlier; entry by the EE pushing toward the base 87%; at the last recoverable step a goal-directed contact was reachable (71% only via a rotated contact); a recoverable straight goal-directed path existed in 63%",
+  "trigger_dev_stats": "on D0-D7 corr3: 0.255 fires/episode, recall of irreversible entries 0.55 (within 12 steps before entry), 15-step unrecoverable-precision 0.42 (transient included)"
+ },
+ "measured_workspace": "X_MIN = -0.17 (EE toward-base commands execute 0-1% beyond -0.19, 20% at [-0.19,-0.17), 43% at [-0.17,-0.15); results/hover_teacher_diag.json -> measured_workspace)",
+ "recoverable_definition": "prevention_feasibility.contact: solved, or a push direction within +-60 deg of the goal direction has its contact point (4 cm behind) inside the measured workspace, >= 4.6 cm from other cubes, with an edge-safe 3 cm sweep. Near-edge states are NOT treated as dangerous per se.",
+ "trigger": "corrective/prevention_trigger.py: cube unsolved, on table, recoverable now, recoverability margin toward the base <= 3 cm (moving it 3 cm or less in -x makes it unrecoverable), EE within 6 cm on its far (+x) side (x_EE - x_cube >= 1 cm). Causal (current state only). Privileged positions for training-time selection/labels only; the deployed policy never receives them. Collector --trigger prevent; segment cap 17, cooldown 5 (unchanged).",
+ "teacher": "corrective/teacher_v3m.py = teacher v3 with exactly two changes, generated mechanically from teacher_v3.py: (1) measured asymmetric workspace x >= -0.17 in every clip/reachability test; (2) a push direction is allowed only if a 5 cm push keeps the cube recoverable. Hand-written modification (not agent-generated); real actions through the normal OSC controller; same action interface (a_z = 0).",
+ "stage_F": {
+  "sets": "P00-P07, seeds 20281400-07, 96 episodes, 32 envs; never trained on; teacher-off run = held-out offline-gate states",
+  "rollouts": "pvo: corr3_ext s42@final teacher OFF + prevention trigger (observed); pvm: same + teacher v3m",
+  "scorer": "corrective/prevention_stage.py; all triggered segments in every denominator; unpaired comparison on the same sets"
+ },
+ "stage_F_gates": {
+  "PG1_min_events": 50,
+  "PG2_max_ratio": 0.5,
+  "PG2_note": "irreversible-entry rate after a trigger (unrecoverable within 20 steps and for the rest of the episode, target unsolved) with v3m <= 0.5 x the teacher-off rate AND bootstrap 90% CI of the difference upper bound < 0",
+  "PG3_progress_diff_min_m": 0.0,
+  "PG3_progress_ci_lower_min_m": -0.01,
+  "PG3_kept_frac_min": 0.30,
+  "PG3_note": "not freezing: mean 17-step target goal progress with v3m >= teacher-off progress (CI lower > -1 cm) and kept (filter + verify_segments + target recoverable at segment end) >= 0.30 of ALL triggered segments",
+  "PG4_escape_max": 0.03,
+  "PG4_harm_max": 0.03,
+  "PG5_kept_windows_per_set_min": 30,
+  "rule": "all PG1-PG5 must pass; otherwise STOP (no collection, no student) and record"
+ },
+ "collection": "PX00.. seeds 20281500.., N = clip(ceil(1.3 * 2556 / kept windows per P set), 8, 64) sets with v3m + prevention trigger on corr3_ext s42@final (tag pxc); one extension of N sets once; still short -> STOP, never a smaller buffer",
+ "buffer": "NEW_VERIFY=prev PREREG=gates_prev.json build_buffer_corr4.py pxc <sets> prv: prevention segments passing filter + verify_segments + recoverable-at-end up to 50% of 5112 teacher windows, remainder corr3-verified segments (identical rule to corr4/hov); exactly 5112 x dup 2; original demonstrations, windowing, goal/terminal semantics, normaliser unchanged; test_buffer PASS + full-window audit 0 mismatches / 0 unverified",
+ "training": "diffuser/config/pandapush_prv_seed42(+_ext).py: identical to corr3/corr4 except the buffer (canonical s42@400k warm start, LR 1e-5, warmup 100, EMA from 0, batch 32, dataloader seeds 20260916/7, 5k + 5k)",
+ "offline_gate": {
+  "states": "offline_hov.py with OH_TAG=pvo OH_SETS=P00..P07 OH_OUT=results/offline_prv.json (every step of the observed 17-step spans with the target unsolved and EE within 10 cm), reference = teacher v3m first action (privileged, scoring only); plus offline_gate.py STATES=v3",
+  "thresholds": {
+   "OG1_cos_gain_min": 0.10,
+   "OG2_toward_base_drop_min": 0.05,
+   "OG3_move_ratio_min": 0.6,
+   "OG4_p_into_margin": 0.02,
+   "OG5_cs_p_into_margin": 0.03,
+   "OG5_cs_cos_margin": 0.02
+  },
+  "pass_requires": [
+   "OG1 learned the targeted behaviour: cos(student, v3m) at prevention states >= corr3 + 0.10",
+   "OG2 fewer pushes toward the base: P(|m| > 1.5 cm into the cube with m_x < 0) <= corr3 - 0.05",
+   "OG3 not frozen: move magnitude at prevention states >= 0.6 x corr3",
+   "OG4 no more outward pushing: near-edge wrong-side P(into) <= corr3 + 0.02",
+   "OG5 normal pushing kept: expert cs P(into) >= ctl10k - 0.03 and demo cos >= ctl10k - 0.02"
+  ],
+  "decision": "corrective/prv_offline_decision.py; fail -> no closed loop, record which criterion failed"
+ },
+ "closed_loop": {
+  "main": "corrected evaluator E0, E1s-E4s c3 R1,R2 (n=960) + c4 R1 (n=480), NFE4 euler fp16 (plans/s17_prv_s42.json), paired by scenario vs ctl10k and corr3",
+  "contact": "fresh teacher-off D8-D15 (seeds 20276008-15, never run) for prv / corr3 / ctl10k (tags x6p/x6c/x6k): episodes ending with an unrecoverable unsolved cube, irreversible entries, hover-trigger events (on-table stalls), off-table, productive contact (diag_contact.py), success",
+  "hypotheses": {
+   "P1_unrecoverable": "D8-D15 episodes ending with an unrecoverable unsolved cube: prv < corr3 (paired by scenario, bootstrap 90% CI upper < 0)",
+   "P2_offtable_retained": "prv - ctl10k c3 off-table paired 90% CI upper < 0",
+   "P3_stalls": "hover-trigger events per episode prv <= corr3 (reported with CI)",
+   "P4_success": "prv - corr3 and prv - ctl10k c3/c4 success paired CIs; no success claim unless the lower bound > 0"
+  },
+  "replication": "seeds 43/44 (canonical source seed as pandapush_corr3_seed43/44, same prv buffer) only if P1 and P2 hold and the prv - corr3 c3 success point estimate >= 0",
+  "reported": "3-cube and 4-cube success, off-table escapes, unrecoverable-strip entries, on-table stalls, productive contact, latency"
+ },
+ "rules": "thresholds and set assignments fixed; P sets evaluated once for stage F; no teacher tuning in this experiment; failed and infeasible interventions retained in all audits",
+ "budget": "stage F ~0.35 GPU-h; collection ~0.02 GPU-h/set; train ~0.6; offline ~0.1; closed loop + D8-D15 ~1.0; total <= ~3.5; PushT has priority"
+}

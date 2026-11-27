@@ -6,7 +6,7 @@ privileged state (scoring only): the SELECTED teacher (first action of a fresh c
 excluded from cos, counted) and teacher v3. Per state: 4 keyed NFE4 samples -> m = 0.125*clip(a_xy).
 Metrics: cos to selected teacher (OG1), cos to v3, P(into) on goal-side states (|m| > 1.5 cm, cos(m, c-e) > 0.5),
 P(next EE on goal side within 6 cm), move magnitude.
-Usage: [DEVICE=cpu] offline_hov.py PREFIX:EPOCH NAME TEACHER(gen|v3) -> results/offline_hov.json (merged)"""
+Usage: [DEVICE=cpu] [OH_TAG=hvo OH_SETS=H00,.. OH_OUT=results/offline_hov.json] offline_hov.py PREFIX:EPOCH NAME TEACHER(gen|v3|v3m) (merged)"""
 import importlib.util, json, os, sys
 DEV = os.environ.get("DEVICE", "cpu")
 if DEV == "cpu":
@@ -16,7 +16,9 @@ ROOT = "/home/jren313/EC-Diffuser-1"; HERE = os.path.dirname(os.path.abspath(__f
 sys.path[:0] = [ROOT, os.path.join(ROOT, "diffuser"), HERE]; os.chdir(ROOT); torch.set_num_threads(int(os.environ.get("THREADS", "16")))
 from diffuser.utils.serialization import load_config  # noqa: E402
 from teacher_v3 import TeacherV3  # noqa: E402
-RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed42"; OUT = os.path.join(V2, "results/corrective"); K = 4; SETS = ["H%02d" % i for i in range(4)]
+RUN = "3C_dlp_adalnpint_randcolor_H5_T4_seed42"; OUT = os.path.join(V2, "results/corrective"); K = 4
+TAG = os.environ.get("OH_TAG", "hvo"); SETS = os.environ.get("OH_SETS", "H00,H01,H02,H03").split(",")   # held-out teacher-off states
+RES = os.environ.get("OH_OUT", "results/offline_hov.json")
 CTRL = os.path.join(V2, "agentic/runs/gen1/round_1/controller.py")
 unit = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
 
@@ -29,7 +31,7 @@ def gen_cls():
 def states(teacher):
     S, Gc = [], gen_cls() if teacher == "gen" else None
     for s in SETS:
-        J = json.load(open(os.path.join(OUT, "hvo_%s_teacheroff_R1.json" % s))); Zf = np.load(os.path.join(OUT, "hvo_%s_teacheroff_R1.npz" % s))
+        J = json.load(open(os.path.join(OUT, "%s_%s_teacheroff_R1.json" % (TAG, s)))); Zf = np.load(os.path.join(OUT, "%s_%s_teacheroff_R1.npz" % (TAG, s)))
         Z = {k: Zf[k] for k in ("obs", "goal_obs", "states", "goal_rendered")}
         for sg in J["segments"]:
             e, j, t0 = sg["set_ep"], sg["cube"], sg["t0"]; st = Z["states"][e].astype(np.float64); gr = Z["goal_rendered"][e].astype(np.float64)
@@ -40,6 +42,9 @@ def states(teacher):
                 tv, _ = TeacherV3(j).act(ee, cubes, gr)
                 if teacher == "gen":
                     ts, _ = Gc(j).act(ee, cubes, gr)
+                elif teacher == "v3m":
+                    import teacher_v3m
+                    ts, _ = teacher_v3m.TeacherV3(j).act(ee, cubes, gr)
                 else:
                     ts = tv
                 rel = ee - c
@@ -58,7 +63,7 @@ def main(spec, name, teacher):
     assert not unexp and not [k for k in miss if "loss_weight" not in k]; w.eval(); w.to(DEV)
     dsc = load_config("data/panda_push/flow", RUN, "dataset_config.pkl"); dsc._dict["dataset_path"] = "ecdiffuser-data/push_cubes/3C_randcolor/panda_push_replay_buffer_dlp.pkl"
     norm = dsc(seed=42).normalizer
-    S = states(teacher); cs, cv, into, gnext, mag = [], [], [], [], []
+    S = states(teacher); cs, cv, into, gnext, mag, into_all, tbase = [], [], [], [], [], [], []
     for b in range(0, len(S), 64):
         ch = S[b:b + 64]; obs = np.stack([x["obs"] for x in ch]); goal = np.stack([x["goal"] for x in ch])
         C = {0: torch.as_tensor(norm.normalize(obs, "observations")).float().to(DEV), w.horizon - 1: torch.as_tensor(norm.normalize(goal, "observations")).float().to(DEV)}
@@ -71,14 +76,17 @@ def main(spec, name, teacher):
             cs.append(float(np.mean((unit(m) * unit(x["tsel"])).sum(-1))) if x["tsel"] is not None and np.linalg.norm(x["tsel"]) > 1e-4 else np.nan)
             cv.append(float(np.mean((unit(m) * unit(x["tv3"])).sum(-1))) if x["tv3"] is not None and np.linalg.norm(x["tv3"]) > 1e-4 else np.nan)
             into.append(float(((np.linalg.norm(m, axis=-1) > 0.015) & ((unit(m) * unit(x["cube"] - x["ee"])).sum(-1) > 0.5)).mean()) if x["gside"] else np.nan)
+            pi = (np.linalg.norm(m, axis=-1) > 0.015) & ((unit(m) * unit(x["cube"] - x["ee"])).sum(-1) > 0.5)
+            into_all.append(float(pi.mean())); tbase.append(float((pi & (m[:, 0] < 0)).mean()))
             nxt = x["ee"] + m; side = (unit(nxt - x["cube"]) * unit(x["goal_xy"] - x["cube"])[None]).sum(-1)
             gnext.append(float(((side > 0.3) & (np.linalg.norm(nxt - x["cube"], axis=-1) < 0.06)).mean())); mag.append(float(np.linalg.norm(m, axis=-1).mean()))
     cs, cv, into = map(np.array, (cs, cv, into)); first = np.array([x["first"] for x in S])
     out = dict(model=spec, teacher=teacher, n_states=len(S), n_trigger_states=int(first.sum()), n_teacher_declined=int(np.isnan(cs).sum()),
                cos_selected_teacher_mean=float(np.nanmean(cs)), cos_selected_teacher_trigger_states=float(np.nanmean(cs[first])),
                cos_v3_mean=float(np.nanmean(cv)), n_goalside=int((~np.isnan(into)).sum()), p_into_goalside=float(np.nanmean(into)),
-               p_goal_side_close_next=float(np.mean(gnext)), move_m=float(np.mean(mag)), device=DEV)
-    P = os.path.join(V2, "results/offline_hov.json"); R = json.load(open(P)) if os.path.exists(P) else {}
+               p_goal_side_close_next=float(np.mean(gnext)), move_m=float(np.mean(mag)), p_into_all=float(np.mean(into_all)),
+               p_push_toward_base=float(np.mean(tbase)), p_push_toward_base_trigger_states=float(np.mean(np.array(tbase)[first])), states_tag=TAG, device=DEV)
+    P = os.path.join(V2, RES); R = json.load(open(P)) if os.path.exists(P) else {}
     R[name] = out; json.dump(R, open(P, "w"), indent=1); print(name, json.dumps(out), flush=True)
 
 
