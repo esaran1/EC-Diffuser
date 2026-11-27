@@ -247,5 +247,73 @@
   "windows_total": 298000,
   "windows_per_episode": 149,
   "note": "failed terminal configurations are never labelled as reaching the captured goal: their windows are conditioned on their OWN final observation (hindsight), the standard EC-Diffuser behaviour; the per-episode list is info_goals_reached in the buffer"
+ },
+ "demos_by_difficulty": {
+  "all": {
+   "n": 2000,
+   "succ": 1646,
+   "fail": 354,
+   "rate": 0.823
+  },
+  "base_side_goals": {
+   "n": 610,
+   "succ": 358,
+   "fail": 252,
+   "rate": 0.587
+  },
+  "other_goals": {
+   "n": 1390,
+   "succ": 1288,
+   "fail": 102,
+   "rate": 0.927
+  },
+  "start_x_lt_-0.10": {
+   "n": 461,
+   "succ": 318,
+   "fail": 143,
+   "rate": 0.69
+  },
+  "req_yaw_tertile0[0.00,1.02]": {
+   "n": 667,
+   "succ": 586,
+   "fail": 81,
+   "rate": 0.879
+  },
+  "req_yaw_tertile1[1.02,2.10]": {
+   "n": 666,
+   "succ": 552,
+   "fail": 114,
+   "rate": 0.829
+  },
+  "req_yaw_tertile2[2.10,3.14]": {
+   "n": 667,
+   "succ": 508,
+   "fail": 159,
+   "rate": 0.762
+  },
+  "req_xy_tertile0[0.00,0.16]": {
+   "n": 667,
+   "succ": 568,
+   "fail": 99,
+   "rate": 0.852
+  },
+  "req_xy_tertile1[0.16,0.28]": {
+   "n": 666,
+   "succ": 546,
+   "fail": 120,
+   "rate": 0.82
+  },
+  "req_xy_tertile2[0.28,0.48]": {
+   "n": 667,
+   "succ": 532,
+   "fail": 135,
+   "rate": 0.798
+  },
+  "episodes_with_tilt": {
+   "n": 31,
+   "succ": 27,
+   "fail": 4,
+   "rate": 0.871
+  }
  }
 }
