@@ -1,0 +1,64 @@
+{
+ "teacher_off": {
+  "n_episodes": 768,
+  "n_events": 171,
+  "irreversible_rate": 0.1228,
+  "progress17_mean_m": 0.0645,
+  "offtable17": 0.0292,
+  "episodes_ending_with_unrecoverable_cube": 0.0391,
+  "hybrid_or_policy_success_REPORTED_ONLY": 0.8906
+ },
+ "teacher_on_v3m": {
+  "n_episodes": 768,
+  "n_events": 216,
+  "irreversible_rate": 0.1065,
+  "progress17_mean_m": 0.0608,
+  "offtable17": 0.0231,
+  "episodes_ending_with_unrecoverable_cube": 0.0273,
+  "hybrid_or_policy_success_REPORTED_ONLY": 0.9049,
+  "status_counts": {
+   "pushed": 34,
+   "blocked": 72,
+   "infeasible": 91,
+   "solved": 6,
+   "timeout": 4,
+   "no_reach": 8,
+   "None": 1
+  },
+  "kept_frac": 0.1019,
+  "escape_frac": 0.0,
+  "harm_frac": 0.0,
+  "contact_frac": 0.3565,
+  "productive_frac": 0.1991,
+  "teacher_steps_median": 3.0,
+  "kept_teacher_windows": 157,
+  "kept_windows_per_set": 19.6
+ },
+ "comparison": {
+  "irreversible_on_minus_off": -0.0163,
+  "irreversible_ci90": [
+   -0.0721,
+   0.0385
+  ],
+  "progress17_on_minus_off_m": -0.0037,
+  "progress17_ci90": [
+   -0.019,
+   0.0117
+  ]
+ },
+ "gates": {
+  "PG1_events": true,
+  "PG2_prevents": false,
+  "PG3_not_freezing": false,
+  "PG4_safety": true,
+  "PG5_yield": false
+ },
+ "PASS": false,
+ "post_hoc_diagnosis": {
+  "written": "after the registered stop; gates and decision unchanged",
+  "declines": "163/216 v3m segments declined (infeasible 91, blocked 72); in ALL 163 the binding check is v3's reach test on its push point P = c - 0.045 u (P_OFF 4.5 cm) under the measured workspace; at the 4 cm offset used by the trigger's recoverability definition all 163 contact points are reachable; the recoverability guard was binding in 0 (blocked:guard 5 secondary)",
+  "cause": "trigger/teacher inconsistency introduced by the analyst: the trigger selects cubes within 3 cm of becoming unrecoverable under a 4 cm contact offset, so v3m's 4.5 cm push point lies outside x >= -0.17 almost by construction",
+  "ceiling": "on P00-P07 only 3.9% (teacher off) of episodes end with an unrecoverable unsolved cube, so prevention can move 3-cube success by at most ~4 points on this distribution",
+  "status": "experiment STOPPED as registered; a consistent-offset re-run would be a new pre-registration (PI decision)"
+ }
+}
