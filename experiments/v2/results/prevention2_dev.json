@@ -1,0 +1,74 @@
+{
+ "corr3_D0-D7": {
+  "n_episodes": 768,
+  "n_events": 129,
+  "events_per_episode": 0.168,
+  "expected_events_8_sets": 129.0,
+  "irreversible_rate_teacher_off": 0.1008,
+  "push_point_x_min": -0.1669,
+  "push_point_inside_workspace": true
+ },
+ "corr3_H00-H03": {
+  "n_episodes": 384,
+  "n_events": 51,
+  "events_per_episode": 0.133,
+  "expected_events_8_sets": 102.0,
+  "irreversible_rate_teacher_off": 0.0784,
+  "push_point_x_min": -0.1668,
+  "push_point_inside_workspace": true
+ },
+ "corr3_P00-P07": {
+  "n_episodes": 768,
+  "n_events": 126,
+  "events_per_episode": 0.164,
+  "expected_events_8_sets": 126.0,
+  "irreversible_rate_teacher_off": 0.1032,
+  "push_point_x_min": -0.1666,
+  "push_point_inside_workspace": true
+ },
+ "old_trigger_states_pvm_P00-P07": {
+  "n": 216,
+  "old_status_to_v3m2_first_phase": {
+   "pushed -> DEPART": 29,
+   "blocked -> BLOCKED": 10,
+   "infeasible -> INFEASIBLE": 78,
+   "blocked -> DEPART": 45,
+   "solved -> PATH": 1,
+   "timeout -> PUSH": 1,
+   "solved -> DEPART": 5,
+   "blocked -> PUSH": 2,
+   "no_reach -> DEPART": 7,
+   "infeasible -> DEPART": 10,
+   "blocked -> PATH": 7,
+   "infeasible -> PUSH": 2,
+   "pushed -> PATH": 2,
+   "no_reach -> INFEASIBLE": 1,
+   "blocked -> INFEASIBLE": 8,
+   "infeasible -> PATH": 1,
+   "pushed -> INFEASIBLE": 2,
+   "pushed -> PUSH": 1,
+   "timeout -> DEPART": 1,
+   "timeout -> PATH": 2,
+   "None -> PATH": 1
+  },
+  "v3m2_declines": 99,
+  "v2_trigger_fires_at_old_states": 98
+ },
+ "actual_reachability_old_v3m_run": {
+  "status_counts": {
+   "pushed": 34,
+   "blocked": 72,
+   "infeasible": 91,
+   "solved": 6,
+   "timeout": 4,
+   "no_reach": 8,
+   "None": 1
+  },
+  "not_declined": 53,
+  "reached_push_frac_of_not_declined": 0.83,
+  "no_reach_frac_of_not_declined": 0.151,
+  "teacher_cmd_exec_ratio_median": 0.838,
+  "teacher_cmd_nonexec_frac": 0.068,
+  "n_cmds": 768
+ }
+}

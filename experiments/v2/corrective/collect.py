@@ -26,9 +26,11 @@ from teacher import Teacher, trigger, PHASES  # noqa: E402
 from teacher_short import ShortTeacher  # noqa: E402
 import teacher_v3  # noqa: E402
 import teacher_v3m  # noqa: E402
+import teacher_v3m2  # noqa: E402
 from prevention_trigger import prevention_trigger  # noqa: E402
+from prevention_trigger2 import prevention_trigger2  # noqa: E402
 from hover_trigger import hover_trigger, W as HW  # noqa: E402
-KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES, v3m=teacher_v3m.PHASES, gen=[])   # gen: phases of a generated controller, appended as seen
+KIND_PHASES = dict(full=PHASES, short=PHASES, v3=teacher_v3.PHASES, v3m=teacher_v3m.PHASES, v3m2=teacher_v3m2.PHASES, gen=[])   # gen: phases of a generated controller, appended as seen
 GEN_CLS = None   # --kind gen: Controller class from --controller (agentic/ framework; static-checked by agentic/core/sandbox.py)
 
 MAX_SEG, COOLDOWN = 30, 5
@@ -91,18 +93,20 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
             for i in range(na):
                 ee, cubes = st[i, 0], st[i, 1:]
                 if teach[i] is None and cool[i] <= 0:
-                    if trig == "prevent":   # gates_prev.json: recoverable cube close to the measured base-side dead zone, EE on its far side
+                    if trig == "prevent2":  # gates_prev2.json: shared contact model + teacher plan exists
+                        j = prevention_trigger2(ee, cubes, gp[i].astype(np.float64))
+                    elif trig == "prevent":   # gates_prev.json: recoverable cube close to the measured base-side dead zone, EE on its far side
                         j = prevention_trigger(ee, cubes, gp[i].astype(np.float64))
                     elif trig == "hover":   # gates_hov.json: causal stall trigger over steps t-W..t, policy-only window
                         j = (hover_trigger(st_a[bs + i, t - HW:t + 1], gp[i]) if t >= HW and (mode_a[bs + i, t - HW:t] == 0).all() else None)
                     else:
-                        j = (trigger(ee, cubes, gp[i], on_table_only=(kind in ("v3", "v3m", "gen"))) if trig == "risk"
+                        j = (trigger(ee, cubes, gp[i], on_table_only=(kind in ("v3", "v3m", "v3m2", "gen"))) if trig == "risk"
                              else uniform_trigger(ee, cubes, gp[i].astype(np.float64), set_id, idx[i], t, q))
                     if j is not None:
                         seg_id[i] = len(segs)
                         segs.append(dict(set_ep=int(idx[i]), t0=t, cube=int(j), ee0=ee.tolist(), cubes0=cubes.tolist(),
                                          goals=gp[i].tolist(), acted=bool(use_teacher)))
-                        teach[i] = (ShortTeacher(j) if kind == "short" else teacher_v3.ShortTeacherV3(j) if kind == "v3" else teacher_v3m.ShortTeacherV3(j) if kind == "v3m" else GEN_CLS(j) if kind == "gen" else Teacher(j)) if use_teacher else "observe"
+                        teach[i] = (ShortTeacher(j) if kind == "short" else teacher_v3.ShortTeacherV3(j) if kind == "v3" else teacher_v3m.ShortTeacherV3(j) if kind == "v3m" else teacher_v3m2.ShortTeacherV3(j) if kind == "v3m2" else GEN_CLS(j) if kind == "gen" else Teacher(j)) if use_teacher else "observe"
                 if teach[i] is not None:
                     sg = segs[seg_id[i]]
                     if use_teacher:
@@ -113,13 +117,13 @@ def rollout(diff, env, args, ep, set_id, R, dev, norm, use_teacher, kind="full",
                         teach[i].status = ph
                     elif kind == "gen" and use_teacher and t - sg["t0"] >= 17:   # hard cap: framework, not controller
                         at = None; teach[i].status = "timeout"
-                    if kind in ("short", "v3", "v3m", "gen") and use_teacher:
+                    if kind in ("short", "v3", "v3m", "v3m2", "gen") and use_teacher:
                         over = at is None
                     else:
                         over = t - sg["t0"] >= (MAX_SEG if kind == "full" else 15 if kind == "short" else 17) or ph in ("DONE", "INFEASIBLE")
                     if over:
                         sg.update(t1=t, end_phase=ph or "OBSERVE_END", cubes1=cubes.tolist()); cool[i] = COOLDOWN
-                        if kind in ("short", "v3", "v3m", "gen") and use_teacher:
+                        if kind in ("short", "v3", "v3m", "v3m2", "gen") and use_teacher:
                             sg.update(status=teach[i].status, t_reach=teach[i].t_reach, n_push=getattr(teach[i], "n_push", None))
                         teach[i] = None
                     elif use_teacher:
@@ -152,10 +156,10 @@ def main():
     ap.add_argument("--sets", required=True); ap.add_argument("--seeds", required=True)
     ap.add_argument("--teacher", choices=("on", "off"), required=True); ap.add_argument("--R", type=int, default=1)
     ap.add_argument("--tag", required=True); ap.add_argument("--n", type=int, default=96)
-    ap.add_argument("--kind", choices=("full", "short", "v3", "v3m", "gen"), default="full"); ap.add_argument("--controller", default=None)
+    ap.add_argument("--kind", choices=("full", "short", "v3", "v3m", "v3m2", "gen"), default="full"); ap.add_argument("--controller", default=None)
     ap.add_argument("--loadpath", default="canon/seed42"); ap.add_argument("--epoch", default="400000")   # policy under test (default: canonical s42)
     ap.add_argument("--envs", type=int, default=16)
-    ap.add_argument("--trigger", choices=("risk", "uniform", "hover", "prevent"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
+    ap.add_argument("--trigger", choices=("risk", "uniform", "hover", "prevent", "prevent2"), default="risk"); ap.add_argument("--q", type=float, default=0.0)
     cli = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     if cli.kind == "gen":
         global GEN_CLS

@@ -1,0 +1,40 @@
+{
+ "registered": "2026-11-26 (PI approval of the CPU-only action-feasibility analysis), written before any classifier was fit or any label rate was computed",
+ "question": "Can information genuinely available to EC-Diffuser at inference time (current DLP observation, observed motion history from past DLP observations, its own past commanded actions) predict (T1) commands that do not execute, (T2) reduced hand motion under contact, and (T3) transitions toward unreachable object states, beyond simple geometric baselines? Is the signal reliable and actionable?",
+ "context": "pacond (previous COMMANDED action conditioning) was negative closed loop (results/closed_branches.json); the closure asks for achieved-motion evidence with a mechanism-specific diagnostic before reopening. This analysis is that diagnostic; it launches nothing.",
+ "data": {
+  "pandapush": "existing teacher-OFF policy rollouts (states logged, no teacher steps): dxc_D0-7 (corr3), dxk_D0-7 (ctl10k), hvo_H00-03 (corr3), pvo_P00-07 (corr3) = classification data; cw47off_W4-7, fv3_W0-1, fv3w_W2-3, sval_V4-5, val_V0-1 = probe-training data only (disjoint episodes)",
+  "pusht": "existing 1T full-pose EXPERT rollouts (no learned full-pose policy exists): goalfix2_gate128_fp150 (seed 9700, original expert) and expert_r1_val128 (seed 9800, r1) = classification data; goalfix_gate128 (seed 9200) = probe-training data only. Expert action distributions differ from a policy's; reported as a limitation."
+ },
+ "causal_inputs": {
+  "C_command": "a_t (the command about to be executed) and |a_t,xy|",
+  "V_visual": "C + permutation-invariant encoding of the DLP particle observation o_t (per view: 8x8 transparency-weighted occupancy grid of particle xy, 4x4 grid of transparency-weighted mean depth and 4 visual features)",
+  "VM_motion": "V + encoding differences o_t - o_{t-1}, o_{t-1} - o_{t-2} + probe-estimated EE position e^_t and displacements e^_t - e^_{t-1}, e^_{t-1} - e^_{t-2} (probe: gradient-boosted regressor o_t -> EE xy trained only on the disjoint probe episodes; deployable: obs only)",
+  "VMA_action": "VM + a_{t-1}, a_{t-2}, a_{t-3} + observed executed ratio of a_{t-1}, a_{t-2} from probe displacements (needs both histories)",
+  "VA_action_only": "V + a_{t-1..t-3} (action history without observed motion; the pacond-like information)",
+  "G_geometry_REFERENCE": "C + privileged simulator geometry (EE xy, object positions relative to EE, nearest-object distance, cosine of the command toward the nearest object, EE x; PushT: T pose relative to EE, EE signed distance to the T footprint, signed distance at the commanded end point). Not deployable; the simple geometric baseline the deployable features are compared against.",
+  "Gh_geometry_plus_true_motion_REFERENCE": "G + TRUE executed ratio of a_{t-1}, a_{t-2} (privileged upper reference for perfect motion perception)",
+  "timing": "all features use o_{<=t}, a_{<=t}; labels use states t+1.. (never inputs); padding with valid bits at episode start"
+ },
+ "labels": {
+  "exec_ratio": "executed EE displacement along the commanded xy direction / commanded xy displacement (0.125 m per action unit, a clipped to [-1, 1])",
+  "T1_nonexec": "steps with commanded xy >= 5 mm; positive = exec_ratio < 0.3",
+  "T2_nonexec_contact": "T1 restricted to near-contact steps (PandaPush: EE within 6 cm of an on-table cube centre; PushT: EE point within 3 cm of the T footprint)",
+  "T3_unreachable_transition": "PandaPush: steps where every unsolved on-table cube is recoverable (prevention_feasibility.contact, X_MIN = -0.17); positive = some unsolved cube becomes unrecoverable within (t, t+10] and stays unrecoverable for >= 5 consecutive steps or to the episode end. PushT: r1 run only, positive = expert phase UNREACHABLE begins within (t, t+10] (expert-defined; reported with that caveat)"
+ },
+ "evaluation": {
+  "model": "sklearn HistGradientBoostingClassifier (fixed hyperparameters: max_iter 300, learning_rate 0.08, max_leaf_nodes 31, l2 0.0, early_stopping on 10% inner validation, random_state 0); also logistic regression on G for the simple geometric rule",
+  "split_main": "5-fold GroupKFold by scenario episode (PandaPush group = (set, episode), so the same D-scenario under corr3 and ctl10k is in one fold; PushT group = (seed set, episode))",
+  "split_shift": "PandaPush: train corr3 H/P sets, test ctl10k D sets (new policy and new scenarios). PushT: train 9700 original expert, test 9800 r1 (T1/T2 only)",
+  "metrics": "AUROC, AUPRC, base rate; 90% episode-cluster bootstrap CIs (1000 resamples) of AUROC and of AUROC differences on the pooled out-of-fold predictions"
+ },
+ "criteria": {
+  "reliable": "deployable model VMA (or VM): out-of-fold AUROC >= 0.80 with CI lower >= 0.75 AND shift-split AUROC >= 0.75",
+  "incremental_action_history": "AUROC(VMA) - AUROC(VM) >= 0.02 with 90% CI lower > 0 (otherwise: action history adds nothing beyond observed motion)",
+  "incremental_motion_history": "AUROC(VM) - AUROC(V) >= 0.02 with 90% CI lower > 0",
+  "vs_geometry": "reported: AUROC(VMA) - AUROC(G) with CI (deployable vs privileged simple geometry)",
+  "actionable_T1_T2": "BOTH (a) failure relevance: per-step positive rate in failed episodes >= 1.5 x successful episodes, AND (b) an alternative exists: in the top-decile predicted-risk states, commands in some other direction class (relative to the nearest object and to the +-x axis) have median exec_ratio >= 0.6 (observational, same task, n >= 50) while flagged non-executing commands have median < 0.3",
+  "actionable_T3": "at the threshold whose recall of entries (alarm in the 10 steps before entry) is >= 0.5: alarm precision >= 0.3, median lead time >= 3 steps, alarms per episode <= 1",
+  "decision": "No architecture or training experiment is launched by this analysis in any outcome (PI rule). The report states whether the signal is reliable and actionable and the next justified step."
+ }
+}

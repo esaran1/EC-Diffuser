@@ -1,0 +1,37 @@
+{
+ "registered": "2026-11-26 ~22:15 EST, before ANY rollout with trigger v2 (prevention_trigger2.py) or teacher v3m2; dev sets PD00-PD03 (seeds 20281600-03) and confirmation sets PF00-PF15 (seeds 20281700-15) never used",
+ "experiment": "prv2: corrected prevention validation (PI approval 2026-11-26). Same question and acceptance rules as gates_prev.json; fixes the 4 cm (trigger/scorer) vs 4.5 cm (teacher) contact-point inconsistency that made v3m decline 163/216 triggers (results/prevention_stage.json -> post_hoc_diagnosis).",
+ "contact_point_definition": "corrective/contact_model.py, used by the trigger, the teacher's push directions and recoverability guard, the irreversible-entry label and the kept-at-end check: push point P = cube - 4.5 cm * u (teacher_v3 calibration: contact at 3.0 cm centre distance; 4.5 cm is the closest stand-off at which P(cube moves > 3 mm) <= 0.04, i.e. the hand can stand there before pushing), reachable in the MEASURED workspace x >= -0.17 (+3 mm margin), +-60 deg of the goal direction, >= 4.6 cm from other cubes, edge-safe 3 cm sweep and the v1/v3 edge rule. recoverable = solved or some admissible direction exists.",
+ "trigger": "corrective/prevention_trigger2.py: as gates_prev.json (unsolved, on table, recoverable, margin toward the base <= 3 cm, EE within 6 cm on the +x side by >= 1 cm) under the shared contact model, PLUS a teacher plan exists at the trigger state (fresh v3m2 TeacherV3.act is not INFEASIBLE/BLOCKED). Privileged, training-time only; identical in both arms. Segment cap 17, cooldown 5.",
+ "teacher": "corrective/teacher_v3m2.py = teacher_v3m.py with one change, generated mechanically: push_direction / reachable / recoverability guard use contact_model (directions limited to +-60 deg, previously +-80). Planner, phases, clips and the short-teacher protocol (REACH_MAX 12, N_PUSH 3) are unchanged.",
+ "cpu_dev_check_done_before_registration": "results/prevention2_dev.json (already-seen D0-D7 / H00-H03 / P00-P07 teacher-off logs): trigger v2 0.13-0.17 fires per episode (expected ~100-130 per 768 episodes); at every v2 trigger the v3m2 push point lies inside the measured workspace (min x -0.1669) and a plan exists (asserted); teacher-off irreversible-entry rate after v2 triggers 0.08-0.10; of the 216 old (4 cm) trigger states v3m2 still declines 99 and trigger v2 fires at 98 of them; earlier v3m run: 83% of not-declined segments reached PUSH, teacher commands median executed ratio 0.84.",
+ "dev_rollout_D": {
+  "sets": "PD00-PD03 (seeds 20281600-03), 384 episodes, corr3_ext s42@final + trigger v2 + teacher v3m2 (tag pdm2); development only, never confirmation, never trained on",
+  "purpose": "actual reachability under PhysX and consistency at run time before confirmation",
+  "criteria": {"DV1_declined_max": 0.25, "DV1_note": "segments ending INFEASIBLE or BLOCKED / all triggered segments",
+               "DV2_reached_push_min": 0.60, "DV2_note": "segments in which the EE reached the push point (PUSH phase, t_reach not null) or the cube was solved / all triggered segments",
+               "DV3_escape_harm_max": 0.03},
+  "rule": "all DV1-DV3 pass -> run stage F unchanged; otherwise STOP (no confirmation) and record. No teacher change after the dev rollout."
+ },
+ "stage_F": {
+  "sets": "PF00-PF15 (seeds 20281700-15), 1536 episodes, 32 envs; 16 sets chosen BEFORE any rollout from the dev trigger rate (~0.16/episode -> ~250 events per arm; 8 sets would give ~125, too few to resolve a 0.10 -> 0.05 change)",
+  "rollouts": "pvo2: corr3_ext s42@final teacher OFF + trigger v2 (observed); pvm2: same + teacher v3m2",
+  "scorer": "corrective/prevention_stage2.py; all triggered segments (declined, failed, timeout included) in every denominator; unpaired (physics not reproducible across runs)"
+ },
+ "stage_F_gates_UNCHANGED_from_gates_prev.json": {
+  "PG1_min_events": 50,
+  "PG2_max_ratio": 0.5,
+  "PG2_note": "irreversible-entry rate after a trigger (unrecoverable within 20 steps and for the rest of the episode, target unsolved; shared contact model) with v3m2 <= 0.5 x teacher-off AND bootstrap 90% CI of the difference upper bound < 0",
+  "PG3_progress_diff_min_m": 0.0,
+  "PG3_progress_ci_lower_min_m": -0.01,
+  "PG3_kept_frac_min": 0.30,
+  "PG4_escape_max": 0.03,
+  "PG4_harm_max": 0.03,
+  "PG5_kept_windows_per_set_min": 30,
+  "rule": "all PG1-PG5 must pass; otherwise STOP and close prevention-based supervision for now"
+ },
+ "reported": "productive contact and contact fractions, irreversible-entry rates with CI, 17-step goal progress, status counts (declined/failed kept in denominators), episodes ending with an unrecoverable unsolved cube on vs off (CI), episode success on vs off (hybrid, REPORTED ONLY, not a learned-policy result), escapes, harm, kept windows",
+ "if_pass": "NO automatic student training (PI 2026-11-26). Report the expected benefit against the ~4-point opportunity ceiling (3.9% of P00-P07 teacher-off episodes end with an unrecoverable cube) and the remaining compute after PushT; a student would need a separate PI decision (the collection/buffer/training/offline-gate/closed-loop plan of gates_prev.json would apply unchanged with v3m2/trigger v2).",
+ "rules": "thresholds and set assignments fixed; dev and confirmation sets used once each; no teacher tuning after registration",
+ "budget": "dev ~0.08 GPU-h, stage F ~0.7 GPU-h; PushT has priority on the lease"
+}
