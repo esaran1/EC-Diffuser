@@ -6,7 +6,7 @@
   - baseline irreversible-entry rate after v2 triggers in teacher-off logs (shared contact model), for PG2 power
   - actual reachability evidence from the earlier v3m teacher-on run: segments whose push point was reachable
     (not declined) -> reached PUSH / executed hand motion of teacher commands
--> results/prevention2_dev.json"""
+-> results/prevention2_dev_cpu.json"""
 import glob, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); V2 = os.path.dirname(HERE); OUT = os.path.join(V2, "results/corrective")
@@ -85,7 +85,7 @@ def main():
                                                   reached_push_frac_of_not_declined=round((st_c.get("pushed", 0) + st_c.get("solved", 0) + st_c.get("timeout", 0)) / max(sum(nd.values()), 1), 3),
                                                   no_reach_frac_of_not_declined=round(st_c.get("no_reach", 0) / max(sum(nd.values()), 1), 3),
                                                   teacher_cmd_exec_ratio_median=round(float(np.median(ex)), 3), teacher_cmd_nonexec_frac=round(float(np.mean(np.array(ex) < 0.3)), 3), n_cmds=len(ex))
-    json.dump(res, open(os.path.join(V2, "results/prevention2_dev.json"), "w"), indent=1); print(json.dumps(res, indent=1))
+    json.dump(res, open(os.path.join(V2, "results/prevention2_dev_cpu.json"), "w"), indent=1); print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":

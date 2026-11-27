@@ -16,5 +16,20 @@
   },
   "related": "D0-D7: late action-reversal rate equal in corr3/ctl failures (0.34/0.36) -> dithering is not corr3-specific; proprio probe: motion/action history informative offline but this conditioning did not transfer",
   "reopen_only_with": "new evidence (e.g. achieved-motion conditioning with a mechanism-specific diagnostic)"
+ },
+ "prevention": {
+  "closed": "2026-11-26",
+  "what": "reachability-aware prevention supervision for corr3 (teacher acts at the last recoverable states before a cube is pushed into the base-side dead zone)",
+  "evidence": {
+   "gates_prev.json": "stage F failed PG2/PG3/PG5 (v3m declined 163/216 triggers: 4 cm vs 4.5 cm contact-point inconsistency)",
+   "gates_prev2.json": "consistency fixed (shared contact model, plan guaranteed at trigger); dev rollout PD00-PD03 failed DV1: 29/66 segments declined 1-10 steps after the trigger (approach disturbance at the workspace margin); confirmation not run",
+   "ceiling": "<= ~4 points of 3-cube success (3.9% of episodes end with an unrecoverable cube)",
+   "files": [
+    "results/prevention_stage.json",
+    "results/prevention2_dev_cpu.json",
+    "results/prevention2_devrollout.json"
+   ]
+  },
+  "reopen_only_with": "a disturbance-robust teacher at the margin AND a reason to expect more than the ~4-point ceiling (PI decision)"
  }
 }

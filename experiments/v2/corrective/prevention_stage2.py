@@ -94,7 +94,7 @@ def main(mode):
                  PG4_safety=on["escape_frac"] <= G["PG4_escape_max"] and on["harm_frac"] <= G["PG4_harm_max"],
                  PG5_yield=on["kept_windows_per_set"] >= G["PG5_kept_windows_per_set_min"])
         res = dict(mode="F", teacher_off=off, teacher_on_v3m2=on, comparison=cmp, gates=g, PASS=all(g.values()))
-    json.dump(res, open(os.path.join(V2, "results/prevention2_%s.json" % mode), "w"), indent=1); print(json.dumps(res, indent=1))
+    json.dump(res, open(os.path.join(V2, ("results/prevention2_devrollout.json" if mode == "dev" else "results/prevention2_F.json")), "w"), indent=1); print(json.dumps(res, indent=1))
     sys.exit(0 if res["PASS"] else 2)
 
 

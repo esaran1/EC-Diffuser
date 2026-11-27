@@ -1,0 +1,48 @@
+{
+ "mode": "dev",
+ "teacher_on_v3m2": {
+  "n_episodes": 384,
+  "n_events": 66,
+  "irreversible_rate": 0.0152,
+  "progress17_mean_m": 0.0788,
+  "offtable17": 0.0,
+  "episodes_ending_with_unrecoverable_cube": 0.026,
+  "hybrid_or_policy_success_REPORTED_ONLY": 0.9323,
+  "status_counts": {
+   "pushed": 27,
+   "blocked": 11,
+   "solved": 7,
+   "timeout": 3,
+   "infeasible": 18
+  },
+  "declined_frac": 0.4394,
+  "reached_push_frac": 0.7879,
+  "kept_frac": 0.3636,
+  "escape_frac": 0.0,
+  "harm_frac": 0.0,
+  "contact_frac": 0.8636,
+  "productive_frac": 0.5758,
+  "teacher_steps_median": 5.5,
+  "teacher_cmd_exec_ratio_median": 0.852,
+  "teacher_cmd_nonexec_frac": 0.02,
+  "kept_teacher_windows": 217,
+  "kept_windows_per_set": 54.2
+ },
+ "gates": {
+  "DV1_declined": false,
+  "DV2_reached": true,
+  "DV3_safety": true
+ },
+ "PASS": false,
+ "note_filename": "written by prevention_stage2.py dev as results/prevention2_dev.json, which collided with the CPU development check committed in 15c3bf6; renamed to prevention2_devrollout.json, CPU check restored as prevention2_dev_cpu.json (content unchanged)",
+ "decision": "DV1 FAILS (declined 29/66 = 0.44 > 0.25; DV2 reached push 0.79 and DV3 safety 0/0 pass). Per gates_prev2.json: STOP, no confirmation (PF00-PF15 never run); prevention-based supervision CLOSED for now (PI 2026-11-26).",
+ "post_hoc_diagnosis": {
+  "written": "after the registered stop; decision unchanged",
+  "when": "all 29 declines occur 1-10 steps into the segment (median 3), not at the trigger state: the trigger now guarantees a plan at t0 (shared contact model + plan check)",
+  "why": "during the teacher's approach (DEPART/PATH around the cube) the cube moves a median 1.9 cm while sitting at x ~ -0.16, at the edge of the measured workspace; 18/29 then have no admissible direction (the 5 cm recoverable-after guard fails although 22/29 are still recoverable), 11/29 have no collision-free path (BLOCKED)",
+  "interpretation": "the 4 cm/4.5 cm inconsistency is fixed (no declines at the trigger state), but states within 3 cm of becoming unrecoverable are knife-edge: a plan that exists at t0 does not survive small approach disturbances. A teacher would need disturbance-robust planning at the margin, i.e. another teacher-development round, which the PI rules exclude here.",
+  "not_a_result": "irreversible rate after v3m2 triggers on PD00-PD03 was 0.015 (66 events) vs 0.08-0.10 after v2 triggers in older teacher-off logs: different sets and runs, unpaired, development only, segments include declines; NOT evidence of prevention and not used for any decision",
+  "ceiling": "even a passing teacher could move 3-cube success by at most ~4 points on this distribution (3.9% of P00-P07 teacher-off episodes end with an unrecoverable cube)"
+ },
+ "gpu_h": "chain prv2: spend.py 29.6597 at start -> 29.8547 after the dev collection (includes the PushT agent's dev runs in the same window); dev collection wall about 2 min"
+}
