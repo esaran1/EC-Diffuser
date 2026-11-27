@@ -1,0 +1,41 @@
+{
+ "registered": "2026-11-27 ~18:30 EST, before any training of either arm (only CPU diagnostics on the frozen baseline and a code check of the offline evaluator on the frozen baseline have been run)",
+ "experiment": "fp150_rot: ONE targeted intervention chosen from the PI-requested diagnostics (outcome C: orientation is encoded but goal-directed rotational contact is not learned): oversample physically verified, goal-directed rotation-producing windows during continued training, against a matched continued-training control.",
+ "evidence": {
+  "orientation_encoded": "results/diag_orientation_probe_tf.json: particle-transformer probe on held-out policy states recovers current T yaw with median 0.031 rad (94% < 0.3 rad) and goal yaw with median 0.03 rad (99% < 0.3 rad); outcome A (representation) not supported",
+  "policy_weakly_goal_yaw_sensitive": "results/diag_goal_sensitivity.json (fixed noise, real goal images): goal-yaw-induced first-action change 0.17 vs noise-only 0.13 action units; alignment with the privileged expert's goal-induced change cos 0.13 (yaw) vs 0.25 (position); predicted future rotation sign correct 0.57, corr 0.17 with the required rotation",
+  "closed_loop": "results/diag_rotation_audit.json: policy rotation-producing steps rotate toward the goal 53% (expert 97.5%); from 'position < 3 cm, yaw > 0.5 rad' states the policy reduces yaw error by > 0.3 rad within 20 steps in 24% (n 583) vs the expert 89% (dataset n 464) / 100% (val n 39); 117/187 failures translate without yaw reduction",
+  "sparse_supervision": "results/diag_rotation_audit.json: 1.8% of demonstration steps are rotation-producing (9.4% translation-producing, 51.7% DONE); 4.9% of training windows contain a goal-directed rotation step; offline (results/fp150_rot_offline_baseline_codecheck.json) the frozen policy's first action agrees with the expert with cosine 0.30 on rotation steps vs 0.59 on other moving steps",
+  "not_chosen": "D (retention: 25 of 94 reached full poses lost, ~10 points) is real but secondary and its policy-available detector (results/diag_success_detect.json: precision 0.89, recall 0.53) would be an external rule; B and C overlap and both point to the scarcity of goal-directed rotation supervision"
+ },
+ "hypothesis": "Raising the share of goal-directed rotation windows from 4.9% to ~26% of training draws, with no other change, increases full-pose success relative to identical continued training with uniform sampling, by improving goal-directed rotation (fraction of rotations toward the goal, yaw-error reduction) without degrading translation or retention.",
+ "modification": "GoalDataset window_repeats_path = experiments/v2/pusht/data/fp150_r2_2000/rotation_repeats.npz (diag/build_rotation_repeats.py; window = actions s..s+3 contain a transition with |dyaw| > 0.02 rad, 0.05 m |dyaw| > T displacement, rotating toward the window's own goal yaw (captured goal for successes, hindsight final pose for failures); K = 7 repeats -> 26.3% of draws). Labels come from simulator logs and only change sampling frequency; window contents, policy inputs, normaliser, loss, model and action interface unchanged.",
+ "arms": {
+  "control": "diffuser/config/pusht_fp150_ctl_seed42.py",
+  "treatment": "diffuser/config/pusht_fp150_rot_seed42.py",
+  "shared": "diffuser/config/pusht_fp150_cont_base.py: warm start from the FROZEN baseline state_final (model + EMA, Adam restarted identically), 50,000 steps each, lr 8e-5 with a 100-step warmup, EMA continued (step_start_ema 0), batch 32 x 2, dataloader seed 20261128, training seed 42; the configs differ ONLY in window_repeats_path (and the output prefix)",
+  "note": "the comparison is treatment vs control (equal update counts from the same checkpoint), never vs the 500k baseline"
+ },
+ "offline_validation": {
+  "script": "experiments/v2/pusht/diag/offline_rot_check.py (CPU; held-out expert states seed 9870, fixed noise per state shared by both arms)",
+  "O1": "first-action error on goal-directed rotation steps: treatment <= 0.95 x control",
+  "O2": "first-action error on other moving steps: treatment <= 1.05 x control",
+  "O3": "first-action error on post-success DONE steps: treatment <= 1.10 x control",
+  "rule": "closed-loop evaluation runs only if O1-O3 all pass; otherwise STOP and report (both arms' checkpoints kept)"
+ },
+ "closed_loop": {
+  "evaluator": "experiments/v2/pusht/eval_fp150_policy.py unchanged (pusht1T_fp150, captured goal, T 150, NFE 4, state_final of each arm)",
+  "scenarios": "fresh seed 9985 (never used), n = 384 per arm, the SAME scenario seed for both arms (identical sampled starts/goals; outcomes unpaired because PhysX is not reproducible)",
+  "primary": "full-pose success at step 150, treatment - control, with Wilson 95% CIs per arm and a 90% Newcombe CI of the difference",
+  "secondary": "final position / yaw errors, fraction of rotation-producing steps rotating toward the goal, yaw-error reduction from position-close/yaw-wrong states, reached-then-lost full poses, base-side goals, starts x < -0.10, failure mechanisms (registered rules of gates_fp150_baseline.json)",
+  "claim_rule": "'supported (exploratory, single training seed)' only if the difference is >= 0.05 AND its 90% CI lower bound > 0; never called robust. Otherwise 'not supported'."
+ },
+ "compute": {
+  "estimate": "2 x 50k steps x 52 ms = 1.44 GPU-h + lease overhead ~0.1 + closed-loop 2 x 384 episodes ~0.25 -> ~1.8 GPU-h",
+  "max": "2.5 GPU-h for the whole experiment; ledger 39.86 at registration; any step that would take the ledger above 45.4 (1 GPU-h below the 46.44 ceiling) is not started",
+  "stopping": "crash or failed guard in either arm -> STOP (no evaluation of a lone arm); contention -> train_v2 exact resume; offline fail -> STOP"
+ },
+ "runner": "experiments/v2/chain_fp150_rot.sh (detached, setsid nohup)",
+ "baseline_untouched": "the frozen baseline (results/fp150_baseline.json, 0.270 on seed 9990) is not modified, re-evaluated or replaced",
+ "modification_file_sha256": "9af0f96096d84943dfabecd947608021662edbdad96385ed0b3abd467622ffdf"
+}

@@ -44,6 +44,9 @@ dataset_config = utils.Config(
        if getattr(args, 'normalizer_dataset_path', None) else {}),
     # previous-action conditioning arm (experiments/v2/prevact): forwarded only when ON
     **({'prev_action_cond': True} if getattr(args, 'prev_action_cond', False) else {}),
+    # rotation-window resampling arm (experiments/v2/pusht/gates_fp150_rot.json): forwarded only when configured
+    **({'window_repeats_path': args.window_repeats_path}
+       if getattr(args, 'window_repeats_path', None) else {}),
 )
 
 
@@ -87,6 +90,9 @@ model_config = utils.Config(
     # previous-action conditioning arm: forwarded only when ON (model_config.pkl of
     # every existing run is unchanged); the flow wrapper reads it off the model
     **({'prev_action_cond': True} if getattr(args, 'prev_action_cond', False) else {}),
+    # rotation-window resampling arm (experiments/v2/pusht/gates_fp150_rot.json): forwarded only when configured
+    **({'window_repeats_path': args.window_repeats_path}
+       if getattr(args, 'window_repeats_path', None) else {}),
 )
 
 diffusion_config = utils.Config(

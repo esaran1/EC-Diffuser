@@ -1,0 +1,9 @@
+{
+ "n_windows": 298000,
+ "rot_windows": 14469,
+ "rot_fraction": 0.04855369127516779,
+ "K": 7,
+ "effective_rot_fraction": 0.26319988358011925,
+ "rot_windows_in_failed_episodes": 2396,
+ "episodes_with_any_rot_window": 1654
+}

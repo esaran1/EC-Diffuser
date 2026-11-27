@@ -67,7 +67,8 @@ def one(D):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--headline", required=True); ap.add_argument("--curve", nargs="*", default=[])
-    a = ap.parse_args()
+    ap.add_argument("--out", default=OUT, help="default = the frozen baseline record; other experiments MUST pass their own")
+    a = ap.parse_args(); out = a.out
     R = dict(preregistration="experiments/v2/pusht/gates_fp150_baseline.json", headline=one(a.headline),
              learning_curve_reported_only={kv.split("=")[0]: {k: v for k, v in one(kv.split("=")[1]).items()
                                                                if k in ("n", "success_150", "wilson95_150", "success_100", "final_pos_err", "final_yaw_err", "failure_mechanisms")}
@@ -75,11 +76,11 @@ def main():
              expert_reference_unpaired=dict(r2_validation_9870=dict(success_150=0.859, n=128, wilson95=[0.7886, 0.9092]),
                                             r2_dataset_9900=dict(success_150=0.823, n=2000, wilson95=[0.8057, 0.8391]),
                                             note="expert success; NOT a policy result; different scenarios, PhysX not reproducible"))
-    old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    old = json.load(open(out)) if os.path.exists(out) else {}
     for k_ in ("notes", "gpu_h"):
         if k_ in old:
             R[k_] = old[k_]
-    json.dump(R, open(OUT, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+    json.dump(R, open(out, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     h = R["headline"]
     for k_ in ("n", "success_150", "wilson95_150", "success_100", "final_pos_err", "final_yaw_err", "failure_mechanisms", "difficult", "partial",
                "success_by_tertile", "ineffective_commands", "policy_latency_ms", "episodes_with_tilt", "clamp_events"):

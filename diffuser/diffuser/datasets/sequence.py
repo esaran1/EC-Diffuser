@@ -119,11 +119,21 @@ PrevCondBatch = namedtuple('PrevCondBatch', 'trajectories conditions prev_action
 
 class GoalDataset(SequenceDataset):
 
-    def __init__(self, *args, prev_action_cond=False, **kwargs):
+    def __init__(self, *args, prev_action_cond=False, window_repeats_path=None, **kwargs):
         # Opt-in previous-action conditioning (experiments/v2/prevact). False (the
         # default, and every existing config) returns the unchanged Batch.
         self.prev_action_cond = bool(prev_action_cond)
         super().__init__(*args, **kwargs)
+        # Opt-in window resampling (experiments/v2/pusht/gates_fp150_rot.json): repeats[p, s] copies of window
+        # (episode p, start s) in the index list, so the unchanged shuffled loader draws them more often. Window
+        # CONTENTS, normaliser and conditioning are untouched. None (default, every existing config) -> unchanged.
+        self.window_repeats_path = window_repeats_path
+        if window_repeats_path:
+            rep = np.load(window_repeats_path)['repeats']
+            r = np.array([rep[p, s] for p, s, _ in self.indices], dtype=np.int64)
+            assert r.min() >= 1 and len(r) == len(self.indices)
+            self.indices = np.repeat(self.indices, r, axis=0)
+            print(f'[ datasets/sequence ] window repeats {window_repeats_path}: {len(r)} -> {len(self.indices)} indices', flush=True)
 
     def prev_action_of(self, path_ind, start):
         """[normalized a_{start-1}, valid] for a window starting at `start`.
