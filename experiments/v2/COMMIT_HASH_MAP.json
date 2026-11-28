@@ -1,0 +1,2632 @@
+{
+ "date": "2026-11-28",
+ "reason": "authorship rewrite of all commits between origin/main and corrective-learning-v2: author/committer set to esaran1 <115903715+esaran1@users.noreply.github.com> (previously esaran3 / Evan with personal emails); Co-Authored-By trailers removed from 88 messages; file trees, messages otherwise, dates and order unchanged. Research records written before 2026-11-28 cite the OLD short hashes; resolve them here.",
+ "n": 375,
+ "map": [
+  {
+   "old": "3c53c25",
+   "new": "330d27a",
+   "old_full": "3c53c25355c4d31fc02dd2e73977d423844618de",
+   "new_full": "330d27a33406de9268e1119b9a8103d281c32c9e",
+   "subject": "feat: add device-agnostic conditional flow matching"
+  },
+  {
+   "old": "e66a9d1",
+   "new": "1c11bf3",
+   "old_full": "e66a9d1c5013f71ec9aa4b4f0482946cbdc8286a",
+   "new_full": "1c11bf35b95f02fb195d1ebe53dc9e87aef67581",
+   "subject": "test: add flow matching validation suite"
+  },
+  {
+   "old": "8c7ae23",
+   "new": "10a65e4",
+   "old_full": "8c7ae2352f0703c156efa50cc669eb940f2d390b",
+   "new_full": "10a65e44b3e4801747abaeb4c4216399bce46ddf",
+   "subject": "config: add PandaPush flow validation workflow"
+  },
+  {
+   "old": "58d07c4",
+   "new": "51fdd59",
+   "old_full": "58d07c4d7dcc2d2d5f6583020e14e805d9306d2f",
+   "new_full": "51fdd5914321dea53837da34b4e197a11ccbfcb9",
+   "subject": "test: harden flow matching integration boundaries"
+  },
+  {
+   "old": "4045441",
+   "new": "535e5e8",
+   "old_full": "404544146cb44122ea33d4a5e70f7456e2c05665",
+   "new_full": "535e5e8cc0292fe6c1c22d2220738e9ca5fa3cc2",
+   "subject": "fix: harden flow sampling validation"
+  },
+  {
+   "old": "ff69b8c",
+   "new": "a7ddc69",
+   "old_full": "ff69b8cb4f60d0cc510afad5cd5b6d1a90c14873",
+   "new_full": "a7ddc69efda242a311416ee7de2be77691b4bb44",
+   "subject": "test: normalize implicit CUDA device in smoke validation"
+  },
+  {
+   "old": "d56eec4",
+   "new": "b41b651",
+   "old_full": "d56eec4560bbd8b7868178d9ca736f9a60cacac6",
+   "new_full": "b41b651a3b2817f676776f9b41f3dc02f6dfcb55",
+   "subject": "chore: support PushCube evaluation without optional D4RL dependencies"
+  },
+  {
+   "old": "eaec56b",
+   "new": "1757416",
+   "old_full": "eaec56b905b5bbf1ca9028977237ccd31af81899",
+   "new_full": "17574165c57debf4263e9d078ef2acea6642ca98",
+   "subject": "config: add single-GPU PushCube evaluation config"
+  },
+  {
+   "old": "6082c9e",
+   "new": "306fda8",
+   "old_full": "6082c9e73a521fed3f0973f4c1eb75b9008c5e08",
+   "new_full": "306fda81431dad1855dbef1d9fdb1db130e53f5c",
+   "subject": "feat: support bounded flow integration runs"
+  },
+  {
+   "old": "58b6e61",
+   "new": "30d3d2e",
+   "old_full": "58b6e611aae70d1a5267265494872236bc72e274",
+   "new_full": "30d3d2ea4f2f066329cd5edd4985f3e8ed579e08",
+   "subject": "test: add end-to-end flow smoke validation"
+  },
+  {
+   "old": "5003400",
+   "new": "20d1572",
+   "old_full": "50034004c23582fc7a5eab7727f8fb07f3f0a42a",
+   "new_full": "20d15721ec80f127188b77cabe617934fbac8e55",
+   "subject": "config: add single-GPU flow training config"
+  },
+  {
+   "old": "7506ce4",
+   "new": "235ca42",
+   "old_full": "7506ce48cc5e0ccbaf8ae41be7f3b8acf4944ba7",
+   "new_full": "235ca42ade9ffeb53e9d8ed0475f98226605bfd6",
+   "subject": "config: add canonical flow timing benchmark"
+  },
+  {
+   "old": "6e55be8",
+   "new": "3b04004",
+   "old_full": "6e55be8208b670226fd47a1f1218c7038042d5a2",
+   "new_full": "3b04004324ce3e3863eadc870bde7e902c4240f7",
+   "subject": "fix: harden training validation and experiment invariants"
+  },
+  {
+   "old": "8e3ef76",
+   "new": "50788f8",
+   "old_full": "8e3ef7678dbdc94e5f327d2c7b44c1cb6dfb0099",
+   "new_full": "50788f835202709dc8f2b910756b545c8b48058d",
+   "subject": "eval: add method-neutral planner timing audit"
+  },
+  {
+   "old": "2f7bfd9",
+   "new": "8353a9b",
+   "old_full": "2f7bfd93f56afa13a6d2a1c3c185e4bcad70246a",
+   "new_full": "8353a9b3e1d4e85f81785b240ad878d8bd1c85ec",
+   "subject": "feat: add interval-conditioned fast trajectory generators"
+  },
+  {
+   "old": "403e9b1",
+   "new": "f40741d",
+   "old_full": "403e9b1f7b472dd641de9fc45607cb63b2f55997",
+   "new_full": "f40741d93a023247262130e4d99c4c6ea2a44312",
+   "subject": "experiments: predeclare fast-policy seed protocol"
+  },
+  {
+   "old": "fe3be8d",
+   "new": "baf129d",
+   "old_full": "fe3be8db32db231c0e12abeb158742467bed654f",
+   "new_full": "baf129da1f0a0b315a6a8d18275dd0393a57c656",
+   "subject": "chore: support Gymnasium in modern simulator environment"
+  },
+  {
+   "old": "69f99b2",
+   "new": "5b80fb9",
+   "old_full": "69f99b2cd5d8b716a14bae4e8c7f6162b2401e37",
+   "new_full": "5b80fb95bf7556765dbdb31b224a9e03d4dd6d2d",
+   "subject": "feat: migrate three-cube PushCube to Isaac Lab"
+  },
+  {
+   "old": "98939ff",
+   "new": "30615e0",
+   "old_full": "98939ffe5f1a6c897b6db60da8bd9a43a62f4868",
+   "new_full": "30615e04cc1b6ab0955f72af4d6f30f1046e2b8c",
+   "subject": "data: audit datasets and predeclare experiment matrix"
+  },
+  {
+   "old": "c97f892",
+   "new": "fa8b04e",
+   "old_full": "c97f8927fd835b53a04ad8fa414b31becd827431",
+   "new_full": "fa8b04e8673c99da581ee1f49645a9afc44451ea",
+   "subject": "data: freeze cross-benchmark policy adapters"
+  },
+  {
+   "old": "0a2a638",
+   "new": "e05f1c3",
+   "old_full": "0a2a638f377792d2748c35c0fb86080d8c6a2e51",
+   "new_full": "e05f1c3c41961d2445bdf5ce306a355e8304b84d",
+   "subject": "experiments: predeclare OGBench training pilot"
+  },
+  {
+   "old": "7a6929e",
+   "new": "3594b01",
+   "old_full": "7a6929ed32ea26c82ac9b2c6aa6248d6a8fd89e2",
+   "new_full": "3594b01b9efd028f8e96295953aefd8df92dc793",
+   "subject": "experiments: record OGBench policy pilots"
+  },
+  {
+   "old": "b21aee0",
+   "new": "72dc8fb",
+   "old_full": "b21aee08aac36eb9a475eaf2c755afa1ebed7b90",
+   "new_full": "72dc8fb0b9a983075cc149a8f830b84daffe3a3e",
+   "subject": "experiments: align iMF pilot objective and validation"
+  },
+  {
+   "old": "d4deb83",
+   "new": "21bb4a5",
+   "old_full": "d4deb831e33ae98c3d693d404c2f4abe15f936b3",
+   "new_full": "21bb4a553d3e9df04cbc5dba4c36f17f0bb5bdd9",
+   "subject": "eval: add pinned native OGBench harness"
+  },
+  {
+   "old": "a0a554e",
+   "new": "fb9999a",
+   "old_full": "a0a554ed1bc0904a71b008d9b7b5b68a1af9fd09",
+   "new_full": "fb9999a3c121a3cda3b8453f59a7bfa7e574ea75",
+   "subject": "experiments: record bounded OGBench pilot evidence"
+  },
+  {
+   "old": "e01d11f",
+   "new": "31a5c85",
+   "old_full": "e01d11ff1a4f34367f72251905d09f831a9704d0",
+   "new_full": "31a5c859af26fd03b1f4c6c12d52c21d7d35d908",
+   "subject": "experiments: predeclare iMF stability screen"
+  },
+  {
+   "old": "b92a53e",
+   "new": "faa3ab0",
+   "old_full": "b92a53e36b1206e18aaee9e2012cab28bd8c65a7",
+   "new_full": "faa3ab00658b8b165a242364dc7525f1b400f0ab",
+   "subject": "experiments: select iMF stability confirmation"
+  },
+  {
+   "old": "455b595",
+   "new": "43e8bc2",
+   "old_full": "455b59595c72011871aa29199aa9df284db95836",
+   "new_full": "43e8bc290d3eb5db53a4eb1ffaf695a643af46ef",
+   "subject": "experiments: record iMF stability outcome"
+  },
+  {
+   "old": "e2c28ff",
+   "new": "f0f32f6",
+   "old_full": "e2c28ff1fd949ee0417b92afe2312bd244de62ab",
+   "new_full": "f0f32f6e942e4b8279a4367b7fc0a4618b795835",
+   "subject": "experiments: align iMF diagnostics with primary source"
+  },
+  {
+   "old": "6a04009",
+   "new": "3bb164b",
+   "old_full": "6a04009526a6028984c8e561178d5abfb12bc822",
+   "new_full": "3bb164ba6f68f5007569f14a9084b2565dc506f9",
+   "subject": "experiments: select iMF optimizer confirmation"
+  },
+  {
+   "old": "3d3e025",
+   "new": "57c4c15",
+   "old_full": "3d3e025c7eb1e447d49ce42090069be0dcd12327",
+   "new_full": "57c4c15cf01597e056038cf020873370fdf1dcfd",
+   "subject": "experiments: predeclare iMF checkpoint diagnostic audit"
+  },
+  {
+   "old": "d060286",
+   "new": "46e6f5e",
+   "old_full": "d0602861969b36e07b93dafa11156f6d6954a04f",
+   "new_full": "46e6f5e5283d8fbfd283412df4ad4d707ba276d2",
+   "subject": "experiments: record iMF optimizer confirmation failure"
+  },
+  {
+   "old": "14b9888",
+   "new": "5296fdc",
+   "old_full": "14b9888bea3cf6d6bb83698d1f1d4e08c0f2107b",
+   "new_full": "5296fdc3b9844eb4353a13f04b81380b8316ddb9",
+   "subject": "feat: add source-derived auxiliary-head iMF"
+  },
+  {
+   "old": "bcd2b81",
+   "new": "3670d4a",
+   "old_full": "bcd2b81b86d9ff32fd91b6076c158f6835b86c9f",
+   "new_full": "3670d4aa7eca79074d73cd0dc4beaecb3a96faed",
+   "subject": "experiments: record auxiliary iMF paired screen"
+  },
+  {
+   "old": "ce3c23a",
+   "new": "a226655",
+   "old_full": "ce3c23a9e846ab79c35ed666e1d4cbb33074617b",
+   "new_full": "a226655183b1c9a25238e6c5957e010574a6d446",
+   "subject": "experiments: predeclare auxiliary iMF confirmation"
+  },
+  {
+   "old": "67e1caf",
+   "new": "f2c8933",
+   "old_full": "67e1cafda5175bbd9d541b511111e3bc7ba9515b",
+   "new_full": "f2c893376f1b5ebde725921a09a0048482227122",
+   "subject": "experiments: record auxiliary iMF confirmation"
+  },
+  {
+   "old": "49af9be",
+   "new": "ac66695",
+   "old_full": "49af9be3f185b7b43d596c217518910f00996a59",
+   "new_full": "ac66695bf6fb8f7e3e39397f5591537d9899b05c",
+   "subject": "experiments: predeclare auxiliary iMF replication"
+  },
+  {
+   "old": "d5d84e5",
+   "new": "9a9c362",
+   "old_full": "d5d84e50c784f68f322641a34eb76563dd78ae66",
+   "new_full": "9a9c362e03c89c502ce701941569084f2dc83bcc",
+   "subject": "experiments: record auxiliary iMF replication"
+  },
+  {
+   "old": "95d4fc0",
+   "new": "56b7ac9",
+   "old_full": "95d4fc0c688a6f1caff320fff0d0d170b7f5a682",
+   "new_full": "56b7ac9d1397e9e68afed6ee145e0a8731359c86",
+   "subject": "eval: predeclare auxiliary iMF task diagnostic"
+  },
+  {
+   "old": "988f4a1",
+   "new": "77bfe99",
+   "old_full": "988f4a1d83ceb8f572684c905cbb7b3ad98c509c",
+   "new_full": "77bfe99b2db70f516327072394ddad000daee0a8",
+   "subject": "diagnostics: audit iMF offline action calibration"
+  },
+  {
+   "old": "c57c172",
+   "new": "9732024",
+   "old_full": "c57c172db8e5773ad6d5221c4b7bb0634455bb50",
+   "new_full": "9732024022d8c3d2bb8112d722cef67fc9a5f0b2",
+   "subject": "experiments: record auxiliary iMF task failure"
+  },
+  {
+   "old": "9492f2f",
+   "new": "512f17f",
+   "old_full": "9492f2f8609202dd66724fd15ebbf40632c5d3d7",
+   "new_full": "512f17ffb9aacc97e219f562cf4150c4e60a690d",
+   "subject": "experiments: predeclare iMF action-weight ablation"
+  },
+  {
+   "old": "efc9185",
+   "new": "37504b4",
+   "old_full": "efc91857118a0592b4aa5c7aaad11eb3c7415b01",
+   "new_full": "37504b48abb1d6468fbc9846460c3d9bf23248c3",
+   "subject": "experiments: record iMF action-weight diagnostic"
+  },
+  {
+   "old": "d0426ff",
+   "new": "a4b3577",
+   "old_full": "d0426ff29aeecf7aa31110c8170216ecbc54a0cd",
+   "new_full": "a4b3577b57b0d89991951818c1a9c322ff21d88c",
+   "subject": "diagnostics: record OGBench puzzle progress"
+  },
+  {
+   "old": "587cbc3",
+   "new": "7fab8b4",
+   "old_full": "587cbc3c2d526d02bb2b75c5af524ee551807ec5",
+   "new_full": "7fab8b4c0503a682f2bb78066bf84599a2d63291",
+   "subject": "fix: seed OGBench action-space reset RNG"
+  },
+  {
+   "old": "b4299e6",
+   "new": "8288ef3",
+   "old_full": "b4299e6fbf43a78d277b4a31908d7c4e74339eee",
+   "new_full": "8288ef3741a79b00ab2904eb063f4e247c0d20de",
+   "subject": "fix: make OGBench goal resets reproducible"
+  },
+  {
+   "old": "df5a5b0",
+   "new": "a0b6007",
+   "old_full": "df5a5b05afe5cd85b9aaa79d7d5413679f4bc71c",
+   "new_full": "a0b600717058cf97434ffa55c2ec849af4af80e2",
+   "subject": "experiments: record puzzle progress diagnostic and predeclare 50k budget"
+  },
+  {
+   "old": "5d1c21b",
+   "new": "a7900de",
+   "old_full": "5d1c21b21bf3347d0f0914774489c68eb0905b32",
+   "new_full": "a7900de29f95087d110eb19f47df530020837620",
+   "subject": "docs: add few-step policy literature and novelty audit"
+  },
+  {
+   "old": "988e70e",
+   "new": "1df1c34",
+   "old_full": "988e70e5cb030ec88dae220f10e3ae0e6571b460",
+   "new_full": "1df1c34e9b07656bab916ff023130e4df63b85ff",
+   "subject": "docs: close puzzle-4x4 verification with primary-source numbers"
+  },
+  {
+   "old": "49a3c9f",
+   "new": "9a6d64f",
+   "old_full": "49a3c9f29d7fb501ee75e3ac9fa36e1b434dc6b1",
+   "new_full": "9a6d64f7903a03d2a98fe726220855e8eb0d2e7d",
+   "subject": "docs: verify goal-horizon claim and expand novelty audit"
+  },
+  {
+   "old": "b48920a",
+   "new": "fdc008a",
+   "old_full": "b48920a71130e05e471df41a1c774c80c7ad90ff",
+   "new_full": "fdc008a1bf7e1bc78a8f609ec177ec7a3368fe1b",
+   "subject": "experiments: predeclare paired Stage-1, cube, and diagnosis protocols"
+  },
+  {
+   "old": "50cc437",
+   "new": "aa44685",
+   "old_full": "50cc43744f9604789a8c13941603e59d6909ded0",
+   "new_full": "aa446857103c1e24566f32f45d5f4b4ee3e9697f",
+   "subject": "experiments: correct framing, statistics, and experiment ranking"
+  },
+  {
+   "old": "42f57cd",
+   "new": "de3c8b2",
+   "old_full": "42f57cd2152a2a62dda51f62fa975fbec8947fa3",
+   "new_full": "de3c8b2cc3f007428acb3348d3a3f8d3afc2bd63",
+   "subject": "docs: narrow the novelty gap to entity-level relational low-NFE"
+  },
+  {
+   "old": "acdc2fa",
+   "new": "f6dd72a",
+   "old_full": "acdc2faf413a3b230642d6c586f2786c43b85f74",
+   "new_full": "f6dd72add9c1d5dd758b21fb8ff94baf0884d695",
+   "subject": "data: add OGBench cube-triple and cube-double state adapters"
+  },
+  {
+   "old": "8c76e63",
+   "new": "8cf61ab",
+   "old_full": "8c76e63c87ebb008b2f3f3763f343f2aee91b4e2",
+   "new_full": "8cf61ab9cf8de1fb2fd0d07eb722211635348b44",
+   "subject": "feat: add deterministic BC floor arm and task-driven dataset selection"
+  },
+  {
+   "old": "15a8ca1",
+   "new": "c89ab51",
+   "old_full": "15a8ca1d5e42c8d9639e83417a97eeb594a7da23",
+   "new_full": "c89ab51606c0e959ac99968aab1a8aa0384719bb",
+   "subject": "data: add cube-triple and cube-double datasets and freeze normalizers"
+  },
+  {
+   "old": "92793c6",
+   "new": "302cb73",
+   "old_full": "92793c6f10d9b98b0f1eac3f69cf7737d1c8e0e2",
+   "new_full": "302cb739727f9f36f5b501e67e4663195460f68b",
+   "subject": "experiments: predeclare executable cube-triple BC screen"
+  },
+  {
+   "old": "887729d",
+   "new": "8136186",
+   "old_full": "887729d41fc4f17c3cde723656a7d8f4c2f5a180",
+   "new_full": "813618668648eff564298361afb1dc3220843df0",
+   "subject": "eval: generalize the OGBench harness beyond puzzle-4x4"
+  },
+  {
+   "old": "84944af",
+   "new": "cc5372e",
+   "old_full": "84944af7858dc27e0ec68c5b916816e0816d9d04",
+   "new_full": "cc5372e0900546c19b1fbfbca88766216012e752",
+   "subject": "experiments: record verified parameter parity for the cube screen"
+  },
+  {
+   "old": "f805736",
+   "new": "e1ff522",
+   "old_full": "f805736107658f075095ed0ca3c7548003b47147",
+   "new_full": "e1ff522ae164b441305e33ecf8b8aa0697abcaf2",
+   "subject": "experiments: add trainer-compatible methods key to the cube screen"
+  },
+  {
+   "old": "4435c7f",
+   "new": "41eb671",
+   "old_full": "4435c7fdbf86e731bac8fa7a26e9da70f79cec37",
+   "new_full": "41eb6716e0b04b79cfe5454d195291d100bff775",
+   "subject": "experiments: record cube-triple stage-1 BC training result"
+  },
+  {
+   "old": "534f9e3",
+   "new": "c70d2f3",
+   "old_full": "534f9e334e3ee11a8ed5dee46ff41aea02d16a3b",
+   "new_full": "c70d2f31bdf71dcb8be76b2abdd6940160fd75ff",
+   "subject": "experiments: record cube-triple stage-1 flow training result"
+  },
+  {
+   "old": "8c28351",
+   "new": "95883ef",
+   "old_full": "8c28351d3800a7e84db81cdd13c70a56cf4602e4",
+   "new_full": "95883ef68d103602da10fff277e77188c82e026c",
+   "subject": "eval: record per-cube goal distance alongside binary success"
+  },
+  {
+   "old": "5d3fc35",
+   "new": "65a236c",
+   "old_full": "5d3fc351a122e4eec34de0fc686ad3e25b42ffe0",
+   "new_full": "65a236c4867eba6fe6339708130af0828053a60e",
+   "subject": "experiments: record cube-triple stage-1 results (all arms zero success)"
+  },
+  {
+   "old": "8a7d9a5",
+   "new": "10d1ae5",
+   "old_full": "8a7d9a5ba98bf2bc2a574c0148cc8ccfa2f9d4eb",
+   "new_full": "10d1ae5f0fbcd892357a993e8f0e26a0c6c4d548",
+   "subject": "experiments: complete cube-triple stage 1 with the 8-NFE arm"
+  },
+  {
+   "old": "5456d27",
+   "new": "0d26c6e",
+   "old_full": "5456d271109dcf9d298c3d913c00c29758f9ed9e",
+   "new_full": "0d26c6e16aa4c5a7c0e532724aafcf601e4b356f",
+   "subject": "experiments: record an unresolved goal-distribution confound in stage 1"
+  },
+  {
+   "old": "5a0211a",
+   "new": "3e1778d",
+   "old_full": "5a0211a50b2e1b38e80fafbe5753934a84ca8e44",
+   "new_full": "3e1778df7ae390985c0dd4791941e549743cf7e9",
+   "subject": "eval: support predeclared episode subsets with hash verification"
+  },
+  {
+   "old": "fd024cd",
+   "new": "a08f05a",
+   "old_full": "fd024cdcaff69934f5bc9de4704239c0620a6b51",
+   "new_full": "a08f05a7c84d2cd6486298c972dd2e1e2745853f",
+   "subject": "experiments: bound the stage-1 zero result rather than overclaiming it"
+  },
+  {
+   "old": "c1dce98",
+   "new": "1c3cb75",
+   "old_full": "c1dce98b05f108150437375515876d5e1007770b",
+   "new_full": "1c3cb75c363814a4a0d6aecac988fd983f11ac1a",
+   "subject": "experiments: refute the goal-difficulty explanation for cube-triple zero"
+  },
+  {
+   "old": "dc832b3",
+   "new": "0f16588",
+   "old_full": "dc832b3274784cddc3bd7d56de58e17f143336b1",
+   "new_full": "0f1658856a3f20e6ca403a5a8dade3c128e7188b",
+   "subject": "experiments: locate the closed-loop failure in action saturation, not magnitude"
+  },
+  {
+   "old": "70e70ff",
+   "new": "9ab39e1",
+   "old_full": "70e70ffeb41b045d0ecea1cb986b43b2b92d30b1",
+   "new_full": "9ab39e148cba7f399d9be4bb86cba176d00e6013",
+   "subject": "experiments: predeclare the stage-2 diffusion ceiling check"
+  },
+  {
+   "old": "e6bdfb6",
+   "new": "c972254",
+   "old_full": "e6bdfb6c8d2bc418cfe752d765d1af48641b404e",
+   "new_full": "c97225407085ffcaca640f1380c5503943c8c251",
+   "subject": "experiments: record stage-2 diffusion training"
+  },
+  {
+   "old": "5b96ba5",
+   "new": "ee9f2e6",
+   "old_full": "5b96ba505bcd13645cf0aaf15bb68cd3d1bd8bd7",
+   "new_full": "ee9f2e607a2ac450f12cf69555c77bf29af25764",
+   "subject": "docs: consolidate cube-triple findings"
+  },
+  {
+   "old": "ee41e9f",
+   "new": "5e630e4",
+   "old_full": "ee41e9f03fde1c47fbcc5357a98f3ca9b0cfb719",
+   "new_full": "5e630e464e8c3b44899980bd333a2f2524facb07",
+   "subject": "experiments: record GPU contention affecting stage-2 latency only"
+  },
+  {
+   "old": "d4faebc",
+   "new": "7be3536",
+   "old_full": "d4faebc0a54cb6ae20b532d786b29c3be6d62ccb",
+   "new_full": "7be35368c8b29e9f6588210f24a39ce53938de3f",
+   "subject": "test: cover the evaluation-harness generalizations"
+  },
+  {
+   "old": "e91c4fd",
+   "new": "fb9df2c",
+   "old_full": "e91c4fd9e53849f52eed0c550fdac388512d8315",
+   "new_full": "fb9df2c7b1c1d528505f91e323fbda8e4e2f0b79",
+   "subject": "docs: confirm the shared goal-relabeling rule on real data"
+  },
+  {
+   "old": "93f92bd",
+   "new": "95ce982",
+   "old_full": "93f92bddbb0b88c361d0eedbb400c730adaa4029",
+   "new_full": "95ce9829499a7fa610782c15d9c61a7fad9db77e",
+   "subject": "experiments: no multi-step ceiling on cube-triple under pure BC"
+  },
+  {
+   "old": "c485b2e",
+   "new": "6bfbc70",
+   "old_full": "c485b2e29f3a6db2ddfa311e9c3a849e48f9bcc9",
+   "new_full": "6bfbc706f0749572ca735e4570d52eb4cd4de5e7",
+   "subject": "docs: propagate the diffusion result through the findings claims"
+  },
+  {
+   "old": "5f6cb21",
+   "new": "e1cb077",
+   "old_full": "5f6cb21b8bcfff45c4c776b926633517b60d2b3c",
+   "new_full": "e1cb0772aa227a30e0461aaab5dcae1a96fad777",
+   "subject": "docs: validate the cube-triple zero against published baselines, and correct a benchmark-setting err"
+  },
+  {
+   "old": "0bebb42",
+   "new": "610f1dd",
+   "old_full": "0bebb428ff530ecdbfd00bff5dd9b015aec199ad",
+   "new_full": "610f1dd391badb14d61296f98b1367bad09da57d",
+   "subject": "experiments: predeclare the cube-double BC screen"
+  },
+  {
+   "old": "7cb5c22",
+   "new": "b2b33f3",
+   "old_full": "7cb5c22c0d9e652ac227f7be068fac97d7951a80",
+   "new_full": "b2b33f35b05d43e2fbbdc6a0ab31699841a39a6b",
+   "subject": "experiments: declare the verified cube-double parameter count"
+  },
+  {
+   "old": "5682ed8",
+   "new": "5aee147",
+   "old_full": "5682ed8a4331e5bc46a5ca4fc8aa6756e00821df",
+   "new_full": "5aee147a73a28a1b54e1b33071cb6fd219927739",
+   "subject": "experiments: gate cube-double on an uncontended GPU and widen stage 1"
+  },
+  {
+   "old": "695d2b8",
+   "new": "a639dfb",
+   "old_full": "695d2b892887f5e74e5c3fb650c428f886746795",
+   "new_full": "a639dfb1cfc4ef9c2a0ea2e0ce3aa38abdd7d5c0",
+   "subject": "docs: stop describing the cube-triple null as publishable"
+  },
+  {
+   "old": "44743e1",
+   "new": "20ac36b",
+   "old_full": "44743e1a6065a2de73732598edcd57ab5128c393",
+   "new_full": "20ac36b4038dbc566302dcf9b7a7383434fda873",
+   "subject": "experiments: record cube-double preflight verification"
+  },
+  {
+   "old": "b6ab923",
+   "new": "d596f9d",
+   "old_full": "b6ab9237331c320206999b47bec84fe90cab8908",
+   "new_full": "d596f9d0dcf0779bc8de8d4810ee560b4aeebd9e",
+   "subject": "slides: add headline figures generated from measured results"
+  },
+  {
+   "old": "c33cef6",
+   "new": "27fa39c",
+   "old_full": "c33cef61e0fd20517c4e70c7c48f8796a78eb820",
+   "new_full": "27fa39c1343dbe2f8c1f93e6c87f77f75f98de2c",
+   "subject": "experiments: cube-double confirms a behavior-cloning ceiling"
+  },
+  {
+   "old": "8a2bcaf",
+   "new": "450e7e4",
+   "old_full": "8a2bcafb0dec9a5fe6b85990a99c7f25b818906b",
+   "new_full": "450e7e4e79b400275ed84b9951be9e28d66cfc82",
+   "subject": "experiments: complete the cube-double sweep, 7 arms all at the BC floor"
+  },
+  {
+   "old": "5f195e8",
+   "new": "ab455ff",
+   "old_full": "5f195e8a7afd55f5e2810c0eceea519b69a25de1",
+   "new_full": "ab455ff7ba374ff99ac32f6483016f59d41259cb",
+   "subject": "slides: update headline figure with the cube-double sweep"
+  },
+  {
+   "old": "26edf72",
+   "new": "181a2a6",
+   "old_full": "26edf724ec1227107a646daf6af17d6007147871",
+   "new_full": "181a2a661c63e1c26b32ba0e534ed4a99d00cdd4",
+   "subject": "slides: separate the two task series in the headline figure"
+  },
+  {
+   "old": "cdee835",
+   "new": "f438a0e",
+   "old_full": "cdee83590f99aba719e1015e725c65c8a5c076be",
+   "new_full": "f438a0e0dca7f2e8a8eb7bf3efb3f8858fe4262f",
+   "subject": "isaacgym: audit the action path, loss curve, and interpolation variance"
+  },
+  {
+   "old": "4e4b840",
+   "new": "e4c5ec3",
+   "old_full": "4e4b840fef43bd3e962b2b4b4ce3745002757a48",
+   "new_full": "e4c5ec35944e757cce1ed461db3af013c2445fb6",
+   "subject": "isaacgym: add the loss and interpolation-variance figures"
+  },
+  {
+   "old": "bb65471",
+   "new": "22e4ddf",
+   "old_full": "bb65471ea212799520060b10410629773eec598f",
+   "new_full": "22e4ddfb7d997b0db3e8ee1c4f16c6149f12e0d9",
+   "subject": "isaacgym: Gaussian control passes and Flow works at 4 NFE"
+  },
+  {
+   "old": "8f27614",
+   "new": "c3a098f",
+   "old_full": "8f2761428d3b438baa7ee8672b9b16c9af89f95b",
+   "new_full": "c3a098f36b765d15d30700a87e0b3c490925171c",
+   "subject": "isaacgym: checkpoint sweep shows the final Flow checkpoint is past its best"
+  },
+  {
+   "old": "7411e25",
+   "new": "b2b0179",
+   "old_full": "7411e25b0e1368ae3b2f78d213634f23df6857e6",
+   "new_full": "b2b0179bc79948d8519dfe1c655082379b838a45",
+   "subject": "isaacgym: correct checkpoint step labels and verify standardization round trip"
+  },
+  {
+   "old": "09afa8d",
+   "new": "4ba6ead",
+   "old_full": "09afa8d158244bcd574a9a22d2f33227cc1c273e",
+   "new_full": "4ba6ead90d593a69b7a244d0434c8ad38e1efcb1",
+   "subject": "isaacgym: 96-episode confirmation shows Flow beats Gaussian at 4 NFE"
+  },
+  {
+   "old": "ab58bcf",
+   "new": "8215213",
+   "old_full": "ab58bcf9896b023ca2650d766ee4f0bb12c87502",
+   "new_full": "8215213f95db2745e0a9795b60ee061815d06239",
+   "subject": "isaacgym: NFE study harness, state-prediction ablation, 4-cube feasibility"
+  },
+  {
+   "old": "82eaacf",
+   "new": "e3343e2",
+   "old_full": "82eaacf59eb9e5a957e2afe6ce2b4c354c63e8aa",
+   "new_full": "e3343e2b1236d53e9e571987b9b759974bc54ccc",
+   "subject": "isaacgym: add NFE study integrity tests and curve plotting"
+  },
+  {
+   "old": "6729691",
+   "new": "fd39af1",
+   "old_full": "6729691fba8bb560194112f03e8dfb83339461f3",
+   "new_full": "fd39af1d1d4c257e1ed6e21a0b6e2144b8468865",
+   "subject": "isaacgym: NFE study design, power analysis, and aggregator guard"
+  },
+  {
+   "old": "183c9fe",
+   "new": "56c2b4c",
+   "old_full": "183c9fe13031fc2c52d4c489432c6abcd67a7a2f",
+   "new_full": "56c2b4cfb25b9e7cf5f874eee8116cb1484e82f5",
+   "subject": "isaacgym: NFE study replicate 0 complete"
+  },
+  {
+   "old": "788ba0a",
+   "new": "d9c99d4",
+   "old_full": "788ba0a00be7c87ab8a652523356454cc152a92d",
+   "new_full": "d9c99d4333bb0e62c5d0cdd823a402bf75034aa0",
+   "subject": "isaacgym: add per-arm failure taxonomy for the NFE study"
+  },
+  {
+   "old": "a79cecf",
+   "new": "fc68ac4",
+   "old_full": "a79cecf9ca84c79a130ee2d183c03437873cc7dd",
+   "new_full": "fc68ac4346a82862ea1e83268222519bca742012",
+   "subject": "isaacgym: pool only complete replicates, and report minimum sufficient NFE"
+  },
+  {
+   "old": "5e41569",
+   "new": "a405f53",
+   "old_full": "5e415698cf484f9fbbe1d586a69d7cf6a1c2add3",
+   "new_full": "a405f53e8b005029df84bcf8e9acce3f35e44946",
+   "subject": "isaacgym: track between-replicate stability as its own axis"
+  },
+  {
+   "old": "75ddd15",
+   "new": "72714e1",
+   "old_full": "75ddd15da88f66b598db8fcdb904bd20601b187f",
+   "new_full": "72714e110261fb2803ea623a04ee1296722e10fd",
+   "subject": "isaacgym: warn that an observed spread of zero is not demonstrated stability"
+  },
+  {
+   "old": "3a5816c",
+   "new": "da5a454",
+   "old_full": "3a5816c088a453c82ad673b357109d35f84dfadd",
+   "new_full": "da5a454a4a54be1a2d9909a9e167678efb69f18c",
+   "subject": "isaacgym: check whether the NFE trend itself replicates"
+  },
+  {
+   "old": "7ab6a43",
+   "new": "7b074ef",
+   "old_full": "7ab6a43deec8e35d4d6e7bcf3391fc3bc06eab12",
+   "new_full": "7b074ef31ba157147642707ad80498531a740daa",
+   "subject": "isaacgym: record the replicate disagreement in the NFE study report"
+  },
+  {
+   "old": "14496fa",
+   "new": "1f60f30",
+   "old_full": "14496fa06a0d1ca9563b7379993d1ec42b2c2349",
+   "new_full": "1f60f30a26c7e551bf1187bcfae0b02928034808",
+   "subject": "isaacgym: NFE study replicate 1 complete, pooled n=192"
+  },
+  {
+   "old": "ccf4768",
+   "new": "2c6418f",
+   "old_full": "ccf4768f24288fc6ec2cd7f51c7524d6f3d57f24",
+   "new_full": "2c6418fe6f40f7c1703781cc4304ce000efd2275",
+   "subject": "isaacgym: NFE study complete -- two calls match Gaussian at a hundred"
+  },
+  {
+   "old": "6492021",
+   "new": "ae2d205",
+   "old_full": "64920211507c3a2062c229dcb63f9b6346e39e3e",
+   "new_full": "ae2d205266d8a219ac944fb0e9b7efa81d900804",
+   "subject": "isaacgym: verify 4-cube probe validity before spending GPU"
+  },
+  {
+   "old": "b0b2aae",
+   "new": "2b4262f",
+   "old_full": "b0b2aaeadc0894089572bbaabbe8a1ea8703961e",
+   "new_full": "2b4262f08ceb69a25f477b584ac94a8d00dafed0",
+   "subject": "isaacgym: add the 4-cube headroom probe (not yet run)"
+  },
+  {
+   "old": "0e4b743",
+   "new": "f24bba3",
+   "old_full": "0e4b743887f94a46d34774561e072f6d1fa42535",
+   "new_full": "f24bba30b637ada40673d70bdcfb8be589a98f24",
+   "subject": "isaacgym: add cubes-completed distribution and paired per-object analysis"
+  },
+  {
+   "old": "3f5042a",
+   "new": "a90acfd",
+   "old_full": "3f5042ae4dd505db03ff145e724ee8a6a6c72f37",
+   "new_full": "a90acfdb7e594f8c2d7045f1188c17baf730af54",
+   "subject": "isaacgym: 4-cube probe complete -- Regime B, useful headroom"
+  },
+  {
+   "old": "4af59f9",
+   "new": "6d71937",
+   "old_full": "4af59f91b3165efd00de454bce4de82a029e4158",
+   "new_full": "6d71937befd98d6bb2ac06076f41e9b2f26b73cc",
+   "subject": "isaacgym: verify the 5-cube probe is valid before spending GPU"
+  },
+  {
+   "old": "6d75e92",
+   "new": "e4f6b81",
+   "old_full": "6d75e92bcce4bdb6f7cd6ef0f4a650da532c5055",
+   "new_full": "e4f6b815b52ffe8d3a897e00bbe91e1b8c8eb2a4",
+   "subject": "isaacgym: generalize the probe by cube count and add cross-difficulty analysis"
+  },
+  {
+   "old": "c5d1db9",
+   "new": "e5a9fbc",
+   "old_full": "c5d1db9e52f582e89b0721093b1d9e9b9db17a6d",
+   "new_full": "e5a9fbcb1ffa7fc89926404e653d38fed799e49f",
+   "subject": "audit: pre-submission scientific audit of all relied-upon results"
+  },
+  {
+   "old": "ee3ecb1",
+   "new": "b0e0355",
+   "old_full": "ee3ecb1601de3f6ffce29fd03dbe2cb6d8db5790",
+   "new_full": "b0e0355bd0e81ae86cabe73c73dbb0e47df02087",
+   "subject": "audit: 5-cube probe verified and it refutes the NFE-scaling hypothesis"
+  },
+  {
+   "old": "26b0f75",
+   "new": "9cf3f0b",
+   "old_full": "26b0f753e88be5eb719c3dfc10d843749efd907c",
+   "new_full": "9cf3f0b0001afb13f01b02d4a127db204d63e0c7",
+   "subject": "audit: soften scaling wording; add paired fixed-horizon H=100 control"
+  },
+  {
+   "old": "4834054",
+   "new": "e776a46",
+   "old_full": "4834054a51fd10618e7bfe433fbef4e5c2d94541",
+   "new_full": "e776a46fe3c175b9f6eb043b3397b89eee9377fc",
+   "subject": "audit: fixed-horizon control shows the 4-cube low-NFE penalty was horizon-driven"
+  },
+  {
+   "old": "eed5fcf",
+   "new": "607eaf4",
+   "old_full": "eed5fcfe8ca498e5633c5149357298496ca3ee6b",
+   "new_full": "607eaf433ae948d219cbae9f2f8a27fa6c620c9b",
+   "subject": "protocol: predeclare the Flow seed-2 pre-flight, not launched"
+  },
+  {
+   "old": "afbd02e",
+   "new": "7ebeee8",
+   "old_full": "afbd02ee54e81b01d9ebcadddaccaaca53055072",
+   "new_full": "7ebeee89e780582db0e5447da4caeb8713b77f7b",
+   "subject": "protocol: three pre-launch checks; replication seed is 43, not 2"
+  },
+  {
+   "old": "ee15b93",
+   "new": "9ffc73d",
+   "old_full": "ee15b93d9b9a9ee070e6d74c675fe3eaa7aed2d8",
+   "new_full": "9ffc73d1cd9428c70e5e5c34136f8ab87d34b975",
+   "subject": "protocol: verify the exact-commit worktree for seed 43"
+  },
+  {
+   "old": "217b2d6",
+   "new": "09a5871",
+   "old_full": "217b2d6c0372a41a27fe5f82b495634b95ea9164",
+   "new_full": "09a5871fce65c28f8cd3a0a0afa89cab7c51d742",
+   "subject": "audit: existing seed-43/44 checkpoints are iMF puzzle diagnostics, not Flow replicas"
+  },
+  {
+   "old": "2d36eb5",
+   "new": "7b05abe",
+   "old_full": "2d36eb56e71a42b6bac93d9b6070bea562c67faa",
+   "new_full": "7b05abe57e25c26b3e231e39fc553b2bb7d16d01",
+   "subject": "protocol: exec-style seed-43 gate with lock; cancellation semantics tested"
+  },
+  {
+   "old": "a1286c0",
+   "new": "01eb50b",
+   "old_full": "a1286c064cd4e5d786209a1e6e430ba83e64e631",
+   "new_full": "01eb50b2518363038f7414c4a33d5b5b0f1eb8db",
+   "subject": "protocol: relax seed-43 gate to distinguish idle CUDA contexts from real workloads"
+  },
+  {
+   "old": "5fc4f7b",
+   "new": "6317e58",
+   "old_full": "5fc4f7b0fd6df002fdb8e67aa306fbf9a1964dd0",
+   "new_full": "6317e587833f80b72ca5325f8f7c8c43371c0fa1",
+   "subject": "seed43: training launched and launch checks verified"
+  },
+  {
+   "old": "cefde0f",
+   "new": "0cae86b",
+   "old_full": "cefde0fc825ad2c05f9ff403899b0ceeab341638",
+   "new_full": "0cae86b07a129f7e6251b668987b4f21e9e6dca1",
+   "subject": "seed43: arm GPU provenance snapshots; throughput matches seed 42"
+  },
+  {
+   "old": "e9e2c74",
+   "new": "45bb58f",
+   "old_full": "e9e2c74e907590dac378bdeb5373954e3b30a794",
+   "new_full": "45bb58f321a321d6222795e5eabba47efeded08b",
+   "subject": "seed43: record GPU contention event; run continues, optimization uncompromised"
+  },
+  {
+   "old": "f03aabd",
+   "new": "543683d",
+   "old_full": "f03aabdc0e62efb509e03e1c82933e4d47942736",
+   "new_full": "543683d4c91fe275d492a4e6a562e70655fb4868",
+   "subject": "seed43: first milestone reached; contention cleared and throughput recovered"
+  },
+  {
+   "old": "ee64098",
+   "new": "ad29e21",
+   "old_full": "ee640988270f506dbd2ef4789c58c038fe9245e4",
+   "new_full": "ad29e21c4567016624391b0a1fb3e9743a6e8f1a",
+   "subject": "seed43: training complete, structurally identical to seed 42"
+  },
+  {
+   "old": "9545483",
+   "new": "b3e06fc",
+   "old_full": "9545483d480fb53f220b7f262396d5fe51dab8d0",
+   "new_full": "b3e06fc718c1b680ffbfe16787fad819d79efc82",
+   "subject": "seed43: six evaluation arms complete; regime B, directional but heterogeneous"
+  },
+  {
+   "old": "d43091d",
+   "new": "ca339b0",
+   "old_full": "d43091debba97108e35ad0fdbd2a99c3d90a88c2",
+   "new_full": "ca339b0e7121536213dded75413f89e06a296e89",
+   "subject": "protocol: seed-44 preflight verified, not launched"
+  },
+  {
+   "old": "13073ee",
+   "new": "a313481",
+   "old_full": "13073ee74fc3db917ff3da874247b57459d34b0c",
+   "new_full": "a3134816629db9d81f9ceb81071663d0d4abe396",
+   "subject": "protocol: seed-44 gate and manifest, adapted from the tested seed-43 versions"
+  },
+  {
+   "old": "6e97d15",
+   "new": "436e2ca",
+   "old_full": "6e97d15ba56b95b47b6b04925fa8dc0723a484d5",
+   "new_full": "436e2ca5f519dda62b8890f303e2e0d4d9664897",
+   "subject": "seed44: training launched, all launch assertions pass"
+  },
+  {
+   "old": "a05c70e",
+   "new": "1b23856",
+   "old_full": "a05c70e35294d731e68ed1bfc71c7b8e54c865b1",
+   "new_full": "1b238565057fdb420069fe313cfb632b345f204d",
+   "subject": "seed44: separate snapshot logger with correct SEED44 labelling"
+  },
+  {
+   "old": "9e5d11c",
+   "new": "feaa29a",
+   "old_full": "9e5d11c4131a236f858165cb54f1b0b7948a80a2",
+   "new_full": "feaa29aa6cce86a6e452bde84ee2999fda911dbd",
+   "subject": "figures: two-seed NFE replication plot for the weekly update"
+  },
+  {
+   "old": "f6307b4",
+   "new": "8419ca8",
+   "old_full": "f6307b48732d05814985d1eacf57aed9bb4d5480",
+   "new_full": "8419ca859e41623b87f898cc4183d26857be7699",
+   "subject": "loss audit: research proposal on state/action loss balance"
+  },
+  {
+   "old": "4c3d1d5",
+   "new": "738a48c",
+   "old_full": "4c3d1d5bc9f4113b5a6874724987a2edee401a9e",
+   "new_full": "738a48c3fb4eb5ca22964f3c7cd2407d72987078",
+   "subject": "loss audit: validated permutation-invariant DLP state metric"
+  },
+  {
+   "old": "0e4ba89",
+   "new": "8dba1fb",
+   "old_full": "0e4ba89d6dd7919f073ca4658305272409c7a3c7",
+   "new_full": "8dba1fb1bad1d2cb598eaf6af2c1bf638afff03c",
+   "subject": "seed44: frozen evaluation complete; three-seed replication is regime A"
+  },
+  {
+   "old": "3b55767",
+   "new": "68e3069",
+   "old_full": "3b557675626bf6b86b322e5afd3bf78ec31d3c2f",
+   "new_full": "68e306974c4f9a14ec96c5a8a6aa1ba87092395b",
+   "subject": "loss audit: imagination degradation confirmed objectively; 50/50 lambda refuted"
+  },
+  {
+   "old": "eee46d2",
+   "new": "b56148e",
+   "old_full": "eee46d22f1c0dc1635aae39bfc4d613f177357ea",
+   "new_full": "b56148e39e42d06c0f7e157029070f2f53a4df79",
+   "subject": "nfe sweep: imagination error is dominated by Euler discretisation, not the loss"
+  },
+  {
+   "old": "6b9fd40",
+   "new": "06d39d1",
+   "old_full": "6b9fd40c8e187f7114f618e3227041181cc8bad2",
+   "new_full": "06d39d1e4136fdf60b8662a35776c521b10d6ddb",
+   "subject": "solver study: matched-NFE Euler/midpoint/Heun with a high-accuracy Flow-ODE reference"
+  },
+  {
+   "old": "b02d343",
+   "new": "e91af5c",
+   "old_full": "b02d3436d4abdf445a461af4786a4690ddbb581f",
+   "new_full": "e91af5cdd40415360edc7c0ef1fc1147b7c7ff7a",
+   "subject": "figures: matched-NFE solver study (gt error, numerical error, NFE-4 comparison)"
+  },
+  {
+   "old": "b99eb5f",
+   "new": "595fc1a",
+   "old_full": "b99eb5f7480c0eb533985d1cf663b75e7708c2ba",
+   "new_full": "595fc1ab815e7a6e19d651d782d424ae7d140bbe",
+   "subject": "nfe sweep: mark the Euler-discretisation interpretation as superseded"
+  },
+  {
+   "old": "7583ea5",
+   "new": "b648404",
+   "old_full": "7583ea58e9e2afd0d640bd412c6cf85ad4a77e29",
+   "new_full": "b6484045c7226b84a3e39619cfd39dfd8915a2cd",
+   "subject": "solver/reference audit: the RK4 non-convergence was my own metric artifact"
+  },
+  {
+   "old": "606118e",
+   "new": "876cdf9",
+   "old_full": "606118e8b1097f2adb5874e009e5e4c2cd7c5f55",
+   "new_full": "876cdf99c8a312a4263db4fba1f786b421e739e8",
+   "subject": "manifold audit: coarse-Euler advantage is NOT explained by data-manifold proximity"
+  },
+  {
+   "old": "3b1d6d6",
+   "new": "c6ad3e7",
+   "old_full": "3b1d6d63b8bf03f1d9352a01a9432d159dd6064a",
+   "new_full": "c6ad3e761121a611506c7185c3d0bd6f84e24ab3",
+   "subject": "multinoise study: dispersion does NOT explain the coarse-Euler advantage"
+  },
+  {
+   "old": "55a6683",
+   "new": "dd25dc6",
+   "old_full": "55a66838209af7335dd8fcfc95a1dcc47a8b023e",
+   "new_full": "dd25dc6efa057b15faeb79028e52236a61424979",
+   "subject": "direction audit: the E16->E512 shift is mostly ORTHOGONAL, not target-directed"
+  },
+  {
+   "old": "f637f25",
+   "new": "dd09979",
+   "old_full": "f637f25cfd984034657f54282d6cfff92618a341",
+   "new_full": "dd09979c195cd51c3f8197b52a884df21d4175c4",
+   "subject": "enriched audit: action degrades 5-6x more than state under accurate integration"
+  },
+  {
+   "old": "2bc60b7",
+   "new": "47a7eb6",
+   "old_full": "2bc60b757d7555b6475c0dcf8a00c94e8f21cbcd",
+   "new_full": "47a7eb612687a6381db1aa19782b823586546afc",
+   "subject": "arm-neutral evaluation: the E16 state advantage does not survive an honest target"
+  },
+  {
+   "old": "613856e",
+   "new": "cd651fc",
+   "old_full": "613856e68638012c456f1020b50868266863f4ef",
+   "new_full": "cd651fc6abe97dd0294e943ea7e5291bc422158d",
+   "subject": "arm-neutral NFE curve: state and action want opposite integration budgets"
+  },
+  {
+   "old": "789be16",
+   "new": "d87d9fd",
+   "old_full": "789be16c00b0e1ff2293c868ffd0cbf3a2624c07",
+   "new_full": "d87d9fd46a3ce06a6a2a16cdf3c3bd0370eb71e0",
+   "subject": "control: NFE4 vs NFE32 shows no reliable closed-loop difference"
+  },
+  {
+   "old": "0161785",
+   "new": "94fe500",
+   "old_full": "01617850ab3d3d845afbd266983397eeb197dbaf",
+   "new_full": "94fe50020453b05019d8a35ec3c8f764a1a59e1c",
+   "subject": "CRN evaluator: built and validated, but blocked at the reproducibility gate"
+  },
+  {
+   "old": "13697ab",
+   "new": "ebad555",
+   "old_full": "13697ab33b2ef7243c4d3fa91dc4036053ec5b75",
+   "new_full": "ebad555dd549a76ad094f7329fca0a8c54b9aed9",
+   "subject": "evaluator calibration: measure the Isaac Gym noise floor"
+  },
+  {
+   "old": "01cf587",
+   "new": "30c1f26",
+   "old_full": "01cf58732a9a7bfafc3b86452e22d79e42f02af9",
+   "new_full": "30c1f267f7d89364629eea1c142ed3e2cbf2fffc",
+   "subject": "NFE1 vs NFE4 at R=3: unanimous one-step penalty, larger than R=1 showed"
+  },
+  {
+   "old": "2b34ffb",
+   "new": "b3129d9",
+   "old_full": "2b34ffb04073ed22f3fcd82abb317b6c0ab25d56",
+   "new_full": "b3129d9b28ff7cff62b44d1742fef7c050c8cff4",
+   "subject": "NFE2 vs NFE4 at R=3: the 2->4 step adds nothing; all the gain is at 1->2"
+  },
+  {
+   "old": "0799c93",
+   "new": "9383a47",
+   "old_full": "0799c93f87e9812dca569b759535ae78694cb24a",
+   "new_full": "9383a47e5cbf6a2aca7fa340a8f435cda339791a",
+   "subject": "topconf: verify frozen evidence, audit architecture, run mechanism diagnostics"
+  },
+  {
+   "old": "36256f8",
+   "new": "27f9349",
+   "old_full": "36256f844d4ec164e621aa61a909e4a8e1f06000",
+   "new_full": "27f934996d2db05b42c3f650a51bd132b5f8e292",
+   "subject": "topconf: NO-GO on projected action shortcut; pivot to phenomenon + evaluation"
+  },
+  {
+   "old": "73ff86d",
+   "new": "0e42c54",
+   "old_full": "73ff86d4e559542c913175bec8d954ea0e5c134f",
+   "new_full": "0e42c541b02459279d11458e2a0116e6f71d420f",
+   "subject": "topconf: self-state diagnostic; classification B; pivot to Route D conditionally"
+  },
+  {
+   "old": "d5863bb",
+   "new": "a46b91d",
+   "old_full": "d5863bb3536b0c4b6a14a23f4decb2855b7208be",
+   "new_full": "a46b91d567f8cbe9bb4ef847e5c629f0ea14f76d",
+   "subject": "topconf: breadth gate -> BREADTH-GO-3 (lerobot/diffusion_pusht), conditional"
+  },
+  {
+   "old": "f4bf073",
+   "new": "e7d2f14",
+   "old_full": "f4bf073c93a6853eb7fa73207bc77a8816ab9487",
+   "new_full": "e7d2f143b1c7b76ee1ead57ff7de522514083462",
+   "subject": "topconf Stage 1: external policy breadth on lerobot/diffusion_pusht -> D-GO-CONDITIONAL"
+  },
+  {
+   "old": "d23d3f2",
+   "new": "fbd6621",
+   "old_full": "d23d3f2c0051c7f470811c8a5a28066386860184",
+   "new_full": "fbd6621bf83a42f260f98e0a7ab0a8c01737a737",
+   "subject": "topconf: NFE2 vs published NFE100 at n=500 -> D-CONDITIONAL; corrects Stage-1 success bug"
+  },
+  {
+   "old": "b3f9bbd",
+   "new": "7bf178a",
+   "old_full": "b3f9bbdf8c6180c085a7a486a69f6fa9e6f2b99e",
+   "new_full": "7bf178a12eb7e62a265bc1d2cc3bdbb2775679b0",
+   "subject": "topconf: paper-level roadmap -> Route D2, PAPER-CONDITIONAL, 0.64 GPU-h remaining"
+  },
+  {
+   "old": "f557707",
+   "new": "c1f9244",
+   "old_full": "f557707b2d38ef643ea563ecd12bc14d6758cb55",
+   "new_full": "c1f92447468ee98d98a3de15c672de6bb4e02473",
+   "subject": "topconf Run 1: 4-cube R=3 fixed-H evaluation -> operating point does NOT transfer"
+  },
+  {
+   "old": "723fa3e",
+   "new": "9ae2d54",
+   "old_full": "723fa3e2d5ba63228f544e1561991efb1816666f",
+   "new_full": "9ae2d54c3f0c958c95b045df1dcf8db0e2e51285",
+   "subject": "untrack downloaded HF cache; record provenance instead of weights"
+  },
+  {
+   "old": "5d6363d",
+   "new": "c384508",
+   "old_full": "5d6363d74d2d760444c46e57f2ca15d4d93be6be",
+   "new_full": "c3845084ff262943c739d508b5f6ccbdb885dc05",
+   "subject": "topconf final hardening: estimand, ICC, reliability curve, primary-source audit"
+  },
+  {
+   "old": "fbfa581",
+   "new": "93df52a",
+   "old_full": "fbfa5810548ec2a04d25aa874e169b2a91eb4fb2",
+   "new_full": "93df52aea367fe6baede674a21492656d3727393",
+   "subject": "E1: freeze analysis plan, thresholds and provenance assertions before any result"
+  },
+  {
+   "old": "f36d89c",
+   "new": "e8b39ba",
+   "old_full": "f36d89cc3995804a915f157ee0f3f2561995032a",
+   "new_full": "e8b39baf6a72e253b7e8b1206aab1ce3f1a3013d",
+   "subject": "E1 plan: add targeted prior-art check; concede vendor-documented slot ordering"
+  },
+  {
+   "old": "92190f2",
+   "new": "e09dc67",
+   "old_full": "92190f2fa2daeb59c4c9b5c6efb5fcc8195ebce8",
+   "new_full": "e09dc67ed7c14fb67759d04edbc123f8f3fbbb3b",
+   "subject": "E1: freeze experiment; record the two red-team findings in provenance"
+  },
+  {
+   "old": "8afae32",
+   "new": "973fbb6",
+   "old_full": "8afae32604bfe50ab178636853e624f625cef47f",
+   "new_full": "973fbb6c400d2476668035f38cfd49da85d7d8ff",
+   "subject": "resolution audit: calibration transfers (KEEP), adaptive allocation fails (DROP)"
+  },
+  {
+   "old": "a2f9288",
+   "new": "b2b05ad",
+   "old_full": "a2f9288c36a9fabbc7c63551068f4970f579ac9e",
+   "new_full": "b2b05ad0e1e04092ea04ae979ce4af547b7993fd",
+   "subject": "add executable evaluator resolution-audit utility (CPU)"
+  },
+  {
+   "old": "ee5fcbc",
+   "new": "f3346d4",
+   "old_full": "ee5fcbc791b110f78c596c0787928ac937f16eea",
+   "new_full": "f3346d4dcc2be2144b1134da67fe25df7099cd8c",
+   "subject": "resolution audit hardening: withdraw ICC=0.285, derive exact variance, validate held-out"
+  },
+  {
+   "old": "7c699c3",
+   "new": "10c9d2c",
+   "old_full": "7c699c316f93cacd7a336fc85aade33d637c60b1",
+   "new_full": "10c9d2cfc4096ab1f490098caed3f9affd49f225",
+   "subject": "evaluator_audit: default to conservative UCB design rule; flag naive ICC"
+  },
+  {
+   "old": "14d962a",
+   "new": "3dcecb0",
+   "old_full": "14d962a721722062406ec7b9380d42d8a058c7c8",
+   "new_full": "3dcecb0fe0df77387658c2a650fe82a4646c6d64",
+   "subject": "topconf: paper-grade figure package; headline corrected 24% -> 14.8%"
+  },
+  {
+   "old": "490b71d",
+   "new": "bc9ef3f",
+   "old_full": "490b71d004236db62696ab5521a44a2e0b610b94",
+   "new_full": "bc9ef3f235c77b504cb5db54d5151e9d9c21fb4c",
+   "subject": "topconf: contrast-level instability audit; Fig 3 headline moves to 12 contrasts"
+  },
+  {
+   "old": "5989c67",
+   "new": "e9c0b57",
+   "old_full": "5989c6700f69403248d168a61c56fa1778542981",
+   "new_full": "e9c0b5766eb657015bada26009091d9f32652045",
+   "subject": "topconf: aggregation-masking audit \u2014 global stability vs local resolution"
+  },
+  {
+   "old": "f41a5dc",
+   "new": "be86a7e",
+   "old_full": "f41a5dcfd43b180b96e220cbd8ea50835e1e2356",
+   "new_full": "be86a7ec30bc2751e3d212da5603d64045932ad2",
+   "subject": "topconf: freeze scientific claim architecture before E1 is observed"
+  },
+  {
+   "old": "daf0ffa",
+   "new": "7aafe04",
+   "old_full": "daf0ffa0f26b2f8677400541f9589cf8d59cd6ef",
+   "new_full": "7aafe043ce8fcf935adcce633329e70eab58b3d1",
+   "subject": "slides: five slide-quality visuals for weekly meeting"
+  },
+  {
+   "old": "d5a82fa",
+   "new": "0425ca3",
+   "old_full": "d5a82faa04c1922382ddd2a448fb81ee0a9c7149",
+   "new_full": "0425ca3737a6756678f59cc69e9686ad5c39c670",
+   "subject": "loss audit: withdraw the gradient-magnitude NO-GO; reopen loss balancing"
+  },
+  {
+   "old": "2b0f2b0",
+   "new": "27ee868",
+   "old_full": "2b0f2b06e6a3bbd62e007401c463c11b0e2387ee",
+   "new_full": "27ee86835947f980e2dfd332294c44be1a53a1ba",
+   "subject": "phase 0: code/temporal alignment audit + MeanFlow status (zero GPU)"
+  },
+  {
+   "old": "44d53d7",
+   "new": "2cb00db",
+   "old_full": "44d53d7e4274f2ae7060f82814e1b651be7fb7dd",
+   "new_full": "2cb00db36b21225b9917089a85f75c94fde61336",
+   "subject": "phase 0: eval-seed protocol, verified loss fractions, experiment queue"
+  },
+  {
+   "old": "7762bff",
+   "new": "f59e625",
+   "old_full": "7762bff90fcf4e985201248937f42647d7c7f333",
+   "new_full": "f59e625a3922fd4dbb5e3d0a52e475a371c1f79a",
+   "subject": "phases 0a/1A/1B: eval sets frozen, imagination verdict, baseline probe"
+  },
+  {
+   "old": "9e1cda4",
+   "new": "70303ab",
+   "old_full": "9e1cda473068bcb37805dcf4eee7774a8271a73f",
+   "new_full": "70303ab3112349b0053e2ee911b62775a5dec331",
+   "subject": "phase 2: MeanFlow viability run STOPPED at measured cap breach"
+  },
+  {
+   "old": "1452af2",
+   "new": "ebba1e2",
+   "old_full": "1452af22efc6e9607b5b2ee653d9d7666d480c80",
+   "new_full": "ebba1e2dd009ffdbbe6749798ecb14472eb382d1",
+   "subject": "phase 2 (2nd attempt): 20k run stopped at cap breach under GPU contention"
+  },
+  {
+   "old": "11acea9",
+   "new": "96ff959",
+   "old_full": "11acea9d38df76751228328fb3beb155a87b8c2a",
+   "new_full": "96ff959b1cc55d638127a1a25219559e192cc876",
+   "subject": "phase 2 infra: full-state checkpointing + GPU contention guard"
+  },
+  {
+   "old": "082f338",
+   "new": "b1c06fc",
+   "old_full": "082f338a09b870f359462401d62317b6ea05348d",
+   "new_full": "b1c06fc1393d64dff9f8a44ad336ace12eb0e6c5",
+   "subject": "phase 2: auto-launcher gated on uncontended GPU"
+  },
+  {
+   "old": "99e5521",
+   "new": "6a61730",
+   "old_full": "99e55211f3530cff72ff4f6560c0ea081f3dffd2",
+   "new_full": "6a617300e1a9a7dd3e2322360b04e79b9d853261",
+   "subject": "phase 2: 20k run complete; first control attempt invalidated by contention"
+  },
+  {
+   "old": "2ed7fb3",
+   "new": "b22d6cc",
+   "old_full": "2ed7fb342d302cd3900cd3539ad87e9e8c87e6ef",
+   "new_full": "b22d6cc5d944a3ac5ef692dd92cb2d94b7fa6ebd",
+   "subject": "phase 2: semantic losses reconstructed; control 1/5 valid, retry armed"
+  },
+  {
+   "old": "c75d701",
+   "new": "ef514b6",
+   "old_full": "c75d7014287e0e7e3f722ae9f3c8f9ca358f8fcf",
+   "new_full": "ef514b6dcd8285245a40193e7da153733055390d",
+   "subject": "phase 3 design: Standard Flow loss screen, zero GPU, not launched"
+  },
+  {
+   "old": "2650f8a",
+   "new": "f820eb5",
+   "old_full": "2650f8a927db92feafe9f8f5ded601f6c1f568ba",
+   "new_full": "f820eb5c321cf0378b2aedf01d274f5b74b424f2",
+   "subject": "phase 2 CLOSED: five-seed gate complete, MF-NO-GO"
+  },
+  {
+   "old": "687c6b6",
+   "new": "9a9bd9e",
+   "old_full": "687c6b6166af436a12faf5a92031a75cf99ee4ad",
+   "new_full": "9a9bd9e599f162358f5352a0927ab5f726352eff",
+   "subject": "phase 3: measured training rate puts every approved length over the 5.5 cap"
+  },
+  {
+   "old": "16f08cb",
+   "new": "a165d66",
+   "old_full": "16f08cbf575d6d5495f8dd59fdc4b1a24e07723f",
+   "new_full": "a165d664f7473fd86be7dcf38aca71eed8d49136",
+   "subject": "phase 3: A/B/C/D arm configs, paired-stream wiring, pairing verified"
+  },
+  {
+   "old": "3330fc0",
+   "new": "0efe0c5",
+   "old_full": "3330fc0fcd882ab26f32393c379e454a31708f2c",
+   "new_full": "0efe0c51e1f4d63b2c506dafce6c81b9f359e5fe",
+   "subject": "phase 3: record the dataloader_seed pairing finding"
+  },
+  {
+   "old": "9b34ed8",
+   "new": "8767e36",
+   "old_full": "9b34ed8b5d2f819d501ac5880fed4e63572da7f2",
+   "new_full": "8767e368bd296a2337212d9aed0312a9385d0bdc",
+   "subject": "phase 3: fix final-checkpoint loss, validate training-inert, revise budget"
+  },
+  {
+   "old": "3035f16",
+   "new": "7883b7b",
+   "old_full": "3035f16858cac9998a1762bb9e203074d5ddda2d",
+   "new_full": "7883b7b165a3dec5953bf1cab1871be47a5b9faa",
+   "subject": "phase 3: record duplicate-launch incident as engineering provenance"
+  },
+  {
+   "old": "496c2dd",
+   "new": "ef9ce79",
+   "old_full": "496c2ddeb71b7a51d2e1859cb3d60a19a2b02254",
+   "new_full": "ef9ce79391371154e1d305a526cdd3e4a909ab2d",
+   "subject": "two-time flow: literature audit, control-frequency audit, retrofit + unit tests"
+  },
+  {
+   "old": "b7a3ee7",
+   "new": "a25197d",
+   "old_full": "b7a3ee7c1d5d671b393115d735bd0d3469de9028",
+   "new_full": "a25197d229a48c192a8dcaeea3377203f2ddb3dc",
+   "subject": "two-time flow: design doc, algebraic diagonal proof, distribution + schedule analysis"
+  },
+  {
+   "old": "e4e0f8b",
+   "new": "1f37748",
+   "old_full": "e4e0f8b8e3c6aee662385aff13a1e0bf22d4f37c",
+   "new_full": "1f3774818c2afaeee52878489cf302d96ea3f13b",
+   "subject": "phase 3: Arm A @20k gate = STOP; 20k too short for a loss screen"
+  },
+  {
+   "old": "c61e764",
+   "new": "f681fb3",
+   "old_full": "c61e764263c1ac557573b5e01ff3625d20673ec2",
+   "new_full": "f681fb310f418f9b82f1a6eaa6b2b76005d1c790",
+   "subject": "two-time flow: MeanFlow failure diagnostics - boundary supported, OMP/DM1 not"
+  },
+  {
+   "old": "63e322e",
+   "new": "122dea1",
+   "old_full": "63e322ed10f9c7acc580767f1461882c703059ae",
+   "new_full": "122dea130a3da70bb79412d8f423b86fb2a33a5c",
+   "subject": "two-time flow: full pre-training report; GO WITH MODIFICATIONS"
+  },
+  {
+   "old": "fdecae8",
+   "new": "362a933",
+   "old_full": "fdecae819659cd010287add8617dd6812bac5e2e",
+   "new_full": "362a933ce93362227ab94ac43c16c78b78fd7789",
+   "subject": "two-time flow: Stage-0/1 gate infrastructure (no GPU run yet)"
+  },
+  {
+   "old": "9bd0c7c",
+   "new": "3a13da9",
+   "old_full": "9bd0c7c226650112b55edaa208e8d6109390d7c0",
+   "new_full": "3a13da9f367b0516b3aa5546bedccc9ea5e379ea",
+   "subject": "two-time flow: UWM differentiation table verified against paper+appendices+code"
+  },
+  {
+   "old": "57f0463",
+   "new": "68e058e",
+   "old_full": "57f0463e2f38f3f79772cfcf3c5de5d06904c903",
+   "new_full": "68e058effcc553af2f34cf7eb38c857109c19895",
+   "subject": "two-time flow: Stage-1 gate result - interior optimum found, asymmetry retracted"
+  },
+  {
+   "old": "c8b5b99",
+   "new": "17434c9",
+   "old_full": "c8b5b99575d90911f47a939ee366cf54b9b9ebac",
+   "new_full": "17434c9df80edba9442d523b1b1995f48501f052",
+   "subject": "two-time flow: Stage-A audit notes - row count corrected, metric defined"
+  },
+  {
+   "old": "5852d5e",
+   "new": "45ce4eb",
+   "old_full": "5852d5e9e5b884cbbd2429fae748e8e58de169bc",
+   "new_full": "45ce4ebc01bb2cc3cf50a62be6d4d2749c0abacf",
+   "subject": "two-time flow: Stage A falsification - NO-GO, interior effect is a retrofit artifact"
+  },
+  {
+   "old": "0107522",
+   "new": "e79911c",
+   "old_full": "0107522c4d105398231461a4ccb7e4aa6675a259",
+   "new_full": "e79911cdf39a0c56d9986b668bf1b246245cb567",
+   "subject": "two-time branch CLOSED (NO-GO); canonical-checkpoint loss fine-tune designed"
+  },
+  {
+   "old": "a289486",
+   "new": "a51a94f",
+   "old_full": "a289486e0de65c2abfc4b312ec2330a821319ff3",
+   "new_full": "a51a94f5976616154bf7ed492207387d7e368426",
+   "subject": "loss fine-tune: pre-launch audit - EMA defect found, anchor missing, GO w/ mods"
+  },
+  {
+   "old": "e373ad1",
+   "new": "43936b4",
+   "old_full": "e373ad1bc65d1db2a07790e4bbeb6770dcccccd9",
+   "new_full": "43936b4a0a1c2102658856bc685a005a5221b585",
+   "subject": "loss fine-tune Stage 0: EMA fix, atomic lock, continuous contention monitor"
+  },
+  {
+   "old": "00edf51",
+   "new": "eaca9e9",
+   "old_full": "00edf5126f3ed3f9daa7250a7d43379398a0d10d",
+   "new_full": "eaca9e933ab711b67a3f63dc78cdf61c97d4ea66",
+   "subject": "loss fine-tune: Arm A PASSES damage gate; B/C/D launched"
+  },
+  {
+   "old": "5522c80",
+   "new": "a45994c",
+   "old_full": "5522c8065b704280f735bf2361a7a166eb49b471",
+   "new_full": "a45994c85d8a5fb22b1130b2818432b0147d3c24",
+   "subject": "loss fine-tune: LOSS-FT-INVALID - kwargs whitelist dropped both loss knobs"
+  },
+  {
+   "old": "93f4340",
+   "new": "a755b0d",
+   "old_full": "93f43402d119317e1af48f96ec832d5f9c40ef8e",
+   "new_full": "a755b0dc39e79fe732ba2c839ebbf5432da85d7b",
+   "subject": "loss fine-tune: fix SECOND objective defect (buffer clobber) + fail-loud guards"
+  },
+  {
+   "old": "a16d1fe",
+   "new": "093adc3",
+   "old_full": "a16d1fedab30ae2d8fff3b07a9c9df66faeda82d",
+   "new_full": "093adc386463519fc78455752b2fcac8ae0ff8f6",
+   "subject": "loss fine-tune: rerun analysis tooling + descriptive evaluator variability"
+  },
+  {
+   "old": "cd2c4b1",
+   "new": "ed9266b",
+   "old_full": "cd2c4b1b8537f60887e5caea7cfa6b6617fa4959",
+   "new_full": "ed9266bad1d07119991442c88f951d7a5b72cd9c",
+   "subject": "loss fine-tune: denominator audit (case A), in-run sentinels, stable-clean gate"
+  },
+  {
+   "old": "30a6fd3",
+   "new": "d5c3d14",
+   "old_full": "30a6fd3414bd179be2cc9fe2dceffdbc90bffaed",
+   "new_full": "d5c3d147ce2fcc990509621526256ae448d08fb3",
+   "subject": "loss fine-tune: document replay-action-error non-comparability (metric artifact)"
+  },
+  {
+   "old": "436815e",
+   "new": "82d5e00",
+   "old_full": "436815ed9c26c06e50320d456eb42a0a8d713323",
+   "new_full": "82d5e00f1ea0423695f72c32bdfa62d2faa65ffd",
+   "subject": "loss fine-tune: corrected B/C/D COMPLETE and VALID -> LOSS-FT-NULL"
+  },
+  {
+   "old": "1e4fd0a",
+   "new": "7287556",
+   "old_full": "1e4fd0abb352980d8c15f0fcf56389adfb79f92d",
+   "new_full": "7287556d5af61e309d49f367d63ea4899197b38b",
+   "subject": "claim corrections + paired multi-seed replication protocol (A vs B)"
+  },
+  {
+   "old": "e9639ef",
+   "new": "db7305c",
+   "old_full": "e9639ef0c05be0392d37fbcb382ae273b0c13f9f",
+   "new_full": "db7305cdca7ae93dd4c846046b5c9a62c1ffb848",
+   "subject": "replication: fix dataloader_seed plumbing (train.py parses args TWICE)"
+  },
+  {
+   "old": "715adf5",
+   "new": "eac3518",
+   "old_full": "715adf575b3ff242cacf45a7aa32bb5d8ac8738a",
+   "new_full": "eac35181650173aa58ac0dfce3a0ce68c5edcb09",
+   "subject": "replication: paired four-seed analysis tooling"
+  },
+  {
+   "old": "45c1ed1",
+   "new": "11761d3",
+   "old_full": "45c1ed12969decbcc61a56e4d14923d86c67c3ec",
+   "new_full": "11761d3a9fd8688aaafc7647819a75406d70fda3",
+   "subject": "replication: TERMINAL-MASK-REPLICATED across four paired fine-tuning seeds"
+  },
+  {
+   "old": "4106532",
+   "new": "0af3ec6",
+   "old_full": "410653231379a510246688623e918025c3af6d41",
+   "new_full": "0af3ec6e487bfe50c01e936f1e7b282d32f5594d",
+   "subject": "mechanism Stage A: denominator theory, optimizer audit, B' implementation"
+  },
+  {
+   "old": "90fc0cc",
+   "new": "79223fa",
+   "old_full": "90fc0cc454fba397fc2326ffb16d245106842f23",
+   "new_full": "79223faa5250cc68945740e20dce4c4cb7080357",
+   "subject": "mechanism Stage B: contention guards after first probe attempt INVALIDATED"
+  },
+  {
+   "old": "285e53b",
+   "new": "f875ee0",
+   "old_full": "285e53b998456734622675a1ea849d9612d2bdaa",
+   "new_full": "f875ee0e052fe15316912edb96177dead5a5f816",
+   "subject": "mechanism Stage B: contention guards after first probe attempt INVALIDATED"
+  },
+  {
+   "old": "d3b4089",
+   "new": "83d6816",
+   "old_full": "d3b408959fd65b6b1fd94ed481fb33d7cbddc306",
+   "new_full": "83d6816e5227943960eb3ca57e8a4012d3cac859",
+   "subject": "mechanism: Stage B divergence analysis + Stage C repeat-evaluation runner"
+  },
+  {
+   "old": "c793220",
+   "new": "eebdac4",
+   "old_full": "c7932203e63dab4b674f3f29c77aefcd83629519",
+   "new_full": "eebdac4ecf3098c69ab1ce4dc6b840efaf2d9856",
+   "subject": "mechanism: terminal target is a CONSTRUCTED GOAL-ROW DUMMY, not padding"
+  },
+  {
+   "old": "cc731d1",
+   "new": "2d3d989",
+   "old_full": "cc731d1e48973cbe29143aed4b77c18841091fb5",
+   "new_full": "2d3d9893bcf8efbabe7ae7deac60ba96618deb03",
+   "subject": "mechanism: gradient interference NOT supported; output drift tiny"
+  },
+  {
+   "old": "5f44a94",
+   "new": "fb2c788",
+   "old_full": "5f44a94e0a0b728f531f646c22113831126d3c9e",
+   "new_full": "fb2c788e132895865e8c3df7c2f76423186f8d4b",
+   "subject": "mechanism: figures (1,3,5,7 from available data; 2,4,6 pending GPU stages)"
+  },
+  {
+   "old": "59fc37b",
+   "new": "5e874a1",
+   "old_full": "59fc37bed0da362550b99399a849bab2fa2c208f",
+   "new_full": "5e874a146ced9a0ab7c87805d095202c32203211",
+   "subject": "mechanism: literature/code audit -- masking padded actions is STANDARD"
+  },
+  {
+   "old": "16b699b",
+   "new": "78f0890",
+   "old_full": "16b699bfd83578f2b273408bc1627e46d82e1069",
+   "new_full": "78f08908114294151be108da698c6730587999d3",
+   "subject": "mechanism: zero-GPU red-team checks"
+  },
+  {
+   "old": "9550a3e",
+   "new": "40eb2ec",
+   "old_full": "9550a3e1cd34cec28e8a74643555d6ca0029dbee",
+   "new_full": "40eb2ec2d61eef77cde99b8edf03a86f366f92a6",
+   "subject": "mechanism: SINGLE serialized GPU path -- global lease + one orchestrator"
+  },
+  {
+   "old": "6fe5563",
+   "new": "e4a8c68",
+   "old_full": "6fe55636eb474cb8f5a6059ec3217426a1a1dd21",
+   "new_full": "e4a8c6881e418e88d2f9b73d6bbf31c0ab0998a7",
+   "subject": "mechanism: physics-averaged robustness analysis (Stage 5)"
+  },
+  {
+   "old": "7554206",
+   "new": "022ebb7",
+   "old_full": "755420615ff8f4e6a47cad50cddc87ccc946f9b0",
+   "new_full": "022ebb76f608c820dd2ff0f9de50b642465b6504",
+   "subject": "mechanism: Stage-B probe R-ratios VOID; denominator answered by four-seed B'"
+  },
+  {
+   "old": "fc74a01",
+   "new": "c109152",
+   "old_full": "fc74a01b1f52def12b1009585f14102f25f9972f",
+   "new_full": "c109152470c288f0e9876715848557b769b1c3aa",
+   "subject": "mechanism: sanity gradient is OBJECTIVE-DEPENDENT -- earlier claim WITHDRAWN"
+  },
+  {
+   "old": "f773f75",
+   "new": "0ebf68a",
+   "old_full": "f773f75863316d06607c08f9aaec4fd87abd2fd3",
+   "new_full": "0ebf68aa3c24d31b00299f494f58af0198557a75",
+   "subject": "orchestrator: validity-aware Stage-C completion check + quarantine + retry"
+  },
+  {
+   "old": "91c86e0",
+   "new": "ce62cf1",
+   "old_full": "91c86e06dfac9c736d111f39f644d404f3b81682",
+   "new_full": "ce62cf18e241638df21edcecacd82b6a11ffe365",
+   "subject": "Stage E implemented (clean-first-step falsification) but BLOCKED BY COMPUTE CAP"
+  },
+  {
+   "old": "ab5061c",
+   "new": "4e935a4",
+   "old_full": "ab5061c825c96ac4fd7a8a4f7967df0834e641c0",
+   "new_full": "4e935a451a7c7e1494728b1bab8af8e168c4c4ea",
+   "subject": "clean-first-step program: 8 configs, dedicated orchestrator, separate ledger"
+  },
+  {
+   "old": "c8c366d",
+   "new": "99f57e7",
+   "old_full": "c8c366df5dcfa1e53cbfbb33bf44bdad4f1218e8",
+   "new_full": "99f57e72857308517e65da2c36cc54c93a7df22c",
+   "subject": "clean program: legacy-vs-clean analysis with predeclared classifications"
+  },
+  {
+   "old": "fcd1374",
+   "new": "9e9b8e5",
+   "old_full": "fcd13748155286beb0c7864ca54d119ccf5861e5",
+   "new_full": "9e9b8e509d35291eb70c7a69ab70b1354be38192",
+   "subject": "clean_first_step: verify BOTH model and EMA gradients; richer manifest"
+  },
+  {
+   "old": "d6a7ebd",
+   "new": "21dbe79",
+   "old_full": "d6a7ebdd2040805da2d19a874d36a3be70754d20",
+   "new_full": "21dbe79496b9132eb3b87a87d78aace4c203f2ef",
+   "subject": "finish_stage_c: fail-closed OLD-allocation budget guard, no borrowing"
+  },
+  {
+   "old": "948a91a",
+   "new": "86da616",
+   "old_full": "948a91afdfc03a0d8c7cdfd3c5b872a0b0e9cc52",
+   "new_full": "86da616763588c3fbda71f38176c755125c3784a",
+   "subject": "chain: start CLEAN program on ANY old-program terminal state (section 48)"
+  },
+  {
+   "old": "a60ef94",
+   "new": "89b0c18",
+   "old_full": "a60ef940458c02e5f3a4f0553f702b28934e0d14",
+   "new_full": "89b0c1825de643c38d198c861547cda32c0c492f",
+   "subject": "clean program: first-step contamination persistence analysis (section 27)"
+  },
+  {
+   "old": "4e4289f",
+   "new": "6756774",
+   "old_full": "4e4289f6317a7bb8674dba5c0ddf836c54193f93",
+   "new_full": "6756774de0feb1b463f46d06d72470be5dc3c951",
+   "subject": "terminal-mask: complete clean first-step replication and final causal analysis"
+  },
+  {
+   "old": "bd3451c",
+   "new": "27a07f2",
+   "old_full": "bd3451cd683d3c6cce7c12782897f1c08627fd0d",
+   "new_full": "27a07f283e4276b96f863b5ad0af691ac686f174",
+   "subject": "terminal-mask: record persistence analysis as NOT COMPLETED (secondary)"
+  },
+  {
+   "old": "c36fc88",
+   "new": "eb309a7",
+   "old_full": "c36fc88fdfcecda0ddbfa0b76f06cb9589c072c8",
+   "new_full": "eb309a702647700d20a510a000edff64933de868",
+   "subject": "terminal-mask: record final commit hash in RESULT.md"
+  },
+  {
+   "old": "431ba29",
+   "new": "c90b678",
+   "old_full": "431ba294416cb0977ba0e3d3b45a4ab873be88d8",
+   "new_full": "c90b67892c0da79bdb844d073002a3912815f738",
+   "subject": "evaluator: provenance registry, randomness audit, existing-data repeatability"
+  },
+  {
+   "old": "eb69625",
+   "new": "306d0d1",
+   "old_full": "eb696258a7add3d8e7efbb8f4be2fb38b9f92842",
+   "new_full": "306d0d1892a12bece55258d9c1d462dee24acf24",
+   "subject": "evaluator: anchor runner, statistical analysis, figures, loss reinterpretation"
+  },
+  {
+   "old": "d1a215f",
+   "new": "be5ca82",
+   "old_full": "d1a215f06cc3608659907a6aeb81e9e4b0529fc6",
+   "new_full": "be5ca82cd3b733260a33072b92ac3daff79c1696",
+   "subject": "evaluator-resolution: measure PandaPush repeatability, complete program"
+  },
+  {
+   "old": "37f566a",
+   "new": "88fb7a0",
+   "old_full": "37f566a8d9855d9d263c4290a3cee8bb403a3613",
+   "new_full": "88fb7a0d55ae3611a37314b22f8ff87bf85942a8",
+   "subject": "evaluator-resolution: record final commit hash in RESULT.md"
+  },
+  {
+   "old": "917f5cf",
+   "new": "51aac54",
+   "old_full": "917f5cfceb0292c4c6e51ce283964885839cdb2a",
+   "new_full": "51aac54fa514d947c15b2c0f05256cc60b4d7f18",
+   "subject": "evaluator-resolution: separate pooled from conservative variance estimates"
+  },
+  {
+   "old": "144a571",
+   "new": "e24b4cc",
+   "old_full": "144a571da07de97ad6bf746beffcdb98eccd8035",
+   "new_full": "e24b4cce1e72089811c2bbcf81e6487dac73a871",
+   "subject": "evaluator-resolution: record audit commit hash in RESULT.md"
+  },
+  {
+   "old": "2100328",
+   "new": "4911a76",
+   "old_full": "21003285c129a8cb781513513ccffc738913c18a",
+   "new_full": "4911a7675365f806afa361222d06ae072364bf66",
+   "subject": "evaluator-resolution: add presentation figure generator"
+  },
+  {
+   "old": "3e035a9",
+   "new": "30b3ac1",
+   "old_full": "3e035a9287ecee27877e893ed659076ce703be63",
+   "new_full": "30b3ac128e4b3251c50d5cca3abd1e2aaaf4b674",
+   "subject": "tal-followup: Stage A literature audit + Stage B/C architecture and provenance"
+  },
+  {
+   "old": "43e38e4",
+   "new": "9b3a43d",
+   "old_full": "43e38e4633b96b94bad094694529d380778caf08",
+   "new_full": "9b3a43d34f062f9cc02d7d83bf23cb40fc76ffa0",
+   "subject": "tal-followup: Stage D two-time implementation, sampler, and diagonal gate"
+  },
+  {
+   "old": "5efb95c",
+   "new": "da16732",
+   "old_full": "5efb95c655beefd6d18f4bf4e7027a084c76d495",
+   "new_full": "da16732d09d4f0c7668a6c23ced295ce9ad0d525",
+   "subject": "tal-followup: production-path config validation and registered pilot design"
+  },
+  {
+   "old": "aba64c2",
+   "new": "2b91430",
+   "old_full": "aba64c2fcc2a44a5b3a2b6b039c2d68f142d6956",
+   "new_full": "2b9143012cf1a2b88b71e159ef9f2bb5a8507ecc",
+   "subject": "tal-followup: install two-time modules into diffuser.models and register pilot configs"
+  },
+  {
+   "old": "dbfc9f3",
+   "new": "c902888",
+   "old_full": "dbfc9f3c717a260190855bce048e11e556a778b8",
+   "new_full": "c902888b9202d8900d0e39ac1607a8d29e1f5dac",
+   "subject": "tal-followup: field diagnostics, field analysis, and claim ledger"
+  },
+  {
+   "old": "3c7e734",
+   "new": "852067c",
+   "old_full": "3c7e734e3785987a147e9dc2d471a772d2e705bc",
+   "new_full": "852067c37e8ee6e23842dd78d684ca9f4cc9655a",
+   "subject": "tal-followup: direct-action query model and offline replay diagnostics"
+  },
+  {
+   "old": "b17c209",
+   "new": "1a1ba30",
+   "old_full": "b17c209ec747357a2c111f9a0a6834000ca591c8",
+   "new_full": "1a1ba3024d911e8da7d19ae861512d2d25ce7907",
+   "subject": "tal-followup: direct-action config and Stage C design with registered prediction"
+  },
+  {
+   "old": "b530285",
+   "new": "f009808",
+   "old_full": "b53028507634f434e3405ad31cda85aec4d34c01",
+   "new_full": "f009808dcd72747419ee2f2aaa5acc174dfcc5e9",
+   "subject": "tal-followup: path-aware inference sampler on the UWM wrapper"
+  },
+  {
+   "old": "5c917c8",
+   "new": "57c3c43",
+   "old_full": "5c917c8221ed9ad104a60a1a3ba2029ae32b7a20",
+   "new_full": "57c3c4393a6c74f9fd056ce5eb54b5b004da1a5c",
+   "subject": "tal-followup: closed-loop R=3 runner and evaluator path selection"
+  },
+  {
+   "old": "92a0f6f",
+   "new": "d413976",
+   "old_full": "92a0f6f6ed29e746ec45a269859d6b93cb1e0837",
+   "new_full": "d4139764f1e2f6462142bb8ca5f844944c3e36de",
+   "subject": "tal-followup: register diagnostic and live compute accounting"
+  },
+  {
+   "old": "7b92e89",
+   "new": "9d25f2c",
+   "old_full": "7b92e894d24a0216ee4f0853987dab6059f8a81f",
+   "new_full": "9d25f2c9449f264fd3f2641798f04fa7a7d9de5c",
+   "subject": "tal-followup: Stage-E diagnostics orchestrator, CPU-validated before GPU spend"
+  },
+  {
+   "old": "4f7f1db",
+   "new": "d7e1a3c",
+   "old_full": "4f7f1dbee012c1d72fc7f6d6f701de421f5261cd",
+   "new_full": "d7e1a3ccb379a2f9615af62cec6b4caa114d0f9f",
+   "subject": "tal-followup: path comparison analysis tooling"
+  },
+  {
+   "old": "3c85ffc",
+   "new": "4107174",
+   "old_full": "3c85ffcbbd50439fa514aba1b09070e114e1635f",
+   "new_full": "410717499d5ab367afd63b65c43ba77a6cca616c",
+   "subject": "tal-followup: Stage F multi-object task audit -- BLOCKED, structurally"
+  },
+  {
+   "old": "773581e",
+   "new": "6ac95ec",
+   "old_full": "773581e8da09defff05b576b5f7ccc231729cfb3",
+   "new_full": "6ac95ec927ff9842634962a9c719286f1a59bc24",
+   "subject": "tal-followup: compute ledger with measured training cost"
+  },
+  {
+   "old": "14a6488",
+   "new": "ae22591",
+   "old_full": "14a6488d485f63d5c46aae68723928ed80f2c87c",
+   "new_full": "ae225910baf7f0f7a3bb92c2ea65e02a27518ac8",
+   "subject": "tal-followup: Stage H action audit -- bottleneck NOT AUTHORIZED by its own criterion"
+  },
+  {
+   "old": "2d53354",
+   "new": "742605e",
+   "old_full": "2d5335433d145ea03aa2e4ab80ac2e09c17ff338",
+   "new_full": "742605e2c024b0edacb343ff66ae59528cec9697",
+   "subject": "tal-followup: register the adaptation criterion BEFORE reading field results"
+  },
+  {
+   "old": "96dd6e2",
+   "new": "5987e2e",
+   "old_full": "96dd6e2788130b67974fe98c626fee3629459a0e",
+   "new_full": "5987e2e498e17d3877a05d61153e773ab7c3b151",
+   "subject": "tal-followup: Stage C direct-action training runner"
+  },
+  {
+   "old": "c681a9d",
+   "new": "3dbe77d",
+   "old_full": "c681a9dd0097c85cba62fd0177c8cf1ced376a3f",
+   "new_full": "3dbe77dec05e79e35c49925eba1683fcadb52d75",
+   "subject": "tal-followup: record training trajectories with the comparability caveat"
+  },
+  {
+   "old": "1a0e729",
+   "new": "181d0a4",
+   "old_full": "1a0e729f61b7d6a1a00e3421bd2116fe09643e3a",
+   "new_full": "181d0a45f1e58138e4f027dad83436053589d211",
+   "subject": "tal-followup: RESULT skeleton with all established findings"
+  },
+  {
+   "old": "dba926f",
+   "new": "449caac",
+   "old_full": "dba926f03a0cf2c62c85bf9229e4ef3a3adf9eec",
+   "new_full": "449caac1150cc4c91b9938595af9e8a72da69b1b",
+   "subject": "tal-followup: figure scripts (training trajectories, inference paths, field heatmap)"
+  },
+  {
+   "old": "77d1129",
+   "new": "992821d",
+   "old_full": "77d112942e25677db79fac2b0b985286271af97e",
+   "new_full": "992821d7f9522a0384caf7c71f32cd99ab697d61",
+   "subject": "tal-followup: UWM pilot complete -- both arms trained, divergence sentinel passed"
+  },
+  {
+   "old": "b4ca9ab",
+   "new": "3ed8712",
+   "old_full": "b4ca9aba8658172f2a4fc904a0877aae3f512484",
+   "new_full": "3ed8712914d4b980d4fffbd84714c73a7926309e",
+   "subject": "tal-followup: TAL_UPDATE skeleton, first two slides written"
+  },
+  {
+   "old": "f99db21",
+   "new": "3366f71",
+   "old_full": "f99db21551d822e180539da5c50299b82084273f",
+   "new_full": "3366f71b62a467fc4da71b959901a3f855a39f88",
+   "subject": "tal-followup: Stage-E field results -- ADAPTED on both criteria; section-23 extension authorized and"
+  },
+  {
+   "old": "a5502be",
+   "new": "6611223",
+   "old_full": "a5502be851b4274c830b327fa52e8b56e3d10be3",
+   "new_full": "661122387d65a0118a1c41da986ad97acb53a4eb",
+   "subject": "tal-followup: Stage G register diagnostic -- NO ARTIFACT, register pilot not justified"
+  },
+  {
+   "old": "373d682",
+   "new": "c216b2d",
+   "old_full": "373d682c91bbe8b5f9c87a2c75cc6dad1c4a94c9",
+   "new_full": "c216b2d1630e38c29933a45e1a45e819bedcd72c",
+   "subject": "tal-followup: RESULT section 7 -- Stage E field and path results"
+  },
+  {
+   "old": "baa00d9",
+   "new": "5433f61",
+   "old_full": "baa00d9f9c8eea3614d10c38a82b89332c7ee467",
+   "new_full": "5433f613bb7cb0f72c9e98a661b0537ca7d8afd4",
+   "subject": "tal-followup: register the closed-loop plan before running it"
+  },
+  {
+   "old": "5b9466c",
+   "new": "f9eeb41",
+   "old_full": "5b9466cab3f94f0766998190534a5432e04e133b",
+   "new_full": "f9eeb416224448401966093733f023aaf37625ae",
+   "subject": "tal-followup: analyse the degenerate t_action=1.0 endpoint; verdict robust"
+  },
+  {
+   "old": "9472b32",
+   "new": "287c7f7",
+   "old_full": "9472b327bee4237e58bd0219dfc53733434da08e",
+   "new_full": "287c7f7fc47f6897dc067a6eceb31b01d08fb124",
+   "subject": "tal-followup: add adaptation figure; reposition overlapping annotation"
+  },
+  {
+   "old": "c7b707f",
+   "new": "912a3c2",
+   "old_full": "c7b707f7ccc79cdfa419269c97d53c81098585a3",
+   "new_full": "912a3c278fd74cf6c0986d50f97f2421c3af235e",
+   "subject": "tal-followup: red-team"
+  },
+  {
+   "old": "601fb54",
+   "new": "5c99a78",
+   "old_full": "601fb54199c20d3121df2e23875d96353436b950",
+   "new_full": "5c99a7816f885b2fc4e9720a554b8e16253d9989",
+   "subject": "tal-followup: record the extended-checkpoint step-field provenance note"
+  },
+  {
+   "old": "3231401",
+   "new": "8ff03e8",
+   "old_full": "3231401355d8c3a72a5be8a9696378b773d73288",
+   "new_full": "8ff03e84ad9e9e221f83f43d954c1d09be6c7839",
+   "subject": "tal-followup: record the session-death interruption and resume the control arm"
+  },
+  {
+   "old": "71f0932",
+   "new": "4fbd458",
+   "old_full": "71f0932b5dc354135e398e20c011813195126032",
+   "new_full": "4fbd4584876762b8f5ba3e6ffd7b57328219aed8",
+   "subject": "tal-followup: compute ledger with measured spend and wasted time"
+  },
+  {
+   "old": "7bc08d1",
+   "new": "93b05f1",
+   "old_full": "7bc08d127dd0c0c759c5ec538a6a7504509e896f",
+   "new_full": "93b05f163146bf5cd4a53ce3eb2c6dec5b2421f4",
+   "subject": "tal-followup: record the remaining plan and its priority order"
+  },
+  {
+   "old": "f976de2",
+   "new": "ae7aceb",
+   "old_full": "f976de2e65fedfd1ded011bb075d0c19386f2cb8",
+   "new_full": "ae7acebd150fca3ff8e40304aa3cf7842f19be0f",
+   "subject": "tal-followup: 5k-vs-10k comparison tooling and EXT mode for diagnostics"
+  },
+  {
+   "old": "aefd095",
+   "new": "8e09482",
+   "old_full": "aefd0950f3c2ad92ea3567f1729a85cd38399c8b",
+   "new_full": "8e09482a004eb905a7ba2fe41b0ff2a6e92d50dd",
+   "subject": "tal-followup: pre-register Stage C interpretation before training"
+  },
+  {
+   "old": "495c642",
+   "new": "0c2a9ee",
+   "old_full": "495c6421228370631f09ca4a08e7ffa074d6c119",
+   "new_full": "0c2a9eee550f2d1bde54c4b1d9f3f75320d803ea",
+   "subject": "tal-followup: GPU contention gate -- foreign job present, further GPU work blocked"
+  },
+  {
+   "old": "a7978bd",
+   "new": "56e8f70",
+   "old_full": "a7978bd35e15786ee6185c54a21f5a5e70b9f12b",
+   "new_full": "56e8f702f5d4ce6b87cc6be7277e0622b6ea9533",
+   "subject": "tal-followup: RESULT executive summary from the intact 5k matched pair"
+  },
+  {
+   "old": "92dbc1d",
+   "new": "ed6d587",
+   "old_full": "92dbc1d003ec8f077ae3f4ab4c4bf3ae52721b1c",
+   "new_full": "ed6d5872d5fe728dee6a4e533845a078a4125702",
+   "subject": "tal-followup: TAL_UPDATE slide 3 from the completed 5k pair"
+  },
+  {
+   "old": "0ab6690",
+   "new": "da3289b",
+   "old_full": "0ab6690d0361728ce6bd25f49e2b2f06251c54b2",
+   "new_full": "da3289bb37c52784323c031e1a052564f7de6f71",
+   "subject": "tal-followup: record resume-validity audit -- restart rather than resume"
+  },
+  {
+   "old": "c28d992",
+   "new": "c50b08f",
+   "old_full": "c28d99203aa0106de1f7197611b9cb8e772f5052",
+   "new_full": "c50b08fa4ec281f6bd8dfbe4c33ddf35e29f9b0a",
+   "subject": "gpu-guard: fix fail-OPEN contention detection exposed by a driver mismatch"
+  },
+  {
+   "old": "ee87390",
+   "new": "77ec54f",
+   "old_full": "ee87390e85a04b577949025e6d11bebf6df92af0",
+   "new_full": "77ec54f07d580dce926e8aa02edee2f7b5576698",
+   "subject": "tal-followup: arm chain_v3 to resume automatically once the driver is repaired"
+  },
+  {
+   "old": "dc312f1",
+   "new": "8f55593",
+   "old_full": "dc312f11e65aaf6e4eb85627e187ba7eb8141039",
+   "new_full": "8f55593c9b98c94e562d65c64378eb4d9d01bd89",
+   "subject": "tal-followup: monotone program-spend counter, ordered chain_v4, 5k pilot chunks"
+  },
+  {
+   "old": "86b4cf9",
+   "new": "7888f42",
+   "old_full": "86b4cf9ba45f7232f32a341e72ce1acc87583db9",
+   "new_full": "7888f4299e9b4217f47bb4543e9cdffb4606ec26",
+   "subject": "training: exact resume across contention stops, verified bit-identical on GPU"
+  },
+  {
+   "old": "d5330cc",
+   "new": "d2fb44b",
+   "old_full": "d5330cc4405da1ec92731434187976eb46e1ce78",
+   "new_full": "d2fb44ba625419cf62bf9ff3106f19a47d269096",
+   "subject": "action latents: gated VAEs, frozen-codec EC-Diffuser arm; chain v5 robustness"
+  },
+  {
+   "old": "9e38c1c",
+   "new": "dc9cbb9",
+   "old_full": "9e38c1c26e5505ee107393b9eb8d298ac1c448b0",
+   "new_full": "dc9cbb91258fb344f2e57a3d6c46697be2a1f325",
+   "subject": "evaluator: passive per-step stopping trace; fail-closed mid-set monitor"
+  },
+  {
+   "old": "8dc75c5",
+   "new": "fe83ffa",
+   "old_full": "8dc75c5040fe407d32d3db650decc09a07b3ea63",
+   "new_full": "fe83ffa171a3f31707dc49585409708d8a059ada",
+   "subject": "harder task: N-cube generalization eval, baseline-only selection, chain v6"
+  },
+  {
+   "old": "706628a",
+   "new": "88e2ef3",
+   "old_full": "706628a0645bdc6fc48b8b2cff017d30837eda09",
+   "new_full": "88e2ef3836de0e484123bb2efa32b332d13dac74",
+   "subject": "registers: attention-concentration diagnostic -- no pathology; not implemented"
+  },
+  {
+   "old": "6635367",
+   "new": "25247a5",
+   "old_full": "6635367db69befffed66b230a3a5590963b147f4",
+   "new_full": "25247a532e4616ce5c49f98237dbdbf7a345c7f8",
+   "subject": "paper 2602.07322: previous-action flow source, ready but not yet run"
+  },
+  {
+   "old": "17b49b6",
+   "new": "3807364",
+   "old_full": "17b49b6555628b0f049bf42ac2e313a2a594e22c",
+   "new_full": "3807364444f56c4f6783a859e2956e64432ab7cc",
+   "subject": "chain v5b: resume the primary 10k closed loop after a session end + reboot"
+  },
+  {
+   "old": "c0e967f",
+   "new": "e617a59",
+   "old_full": "c0e967f2deb17d5134d71de59cd6a01a64857956",
+   "new_full": "e617a595a6a1a7c20f3e39c65f34db2028351078",
+   "subject": "UWM sweet spot: state-lead path family, offline search, best path queued"
+  },
+  {
+   "old": "597550d",
+   "new": "d9a5818",
+   "old_full": "597550d7a7f3bdeeea6a5120e83b042d89762d8c",
+   "new_full": "d9a5818318adef840e61d021043518b7ec88ca2d",
+   "subject": "watchdog: approved cron relaunch (@reboot + every 15 min)"
+  },
+  {
+   "old": "fa63b38",
+   "new": "c8389d3",
+   "old_full": "fa63b38fc9f1bc43973e4efd49889358f76cb624",
+   "new_full": "c8389d398cbc62e3d43aeb187f5e4abe2d2bc138",
+   "subject": "results: UWM 10k vs control 10k R=3, alpha=0.25 path, direct action"
+  },
+  {
+   "old": "ea99165",
+   "new": "7402c60",
+   "old_full": "ea99165f057ce5b091fccdb7813913bb5e0d902a",
+   "new_full": "7402c608fb6b1c2fd64c2964be79f10778537cf5",
+   "subject": "looped EC-Diffuser (Looped-DiT adaptation), ready; prev-action CL result"
+  },
+  {
+   "old": "2bff269",
+   "new": "a878aa3",
+   "old_full": "2bff2694ae7329abbb320547cfa71603258c99fc",
+   "new_full": "a878aa3d02ba06afa3d1ae77258f24ac685295c7",
+   "subject": "evaluator: optional --num_envs / --nfe; program cap 10 -> 15 GPU-h (approved)"
+  },
+  {
+   "old": "5e6b54b",
+   "new": "790c2d3",
+   "old_full": "5e6b54bf2a1828b756644ae827413b94a5d3561f",
+   "new_full": "790c2d37beee2d1377ec027ee1c9dae5e7cc2fb0",
+   "subject": "chain_nfe under the watchdog: batch-96 validation -> verdict -> timing -> cap check -> NFE-100 R=3"
+  },
+  {
+   "old": "101d249",
+   "new": "d2a2ec8",
+   "old_full": "101d249451a859736f3ad7b879ce23486c6eca90",
+   "new_full": "d2a2ec86d04b3dff96d64d56201499e06657fad6",
+   "subject": "chain_nfe2: batch-96 NFE4 vs NFE100 gap, R1 then R2 (cap 17, approved)"
+  },
+  {
+   "old": "0c9fff1",
+   "new": "6e7523e",
+   "old_full": "0c9fff1a11f78f303ebb78fd3c555e93af78a325",
+   "new_full": "6e7523ec5d422784087bc3977af9fa729ab6840d",
+   "subject": "nfe gap: budget gate before R2 (measured per-set cost x 10 + 1 waste set vs 17 cap)"
+  },
+  {
+   "old": "e6314b5",
+   "new": "2009400",
+   "old_full": "e6314b5d1a8170f88f4db7e7b646c4d1daf3d242",
+   "new_full": "20094007ddcf279ef53f619d1026b45c78f06ff2",
+   "subject": "results: closed-loop diagnostics, stopping traces and runner logs to date"
+  },
+  {
+   "old": "c9235d5",
+   "new": "a2ed8e4",
+   "old_full": "c9235d5a6b9baccc4e819e1cd1fe7067856e1ed0",
+   "new_full": "a2ed8e48727634fd7be26d7a11b145e67ab25f63",
+   "subject": "gitignore: keep model checkpoints out of the repo"
+  },
+  {
+   "old": "3511940",
+   "new": "ae52301",
+   "old_full": "35119402900e5ff7d8a6d6063d28e9a0c10b7409",
+   "new_full": "ae523018164223946c9db84e1512e290ce109633",
+   "subject": "state-first offline screen, per-NFE profile, opt-in fused SDPA"
+  },
+  {
+   "old": "290aa54",
+   "new": "a49596a",
+   "old_full": "290aa54e2a2df0d776b2238761268f30f396a3f8",
+   "new_full": "a49596aa6a6f4e0feede1c3b6b7c3acad9154562",
+   "subject": "joint NFE100, direct-action NFE1, SDPA default, FP16 inference: closed-loop results"
+  },
+  {
+   "old": "382cf16",
+   "new": "bf3b89c",
+   "old_full": "382cf16d7111908a52b2de2ff50c21a48d6d032d",
+   "new_full": "bf3b89cdc15587bbdf78ea9a2e796a6ffcddf822",
+   "subject": "4-cube zero-shot NFE 1/4/100 (ctl10k, SDPA+FP16, batch 96)"
+  },
+  {
+   "old": "9d70f4f",
+   "new": "04e3040",
+   "old_full": "9d70f4f811eedd30afe8c85894a45e71e589334f",
+   "new_full": "04e304034ed4c1f88ad06c9c6ce6bba5a511c0b9",
+   "subject": "4-cube NFE100 realization 2 (final; program spend 16.71/17 GPU-h)"
+  },
+  {
+   "old": "ddd1773",
+   "new": "c4b32ad",
+   "old_full": "ddd17738d5428beea7f79bd0f084d302b725522d",
+   "new_full": "c4b32ad3749870586330d5266303afaeec1adb92",
+   "subject": "submission phase: batch-invariant evaluator, NFE saturation across 3 training seeds, solver/difficul"
+  },
+  {
+   "old": "7c5cc0f",
+   "new": "a03ed80",
+   "old_full": "7c5cc0f9885c60e8b6114f5a2d342586c751a38e",
+   "new_full": "a03ed8022d8fb925d5ea55eaeb6d750456482e77",
+   "subject": "1/2/5-cube scenario sets (same five seeds as 3-cube) and remaining runner log lines from the closed "
+  },
+  {
+   "old": "741cde7",
+   "new": "de1b95a",
+   "old_full": "741cde7385b33be719e3651d33a55aecf59fe888",
+   "new_full": "de1b95a42773843533b5e7623903e966d18fb871",
+   "subject": "looped EC-Diffuser program: official-XSA, tests, rendered-goal evaluator fix, inverse-dynamics contr"
+  },
+  {
+   "old": "f014878",
+   "new": "f4f5840",
+   "old_full": "f014878c076e6b4c5dc1ff26b0f9990dbfe22bdd",
+   "new_full": "f4f584062aa65d62f615ac5fafd4c6f55cf03e53",
+   "subject": "looped v2 stage 1: official+v3 baselines, L2/L4 pilots, loop diagnostics, closed-loop screen, state-"
+  },
+  {
+   "old": "f56a223",
+   "new": "ebd6a09",
+   "old_full": "f56a2237459b39159add30fd6cfacd861353a8dc",
+   "new_full": "ebd6a09d657cd0ad2e6ce89b81475b80cf68a4c8",
+   "subject": "attention program: RoPE (temporal / 2D axial / 2D mixed, per-view bands), QKNorm, CPU tests, attenti"
+  },
+  {
+   "old": "3ec966f",
+   "new": "6be0e98",
+   "old_full": "3ec966f32bda2b427ba762679525fe4206294345",
+   "new_full": "6be0e98b1697b49f6b537ece8046c3e3f2d356fa",
+   "subject": "attention program: noise-scale closed (s43/s44 tau0.5), temporal RoPE screen + offline flow check, l"
+  },
+  {
+   "old": "d378e45",
+   "new": "d4fba2e",
+   "old_full": "d378e450d61a9489701ce4af53eeeb430e84ba00",
+   "new_full": "d4fba2e50caef22b1872437fe5fc14eeaad2c7d2",
+   "subject": "attention program: 2D axial/mixed RoPE and QKNorm screens (s42), c4 R2 follow-up, seed-43 QKNorm rep"
+  },
+  {
+   "old": "eafc96c",
+   "new": "831f60a",
+   "old_full": "eafc96c47906f809fcac9d3bd5c7adbf3c1b002a",
+   "new_full": "831f60a359283bb162937b466bd43687e7d613b1",
+   "subject": "attention program closed: seed-43 QKNorm replication (not replicated), mixed-RoPE c4 R2, attention l"
+  },
+  {
+   "old": "1a4177d",
+   "new": "41fc5e1",
+   "old_full": "1a4177debbceba76909b29576b891a91256ff18e",
+   "new_full": "41fc5e1ec31f5b4753a4c456916b58882d1d9ba7",
+   "subject": "ledger: load the v2 spend counter by path (plain import picked up the submission program's counter)"
+  },
+  {
+   "old": "7057ad3",
+   "new": "e636c8b",
+   "old_full": "7057ad35b75d3d8047abd219616dcd5106fdb435",
+   "new_full": "e636c8bae602a97a93f5fca26079a0028cff1a07",
+   "subject": "failure-driven control: action-semantics trace, optional movement cap + substep probe + K-plan medoi"
+  },
+  {
+   "old": "1c8308e",
+   "new": "44f4a74",
+   "old_full": "1c8308ed087f215e51057ae5759c73afccbe56f5",
+   "new_full": "44f4a7471c62c10fe7f04170e8e176c8cf4afc56",
+   "subject": "failure-driven control: determinism traced to goal-construction physics, R2 probe replication, match"
+  },
+  {
+   "old": "cb2b648",
+   "new": "c4e38a2",
+   "old_full": "cb2b648fa590611160565d1bdb7637b1331a4e6e",
+   "new_full": "c4e38a2b8d7348c0bcba655133d99d394c32f33a",
+   "subject": "corrective training: scripted ground-truth teacher (v1, v2) + kinematic CPU tests, on-policy trigger"
+  },
+  {
+   "old": "a525dbb",
+   "new": "d2a5361",
+   "old_full": "a525dbbd1a824fa147f83bbc120fd7db9b10d8a9",
+   "new_full": "d2a5361e4978118ca28a6a110b2e43aef67c4338",
+   "subject": "shortened corrective teacher (new hypothesis): v1-based disengage/reach/3-push intervention, short c"
+  },
+  {
+   "old": "35b4a90",
+   "new": "c527c9e",
+   "old_full": "35b4a904ef33832d31f85f884093c33a45c4a512",
+   "new_full": "c527c9e0fe11ebef9232b3cd2fbc7bf0ae0d3503",
+   "subject": "offline-gate reference baselines (canonical s42 400k, ctl10k) on held-out policy wrong-side states; "
+  },
+  {
+   "old": "85e10f5",
+   "new": "b83be37",
+   "old_full": "85e10f5522d48c82016e95479aa59c4ccd484c9e",
+   "new_full": "b83be37499f8a9228e63d5f5afde570ebb51ee4b",
+   "subject": "phase 3 (30 GPU-h, cap 46.44): teacher v3 geometric shortest-path pure-pursuit corrective planner (3"
+  },
+  {
+   "old": "a48dd58",
+   "new": "3e1c80c",
+   "old_full": "a48dd5864268973f8da0a503d7d0b5abc18dcc14",
+   "new_full": "3e1c80c4dbd1b794fad7127140dd0ef25ee4e87e",
+   "subject": "phase 3: frozen teacher-v3 validation PASS (W0/W1), training collection T00-T31 (972 triggers, 600 k"
+  },
+  {
+   "old": "0902e7e",
+   "new": "7a4d881",
+   "old_full": "0902e7e52bbddcc49fdcd3a8f72f03601cdbd6f7",
+   "new_full": "7a4d881cf9cb251311b5ed7aed702c1dac74259b",
+   "subject": "phase 3 cont.: offline student gate PASS (corr3 10k near-edge P(into) 0.475->0.342, GPU-matched), in"
+  },
+  {
+   "old": "cd158b9",
+   "new": "af1b2b7",
+   "old_full": "cd158b997353de9c5e348e56232c060dff390cb6",
+   "new_full": "af1b2b7591ad10226e4859fb46264db07f546530",
+   "subject": "corr3 closed loop (c3 +1.1pp n.s.; off-table -3.8pp [-5.4,-2.1], c4 -11.5pp [-14.6,-8.3]), rescued/n"
+  },
+  {
+   "old": "b68e7ca",
+   "new": "1f16d5b",
+   "old_full": "b68e7ca73fa0fd068858c50ef3d0554e9f87af9b",
+   "new_full": "1f16d5bbf2d21679b74b73da1657072f2d706044",
+   "subject": "D0-D7 contact diagnostic (corr3 vs ctl10k, 768 paired): logger timing validated, stuck-cube artifact"
+  },
+  {
+   "old": "02cc3d9",
+   "new": "3ca7749",
+   "old_full": "02cc3d9a3f4b1de84bc47e3b9385de63ed5fb64e",
+   "new_full": "3ca7749b405cd9c4c5f86171c2140994f355909c",
+   "subject": "corr4 pre-registration (gates_corr4.json): on-policy round-2 corrections of corr3, physically verifi"
+  },
+  {
+   "old": "c85b1d7",
+   "new": "81e1876",
+   "old_full": "c85b1d71f7750022d3ee7534b1c7753b81fbf9b7",
+   "new_full": "81e18766ab83a60c2149137ad30528b3d203c6c1",
+   "subject": "corr4 amendment 1 (pre-outcome): exact 5112x2 window matching (trimmed start positions), full 5-step"
+  },
+  {
+   "old": "72c578c",
+   "new": "9e2bfe2",
+   "old_full": "72c578c728668ac952ce0a074129e981adc445bf",
+   "new_full": "9e2bfe2bc504cb09a83e241b26e7e3e2c94d92e1",
+   "subject": "gen1 round 1: one agent revision from V0-V3 development feedback (prompt + fed feedback + human-work"
+  },
+  {
+   "old": "927b2ee",
+   "new": "4bc49e0",
+   "old_full": "927b2ee30a19d836ff28b3108f8c20425346675c",
+   "new_full": "4bc49e05f7d5af50f152469842818c5d32b0da37",
+   "subject": "corr3 per-seed heterogeneity (Cochran Q, leave-one-out); confirmation scorer: reported-only verified"
+  },
+  {
+   "old": "e55cff3",
+   "new": "456c7c8",
+   "old_full": "e55cff3ec60125c12165ba1635a7d7b30eb1d331",
+   "new_full": "456c7c85792bd24b30d2f1f745fb00011671a9fb",
+   "subject": "W4-W7 confirmation (run once): gen r1 PASS (P1 0.659 [0.587,0.724], reach12 0.81, inf+blk 0.087, esc"
+  },
+  {
+   "old": "ecc7e33",
+   "new": "3c47bc6",
+   "old_full": "ecc7e334f3b25239ecbdacc058473744be4b1081",
+   "new_full": "3c47bc65092fd3f162dbb06d0560910a7dab7717",
+   "subject": "preflight.py (full ckpt paths, files, controller static check, config paths, upstream markers) for n"
+  },
+  {
+   "old": "44417ef",
+   "new": "d112c14",
+   "old_full": "44417ef49003007e129b83e2e15776852c3bfa38",
+   "new_full": "d112c147c0257f9ed4fbcebab73a80bdb5b3f878",
+   "subject": "PushT goal-yaw audit (data + code reading, no sim run): 4/16 goal shifts coincide with the T overlap"
+  },
+  {
+   "old": "70fc4ef",
+   "new": "a44bfbd",
+   "old_full": "70fc4ef6bbe4a5c2bddcddc783c3046cd1e3eba5",
+   "new_full": "a44bfbd8423a24c91f50cd9c25f81d8f25e39afe",
+   "subject": "corr4 buffer: pre-registered extra collection C16-C31 used (shortfall 247 after C00-C15); exact 5112"
+  },
+  {
+   "old": "de4c968",
+   "new": "6b28f3c",
+   "old_full": "de4c9686a72584487f06799c783c5b88c1e4ff24",
+   "new_full": "6b28f3cf76771850b92282503514266d21b450ba",
+   "subject": "corr4 post-build record: exact counts, confound (quality + new states + unique-segment diversity 715"
+  },
+  {
+   "old": "3d6b111",
+   "new": "59147f3",
+   "old_full": "3d6b111e8bd1fa3843e1cdf5798133b033999584",
+   "new_full": "59147f3327496bc489bf4ca6fc061d81ccedd627",
+   "subject": "corr4 s42 FAILS pre-registered offline gate (near-edge P(into) 0.365 vs corr3 0.342, margin +0.023 >"
+  },
+  {
+   "old": "e9dcdbf",
+   "new": "4b26481",
+   "old_full": "e9dcdbf88e30ecdd6f69e85212e6616c4b3733fa",
+   "new_full": "4b26481aefc227f3cc3541de2a715806046c6531",
+   "subject": "PushT goal sweep sim check (leased, ~6 s, 16 envs x 3 seeds): arm move-back steps in get_random_goal"
+  },
+  {
+   "old": "b76b30c",
+   "new": "06ad949",
+   "old_full": "b76b30c12537abbaa7d3c627058b366a01ceb63e",
+   "new_full": "06ad949da49437c51746adef4ba925d68b9d4b42",
+   "subject": "Pre-register hover-targeted corrective experiment (gates_hov.json) before any H-set rollout; corr4 f"
+  },
+  {
+   "old": "942e46b",
+   "new": "5695e17",
+   "old_full": "942e46b577775a14a87f036ed412d969e3c43334",
+   "new_full": "5695e17c63fa42aed345010395410808385a771f",
+   "subject": "corr4 offline-failure diagnosis (post hoc, registered decision unchanged)"
+  },
+  {
+   "old": "0625923",
+   "new": "18cfff3",
+   "old_full": "06259235d026ab052d631f97951754e22a1b9c61",
+   "new_full": "18cfff39a01be51ca8418764f0540e88bcf005b0",
+   "subject": "PushT opt-in goalArmPark goal-construction fix: pre-registered validation FAILS (recorded, threshold"
+  },
+  {
+   "old": "7ef5b90",
+   "new": "5008237",
+   "old_full": "7ef5b90a4341d2a60a15db5db55c70dc706b21ea",
+   "new_full": "5008237f5f763e52dfb2b4edc6f094cc9f5caab9",
+   "subject": "hov stage F (pre-registered gates_hov.json, fresh H00-H03): STOP -- no collection, no student"
+  },
+  {
+   "old": "9f6d7a8",
+   "new": "e07aee0",
+   "old_full": "9f6d7a803cdf6861df5f68a8462c3dc9e7096329",
+   "new_full": "e07aee068eb5ddd7be8340d49c6da1cb83e6573b",
+   "subject": "Pre-register bounded hover controller-generation round (gates_hover_gen.json) + hover teacher diagno"
+  },
+  {
+   "old": "2fd2361",
+   "new": "60c9715",
+   "old_full": "2fd236144d768b8e4c7e7ddd74daa934101082ce",
+   "new_full": "60c97157e9338a356832ac276ddd2f3bed13d16c",
+   "subject": "Close scripted hover-correction route: dominant hover states are a kinematic dead zone (generator ro"
+  },
+  {
+   "old": "d9260bc",
+   "new": "b8209a8",
+   "old_full": "d9260bcd9884db8a084b97781f5cec14529a005e",
+   "new_full": "b8209a8136cb717c67318bd05b9b6b1f92a9bb41",
+   "subject": "PushT round 2 (gates_goalfix2.json): goal construction RESOLVED with opt-in goalArmPark='raised'; 1T"
+  },
+  {
+   "old": "e7500cd",
+   "new": "4649617",
+   "old_full": "e7500cd0ad6be34138cff674cbeb72f854566082",
+   "new_full": "46496177b03b8045667e91a6a29823c09bbcb8da",
+   "subject": "Pre-register reachability-aware prevention experiment (gates_prev.json) + feasibility diagnostic, be"
+  },
+  {
+   "old": "89b1c93",
+   "new": "0a4e155",
+   "old_full": "89b1c93e2b98e98d230923dd5970dff039e1e5a5",
+   "new_full": "0a4e155bc3fd1650d54ae61901bc1e9e4de72e07",
+   "subject": "prv stage F (gates_prev.json, fresh P00-P07): STOP -- teacher v3m fails PG2/PG3/PG5; no collection, "
+  },
+  {
+   "old": "063895a",
+   "new": "556a4f0",
+   "old_full": "063895a5567885abf9a403c35a707e82ba3b427b",
+   "new_full": "556a4f05c447442fba1a3113bdd3c3c34cf4f90b",
+   "subject": "PushT expert revision r1 (gates_expert_r1.json, fresh seed 9800): FAILS gate -> stopped, no dataset,"
+  },
+  {
+   "old": "15c3bf6",
+   "new": "baa914e",
+   "old_full": "15c3bf6c3fc20841fecbf6ca859536e62897dea1",
+   "new_full": "baa914e7fe7a1cd36a8e4e1753f5ffc3fa381c98",
+   "subject": "Pre-register corrected prevention validation (gates_prev2.json: one shared 4.5 cm contact model, dev"
+  },
+  {
+   "old": "823a0b3",
+   "new": "9e849a1",
+   "old_full": "823a0b36c4ccaf58521eeb061cb56a0806910989",
+   "new_full": "9e849a10d22121a4a31cf5761b21a3238dccf202",
+   "subject": "CPU action-feasibility analysis (gates_actfeas.json): non-execution predictable from o_t (+command) "
+  },
+  {
+   "old": "eea39c9",
+   "new": "067509c",
+   "old_full": "eea39c963411ffb81261b2216c826b024c9e2fae",
+   "new_full": "067509c53d1c5bd44203629264e19e3a0da73257",
+   "subject": "prv2 dev rollout (gates_prev2.json): DV1 fails (declined 0.44 > 0.25, declines arise 1-10 steps afte"
+  },
+  {
+   "old": "84e30e0",
+   "new": "3d6eded",
+   "old_full": "84e30e092a7fa83505af6dc09a17e459799ee9db",
+   "new_full": "3d6ededa51ac44ee7d4f7859c72f5a916a9ecb1a",
+   "subject": "PushT expert r2 (gates_expert_r2.json): validation 110/128 = 0.859 PASS; fp150_r2_2000 dataset (seed"
+  },
+  {
+   "old": "880a0e9",
+   "new": "03e390e",
+   "old_full": "880a0e902d08e6dd1b520b0d7c01c86b8590f185",
+   "new_full": "03e390eefe65adfb7a89f912246bdd33afdca93a",
+   "subject": "Register full-pose PushT baseline (gates_fp150_baseline.json): 500k-step from-scratch flow EC-Diffus"
+  },
+  {
+   "old": "09f5876",
+   "new": "270d6c1",
+   "old_full": "09f587622c51cd554c1a83d3369ee2ca71fb4c71",
+   "new_full": "270d6c17a2f3a33b289b3edd936ea5a77884f7d4",
+   "subject": "fp150 baseline: eval chain (headline state_final 9990 n256, curve 9980 n128) + policy analysis (regi"
+  },
+  {
+   "old": "1be2a8a",
+   "new": "a0c8fb0",
+   "old_full": "1be2a8ac4496c4829e380c3561411d22386f7401",
+   "new_full": "a0c8fb0083ad21673a750eb53a3994d4fe1fa21c",
+   "subject": "fp150 dataset record: demonstrations by difficulty"
+  },
+  {
+   "old": "e102579",
+   "new": "448361e",
+   "old_full": "e1025796c05175256cb23627e1e4415901f76cb0",
+   "new_full": "448361e0541fbf5520e79cd10f1a187e3319d0ec",
+   "subject": "fp150 baseline: training killed at ~351k by session end; exact resume from state_300000 (verified), "
+  },
+  {
+   "old": "a386186",
+   "new": "6f47abc",
+   "old_full": "a3861868aa4e046ab7d2c703efaa1d6b022f0172",
+   "new_full": "6f47abc91d7de8881c28e01035e9b116b627172e",
+   "subject": "fp150 baseline result (gates_fp150_baseline.json): standalone EC-Diffuser full-pose success 69/256 ="
+  },
+  {
+   "old": "6707cb2",
+   "new": "553b4a1",
+   "old_full": "6707cb2685f46f8d9193c41b9d13d2f783921f16",
+   "new_full": "553b4a186d6bc08f2fd8fa73e419d172153a7394",
+   "subject": "Freeze fp150 baseline: sha256 manifest of checkpoints, run configs, dataset, eval outputs"
+  },
+  {
+   "old": "378b6f1",
+   "new": "9063a9a",
+   "old_full": "378b6f194b12a8b7ca0a1c6d0ea8c95bb8bdd8c6",
+   "new_full": "9063a9ac9316d817fc3e0ef6ab47e08ad787f160",
+   "subject": "fp150 diagnostics (CPU): orientation probes (HGB + particle transformer), goal-yaw sensitivity of th"
+  },
+  {
+   "old": "015a158",
+   "new": "573676d",
+   "old_full": "015a1583e38081a42c28e0b8f8afb20474c4007b",
+   "new_full": "573676da952b553bbb27a81dc22d8f2014111bbf",
+   "subject": "Pre-register fp150_rot (gates_fp150_rot.json): rotation-window oversampling vs matched continued-tra"
+  },
+  {
+   "old": "9b71470",
+   "new": "7c2a657",
+   "old_full": "9b71470771880faed46fc61ea7a66fb576469db6",
+   "new_full": "7c2a657f68cc8b2722cf1777eeb96fecc9a4a8ee",
+   "subject": "fp150_rot comparison script (written before closed-loop results; unpaired Newcombe CI)"
+  },
+  {
+   "old": "87648d3",
+   "new": "1b3d998",
+   "old_full": "87648d32e6d8f7804db194a8dac55b2c6a0601ed",
+   "new_full": "1b3d9980c6e9d5c1a771cd25fd7ed631bc0aa4e9",
+   "subject": "fp150_rot: STOP at offline gate (O1 0.788 pass, O2 1.012 pass, O3 1.192 FAIL > 1.10); no closed-loop"
+  },
+  {
+   "old": "c4a320d",
+   "new": "e08dd6e",
+   "old_full": "c4a320d359f9dd352b593dcf969197c5e6007bfb",
+   "new_full": "e08dd6e5c5187717e7e7ff35be99aa12860678fe",
+   "subject": "Record EXPLORATORY closed-loop plan for fp150_rot arms (seed 9975, n 384, decision rule R1/R2) + ana"
+  },
+  {
+   "old": "c79cce0",
+   "new": "4ce6b3c",
+   "old_full": "c79cce06aeab03df61ee3f60f0006887dc58b278",
+   "new_full": "4ce6b3ca75b620e9a7f5e0a358c2d0d6e997e7dd",
+   "subject": "fp150_rot EXPLORATORY closed loop (seed 9975): success 0.352 vs 0.326 NS; rotation-direction R1 and "
+  },
+  {
+   "old": "663452c",
+   "new": "0c15b1c",
+   "old_full": "663452c879b06c3b784506654b9319cbab4d9e4d",
+   "new_full": "0c15b1c5afe0cc894a4900d784daed9f60a81535",
+   "subject": "Goal-conditioning diagnostics (CPU): attention to goal row, linear+MLP probes of the action token (r"
+  },
+  {
+   "old": "cbb6244",
+   "new": "fb1d085",
+   "old_full": "cbb624419c30b146d3f378615a3276de6dd3b5c0",
+   "new_full": "fb1d08531dbb3877cf624f0dc60266045888275f",
+   "subject": "Pre-register fp150_relpose (gates_fp150_relpose.json): training-only relative-pose aux head (0.1 vs "
+  },
+  {
+   "old": "0334c77",
+   "new": "957dfc9",
+   "old_full": "0334c773e0fe12d938180dd6e95cec6ae496435f",
+   "new_full": "957dfc90172ffc3fe6d0ddf737c4a510f857b3a3",
+   "subject": "fp150_relpose: STOP at offline gates (G0 0.951 pass; G1a +0.032, G1b +0.045, G2 1.177, G3 1.191 fail"
+  },
+  {
+   "old": "11dcf1d",
+   "new": "6abe3a0",
+   "old_full": "11dcf1d0c8e770ccf8c57f37aad731f45aae55d8",
+   "new_full": "6abe3a03c2dddaa523db4e93d7e7e522f3e6e783",
+   "subject": "Consolidation: PI research report, experiment inventory (all branches incl. negatives, status tags),"
+  },
+  {
+   "old": "f514d8b",
+   "new": "346bbc0",
+   "old_full": "f514d8b18be04cbeb22eadcd9b1e2adfbf5b2050",
+   "new_full": "346bbc01fb3020ce314f26ef4eb9788d0afd225c",
+   "subject": "Metadata corrections (no outcome changes): ledger_v2 reconciled to spend logs, dataset expert checks"
+  },
+  {
+   "old": "ce699d4",
+   "new": "fbe6597",
+   "old_full": "ce699d4ee235089ad8176e40cb8b077ed0464942",
+   "new_full": "fbe6597ca71d8c68152cee2e16868b345f37c8eb",
+   "subject": "Record P1 CPU feasibility protocol + decision rule before analysis"
+  },
+  {
+   "old": "7f378fc",
+   "new": "a9922cc",
+   "old_full": "7f378fc8253029f632da31ef6754ddc497648dc2",
+   "new_full": "a9922ccaae68ed9e68bf6e5d74691f2253e2574c",
+   "subject": "P1 CPU feasibility (0 GPU-h): candidate coverage/diversity/oracle/deployable-selector on PushT + Pan"
+  },
+  {
+   "old": "20bd2ce",
+   "new": "7eeda4d",
+   "old_full": "20bd2ce8657b6d71489a14a78ccef4bbdbf8b80f",
+   "new_full": "7eeda4de74cba93c5218110ba737361ceb87eec9",
+   "subject": "prv2 dev rollout per-set JSON summaries (pdm2 PD00-PD03; already summarised in results/prevention2_d"
+  }
+ ]
+}
