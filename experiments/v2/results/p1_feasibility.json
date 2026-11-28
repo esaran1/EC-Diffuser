@@ -1,0 +1,343 @@
+{
+ "note": "P1 feasibility, stage B (CPU, sklearn; plan_p1_feasibility.json). Outcome models on EXECUTED transitions, validation on held-out",
+ "plan": "experiments/v2/consolidation/plan_p1_feasibility.json",
+ "pusht": {
+  "validation_heldout_executed_9990": {
+   "priv_all": {
+    "spearman_all": 0.3891318133964521,
+    "spearman_near": 0.5605019487019186,
+    "auroc_productive_all": 0.9516746874405175,
+    "auroc_productive_near": 0.953271720654593,
+    "base_rate_productive_near": 0.1538623447695222
+   },
+   "dlp_all": {
+    "spearman_all": 0.3182307766614998,
+    "spearman_near": 0.4669216037961178,
+    "auroc_productive_all": 0.920644532002419,
+    "auroc_productive_near": 0.9251936495702064,
+    "base_rate_productive_near": 0.1538623447695222
+   }
+  },
+  "ee_probe_heldout_median_cm": 0.5188318287713345,
+  "candidates": {
+   "all": {
+    "n_states": 600,
+    "n_near_contact_need": 489,
+    "K8": {
+     "torque_correct_coverage_near": 0.7914110429447853,
+     "torque_correct_mean_frac_near": 0.3698875255623722,
+     "both_torque_signs_near": 0.7811860940695297,
+     "useful_coverage_priv": 0.19166666666666668,
+     "useful_mean_frac_priv": 0.08604166666666667,
+     "mean_pairwise_dist_units": 0.16524124145507812,
+     "mean_cmd_norm_units": 0.21844054758548737,
+     "direction_sectors_of_8": 3.1283333333333334,
+     "oracle_pred_g_crossfit": 0.15455262216616614,
+     "random_pred_g_crossfit": 0.0415988234914535,
+     "headroom": 0.11295379867471264,
+     "oracle_useful_frac": 0.18,
+     "dlp_pick_pred_g": 0.13241391262660193,
+     "dlp_recovery_of_headroom": 0.8040020805026676
+    },
+    "K16": {
+     "torque_correct_coverage_near": 0.8650306748466258,
+     "torque_correct_mean_frac_near": 0.3774284253578732,
+     "both_torque_signs_near": 0.8609406952965235,
+     "useful_coverage_priv": 0.22333333333333333,
+     "useful_mean_frac_priv": 0.08552083333333334,
+     "mean_pairwise_dist_units": 0.16362778842449188,
+     "mean_cmd_norm_units": 0.21821564435958862,
+     "direction_sectors_of_8": 3.9983333333333335,
+     "oracle_pred_g_crossfit": 0.18348846394073262,
+     "random_pred_g_crossfit": 0.0420063538584039,
+     "headroom": 0.1414821100823287,
+     "oracle_useful_frac": 0.21833333333333332,
+     "dlp_pick_pred_g": 0.1568059934332553,
+     "dlp_recovery_of_headroom": 0.811407459982391
+    },
+    "executed_action_actual_g_mean": 0.02042016790155695,
+    "executed_action_pred_g_mean": 0.03866134791161509,
+    "executed_torque_correct_near": 0.3149284253578732
+   },
+   "S1_pos_close_yaw_wrong": {
+    "n_states": 200,
+    "n_near_contact_need": 103,
+    "K8": {
+     "torque_correct_coverage_near": 0.8932038834951457,
+     "torque_correct_mean_frac_near": 0.46359223300970875,
+     "both_torque_signs_near": 0.7961165048543689,
+     "useful_coverage_priv": 0.15,
+     "useful_mean_frac_priv": 0.045,
+     "mean_pairwise_dist_units": 0.19814299046993256,
+     "mean_cmd_norm_units": 0.26624324917793274,
+     "direction_sectors_of_8": 3.215,
+     "oracle_pred_g_crossfit": 0.08599852063492915,
+     "random_pred_g_crossfit": -0.0005481948793887859,
+     "headroom": 0.08654671551431793,
+     "oracle_useful_frac": 0.125,
+     "dlp_pick_pred_g": 0.06269509652590673,
+     "dlp_recovery_of_headroom": 0.7307416697382676
+    },
+    "K16": {
+     "torque_correct_coverage_near": 0.9514563106796117,
+     "torque_correct_mean_frac_near": 0.46601941747572817,
+     "both_torque_signs_near": 0.8932038834951457,
+     "useful_coverage_priv": 0.18,
+     "useful_mean_frac_priv": 0.044375,
+     "mean_pairwise_dist_units": 0.195445716381073,
+     "mean_cmd_norm_units": 0.2662367522716522,
+     "direction_sectors_of_8": 4.085,
+     "oracle_pred_g_crossfit": 0.10783091232527625,
+     "random_pred_g_crossfit": -7.080599437486957e-05,
+     "headroom": 0.1079017183196511,
+     "oracle_useful_frac": 0.17,
+     "dlp_pick_pred_g": 0.08620094472062956,
+     "dlp_recovery_of_headroom": 0.7995401005517869
+    },
+    "executed_action_actual_g_mean": -0.0208329982149275,
+    "executed_action_pred_g_mean": 0.004410392336685491,
+    "executed_torque_correct_near": 0.5436893203883495
+   },
+   "S2_stalled_contact": {
+    "n_states": 200,
+    "n_near_contact_need": 186,
+    "K8": {
+     "torque_correct_coverage_near": 0.8333333333333334,
+     "torque_correct_mean_frac_near": 0.4213709677419355,
+     "both_torque_signs_near": 0.7795698924731183,
+     "useful_coverage_priv": 0.145,
+     "useful_mean_frac_priv": 0.05,
+     "mean_pairwise_dist_units": 0.1553005576133728,
+     "mean_cmd_norm_units": 0.18295690417289734,
+     "direction_sectors_of_8": 3.205,
+     "oracle_pred_g_crossfit": 0.12675425156900036,
+     "random_pred_g_crossfit": 0.01752135526722684,
+     "headroom": 0.1092328963017735,
+     "oracle_useful_frac": 0.145,
+     "dlp_pick_pred_g": 0.10967238086387639,
+     "dlp_recovery_of_headroom": 0.8436197218653567
+    },
+    "K16": {
+     "torque_correct_coverage_near": 0.8870967741935484,
+     "torque_correct_mean_frac_near": 0.43481182795698925,
+     "both_torque_signs_near": 0.8548387096774194,
+     "useful_coverage_priv": 0.16,
+     "useful_mean_frac_priv": 0.046875,
+     "mean_pairwise_dist_units": 0.15349306166172028,
+     "mean_cmd_norm_units": 0.1823951005935669,
+     "direction_sectors_of_8": 4.12,
+     "oracle_pred_g_crossfit": 0.15282458245131372,
+     "random_pred_g_crossfit": 0.018181165498299116,
+     "headroom": 0.1346434169530146,
+     "oracle_useful_frac": 0.18,
+     "dlp_pick_pred_g": 0.13102543574617262,
+     "dlp_recovery_of_headroom": 0.8380971962948018
+    },
+    "executed_action_actual_g_mean": 0.00048606968992014244,
+    "executed_action_pred_g_mean": 0.0318274292802396,
+    "executed_torque_correct_near": 0.5268817204301075
+   },
+   "S3_wrong_torque_contact": {
+    "n_states": 200,
+    "n_near_contact_need": 200,
+    "K8": {
+     "torque_correct_coverage_near": 0.7,
+     "torque_correct_mean_frac_near": 0.27375,
+     "both_torque_signs_near": 0.775,
+     "useful_coverage_priv": 0.28,
+     "useful_mean_frac_priv": 0.163125,
+     "mean_pairwise_dist_units": 0.14228016138076782,
+     "mean_cmd_norm_units": 0.20612148940563202,
+     "direction_sectors_of_8": 2.965,
+     "oracle_pred_g_crossfit": 0.2509050942945689,
+     "random_pred_g_crossfit": 0.10782331008652246,
+     "headroom": 0.14308178420804643,
+     "oracle_useful_frac": 0.27,
+     "dlp_pick_pred_g": 0.2248742604900227,
+     "dlp_recovery_of_headroom": 0.8180702459881518
+    },
+    "K16": {
+     "torque_correct_coverage_near": 0.8,
+     "torque_correct_mean_frac_near": 0.2784375,
+     "both_torque_signs_near": 0.85,
+     "useful_coverage_priv": 0.33,
+     "useful_mean_frac_priv": 0.1653125,
+     "mean_pairwise_dist_units": 0.14194460213184357,
+     "mean_cmd_norm_units": 0.20601509511470795,
+     "direction_sectors_of_8": 3.79,
+     "oracle_pred_g_crossfit": 0.2898098970456079,
+     "random_pred_g_crossfit": 0.10790870207128746,
+     "headroom": 0.18190119497432045,
+     "oracle_useful_frac": 0.305,
+     "dlp_pick_pred_g": 0.2531915998329637,
+     "dlp_recovery_of_headroom": 0.7986912773288058
+    },
+    "executed_action_actual_g_mean": 0.0816074322296782,
+    "executed_action_pred_g_mean": 0.07974622211792017,
+    "executed_torque_correct_near": 0.0
+   }
+  },
+  "cpu_sampling_s_per_256_candidates": 10.36028504371643
+ },
+ "pandapush": {
+  "validation_heldout_executed_dxk_D0_7": {
+   "priv_all": {
+    "spearman_all": 0.5003007618400696,
+    "spearman_near": 0.917104047275165,
+    "auroc_productive_near": 0.9718809301633486,
+    "base_rate_productive_near": 0.5715238165790059
+   },
+   "dlp_all": {
+    "spearman_all": 0.3533497053077065,
+    "spearman_near": 0.7780360888774148,
+    "auroc_productive_near": 0.900439005762875,
+    "base_rate_productive_near": 0.5715238165790059
+   }
+  },
+  "candidates": {
+   "all": {
+    "n_states": 249,
+    "K8": {
+     "goal_directed_push_coverage": 0.11646586345381527,
+     "goal_directed_mean_frac": 0.10441767068273092,
+     "useful_coverage_priv": 0.17269076305220885,
+     "useful_mean_frac_priv": 0.142570281124498,
+     "mean_pairwise_dist_units": 0.1040107011795044,
+     "mean_cmd_norm_units": 0.5293087959289551,
+     "oracle_pred_prog_crossfit": -0.383145172671953,
+     "random_pred_prog_crossfit": -0.6451195998025128,
+     "headroom": 0.2619744271305598,
+     "oracle_useful_frac": 0.1686746987951807,
+     "dlp_pick_pred_prog": -0.5024595941559544,
+     "dlp_recovery_of_headroom": 0.5445569905777907
+    },
+    "K16": {
+     "goal_directed_push_coverage": 0.12048192771084337,
+     "goal_directed_mean_frac": 0.1051706827309237,
+     "useful_coverage_priv": 0.18473895582329317,
+     "useful_mean_frac_priv": 0.14683734939759036,
+     "mean_pairwise_dist_units": 0.10408850014209747,
+     "mean_cmd_norm_units": 0.5282579660415649,
+     "oracle_pred_prog_crossfit": -0.2956338095386051,
+     "random_pred_prog_crossfit": -0.6462578769957082,
+     "headroom": 0.3506240674571032,
+     "oracle_useful_frac": 0.18473895582329317,
+     "dlp_pick_pred_prog": -0.46353660171485994,
+     "dlp_recovery_of_headroom": 0.5211315829116699
+    },
+    "executed_actual_prog_mean": -2.1110703362877588,
+    "executed_goal_directed": 0.10040160642570281
+   },
+   "nonexecuting": {
+    "n_states": 37,
+    "K8": {
+     "goal_directed_push_coverage": 0.02702702702702703,
+     "goal_directed_mean_frac": 0.02702702702702703,
+     "useful_coverage_priv": 0.05405405405405406,
+     "useful_mean_frac_priv": 0.05405405405405406,
+     "mean_pairwise_dist_units": 0.1082049161195755,
+     "mean_cmd_norm_units": 0.5288800597190857,
+     "oracle_pred_prog_crossfit": -0.8215481221868175,
+     "random_pred_prog_crossfit": -1.0125242678876907,
+     "headroom": 0.1909761457008731,
+     "oracle_useful_frac": 0.05405405405405406,
+     "dlp_pick_pred_prog": -0.8682176876551775,
+     "dlp_recovery_of_headroom": 0.7556262050577826
+    },
+    "K16": {
+     "goal_directed_push_coverage": 0.02702702702702703,
+     "goal_directed_mean_frac": 0.02702702702702703,
+     "useful_coverage_priv": 0.05405405405405406,
+     "useful_mean_frac_priv": 0.05405405405405406,
+     "mean_pairwise_dist_units": 0.10884618759155273,
+     "mean_cmd_norm_units": 0.530029833316803,
+     "oracle_pred_prog_crossfit": -0.7069141353707072,
+     "random_pred_prog_crossfit": -0.9850031824892438,
+     "headroom": 0.2780890471185366,
+     "oracle_useful_frac": 0.05405405405405406,
+     "dlp_pick_pred_prog": -0.8600826037985232,
+     "dlp_recovery_of_headroom": 0.4492107114073898
+    },
+    "executed_actual_prog_mean": -0.4853705099305591,
+    "executed_goal_directed": 0.02702702702702703
+   },
+   "stalled_no_progress": {
+    "n_states": 212,
+    "K8": {
+     "goal_directed_push_coverage": 0.1320754716981132,
+     "goal_directed_mean_frac": 0.1179245283018868,
+     "useful_coverage_priv": 0.19339622641509435,
+     "useful_mean_frac_priv": 0.1580188679245283,
+     "mean_pairwise_dist_units": 0.10327869653701782,
+     "mean_cmd_norm_units": 0.529383659362793,
+     "oracle_pred_prog_crossfit": -0.3066314503509625,
+     "random_pred_prog_crossfit": -0.5809970869763261,
+     "headroom": 0.2743656366253636,
+     "oracle_useful_frac": 0.18867924528301888,
+     "dlp_pick_pred_prog": -0.4386244551961843,
+     "dlp_recovery_of_headroom": 0.5189156832149009
+    },
+    "K16": {
+     "goal_directed_push_coverage": 0.13679245283018868,
+     "goal_directed_mean_frac": 0.11880896226415094,
+     "useful_coverage_priv": 0.20754716981132076,
+     "useful_mean_frac_priv": 0.1630306603773585,
+     "mean_pairwise_dist_units": 0.1032581627368927,
+     "mean_cmd_norm_units": 0.5279487371444702,
+     "oracle_pred_prog_crossfit": -0.22385375267168162,
+     "random_pred_prog_crossfit": -0.5871372340557988,
+     "headroom": 0.3632834813841172,
+     "oracle_useful_frac": 0.20754716981132076,
+     "dlp_pick_pred_prog": -0.3943281013512018,
+     "dlp_recovery_of_headroom": 0.5307401590900593
+    },
+    "executed_actual_prog_mean": -2.394800966359534,
+    "executed_goal_directed": 0.11320754716981132
+   }
+  },
+  "cpu_sampling_s_per_256_candidates": 42.85731840133667
+ },
+ "p2_premise_logged_descriptive": {
+  "note": "descriptive, logged closed-loop states (near contact, command >= 5 mm, |need| > 0.4): yaw-error reduction over the next 5 steps when the hand happens to be on the goal-correct torque side vs the wrong side",
+  "policy_9990": {
+   "n_correct_side": 5516,
+   "n_wrong_side": 4941,
+   "yaw_progress_5steps_correct_side_mean": 0.08040227898715763,
+   "yaw_progress_5steps_wrong_side_mean": -0.051120268972472016,
+   "frac_yaw_improves_gt_0p1_correct": 0.30039883973894127,
+   "frac_yaw_improves_gt_0p1_wrong": 0.13883829184375632
+  },
+  "expert_val_9870": {
+   "n_correct_side": 1059,
+   "n_wrong_side": 408,
+   "yaw_progress_5steps_correct_side_mean": 0.25918048346960815,
+   "yaw_progress_5steps_wrong_side_mean": 0.17012670456060344,
+   "frac_yaw_improves_gt_0p1_correct": 0.6024551463644948,
+   "frac_yaw_improves_gt_0p1_wrong": 0.42401960784313725
+  }
+ },
+ "decision": {
+  "rule": "plan_p1_feasibility.json: viable only if M_priv validated (Spearman >= 0.5 near contact, AUROC >= 0.75), headroom >= 0.25 AND oracle useful >= 50%, AND M_dlp recovers >= 50%",
+  "pusht": {
+   "M_priv_validated": true,
+   "headroom_K16": 0.1414821100823287,
+   "oracle_useful_frac_K16": 0.21833333333333332,
+   "dlp_recovery": 0.811407459982391,
+   "viable": false
+  },
+  "pandapush_supporting": {
+   "headroom_K16_progress_units_of_1cm": 0.3506240674571032,
+   "oracle_useful_frac_K16": 0.18473895582329317,
+   "goal_directed_coverage_K16": 0.12048192771084337,
+   "dlp_recovery": 0.5211315829116699,
+   "candidate_pairwise_dist_vs_cmd_norm": [
+    0.10408850014209747,
+    0.5282579660415649
+   ]
+  },
+  "verdict": "P1 CLOSED (registered rule not met in PushT; PandaPush also inadequate): no deployable reranker trained",
+  "interpretation": "PushT candidates are diverse in torque direction (both signs among 16 at 86% of near-contact states; >=1 goal-correct torque at 87%) but rarely physically productive within a step (useful coverage 22%, oracle +0.14 normalised progress); PandaPush candidates are nearly identical (pairwise 0.10 vs command 0.53 units) and rarely goal-directed (12%). The DLP selector would capture 81% (PushT) / 52% (PandaPush) of the small oracle headroom.",
+  "limits": "one-step physical progress under a validated outcome model; multi-step value of repositioning not measured (would need GPU rollouts); oracle numbers are upper bounds, not policy results",
+  "inference_cost": "K candidates multiply sampling compute ~K-fold: recorded PandaPush K=8 medoid run 276 ms/step vs 34 ms (8.1x, A-12); PushT baseline 23.6 ms per 32-env call -> K=8 means 256-sample batches; CPU here: 10.4 s (PushT 256/6) and 42.9 s (PandaPush 512/12) per 256 candidates"
+ }
+}
