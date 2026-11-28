@@ -31,5 +31,10 @@
    ]
   },
   "reopen_only_with": "a disturbance-robust teacher at the margin AND a reason to expect more than the ~4-point ceiling (PI decision)"
+ },
+ "fp150_rot_oversampling": {
+  "date": "2026-11-27",
+  "prereg": "experiments/v2/pusht/gates_fp150_rot.json",
+  "status": "stopped at offline gate O3 (retention-step action error 1.19 x control > 1.10); rotation imitation improved offline (O1 0.79), translation unchanged (O2 1.01); not evaluated closed loop"
  }
 }

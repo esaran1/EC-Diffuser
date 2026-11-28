@@ -1,0 +1,40 @@
+{
+ "note": "Offline validation of gates_fp150_rot.json (CPU). For each checkpoint: first-action prediction on HELD-OUT expert states",
+ "n_states": 19200,
+ "n_rot": 352,
+ "n_move": 4850,
+ "n_done": 10376,
+ "runs": {
+  "ctl": {
+   "run": "pusht_fp150_ctl/PushT_1C_dlp_adalnpint_H5_T4_seed42",
+   "epoch": "final",
+   "err_rot": 0.23231250047683716,
+   "err_move": 0.22912020981311798,
+   "err_done": 0.055371932685375214,
+   "cos_rot": 0.3401729166507721,
+   "cos_move": 0.6024580001831055,
+   "torque_sign_agree_rot": 0.6335227272727273,
+   "cmd_norm_done_mean": 0.055372558534145355
+  },
+  "rot": {
+   "run": "pusht_fp150_rot/PushT_1C_dlp_adalnpint_H5_T4_seed42",
+   "epoch": "final",
+   "err_rot": 0.1830551028251648,
+   "err_move": 0.23182693123817444,
+   "err_done": 0.06597881764173508,
+   "cos_rot": 0.5348083972930908,
+   "cos_move": 0.6015302538871765,
+   "torque_sign_agree_rot": 0.7642045454545454,
+   "cmd_norm_done_mean": 0.06597882509231567
+  }
+ },
+ "criteria": {
+  "O1_rot_err_ratio": 0.7879692330349498,
+  "O1_pass": true,
+  "O2_move_err_ratio": 1.011813542887658,
+  "O2_pass": true,
+  "O3_done_err_ratio": 1.1915570658627443,
+  "O3_pass": false,
+  "all_pass": false
+ }
+}

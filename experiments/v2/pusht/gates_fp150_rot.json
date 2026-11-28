@@ -37,5 +37,49 @@
  },
  "runner": "experiments/v2/chain_fp150_rot.sh (detached, setsid nohup)",
  "baseline_untouched": "the frozen baseline (results/fp150_baseline.json, 0.270 on seed 9990) is not modified, re-evaluated or replaced",
- "modification_file_sha256": "9af0f96096d84943dfabecd947608021662edbdad96385ed0b3abd467622ffdf"
+ "modification_file_sha256": "9af0f96096d84943dfabecd947608021662edbdad96385ed0b3abd467622ffdf",
+ "outcome": {
+  "result": "STOPPED at the registered offline gate: O3 FAILED (O1, O2 passed); no closed-loop evaluation was run; both arms' checkpoints preserved",
+  "O1": {
+   "value": 0.788,
+   "gate": "<= 0.95",
+   "margin": 0.162,
+   "passed": true,
+   "rot_err_ctl": 0.2323,
+   "rot_err_rot": 0.1831
+  },
+  "O2": {
+   "value": 1.0118,
+   "gate": "<= 1.05",
+   "margin": 0.0382,
+   "passed": true,
+   "move_err_ctl": 0.2291,
+   "move_err_rot": 0.2318
+  },
+  "O3": {
+   "value": 1.1916,
+   "gate": "<= 1.10",
+   "margin": -0.0916,
+   "passed": false,
+   "done_err_ctl": 0.0554,
+   "done_err_rot": 0.066
+  },
+  "reported_not_gated": {
+   "cos_rot_ctl": 0.34,
+   "cos_rot_rot": 0.535,
+   "cos_move_ctl": 0.603,
+   "cos_move_rot": 0.602,
+   "torque_sign_agree_rot_steps_ctl": 0.634,
+   "torque_sign_agree_rot_steps_rot": 0.764,
+   "frozen_baseline_500k": {
+    "err_rot": 0.2438,
+    "err_move": 0.2352,
+    "err_done": 0.0649,
+    "cos_rot": 0.305
+   }
+  },
+  "post_hoc_explanation_NOT_registered": "the K=7 repeats lowered the share of post-success DONE windows in the draws from 0.516 to 0.400; the treatment's DONE-step command magnitude (0.066 units = 8.3 mm) equals the frozen 500k baseline's (0.065) while the control's continued training reduced it (0.055 = 6.9 mm)",
+  "gpu_h": "ctl lease 18:03:46-18:47:28, rot 18:50-19:33:51; ledger 39.86 -> 41.31",
+  "offline_record": "experiments/v2/pusht/results/fp150_rot_offline.json"
+ }
 }
