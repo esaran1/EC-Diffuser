@@ -35,5 +35,75 @@
  "runner": "experiments/v2/chain_fp150_relpose.sh (detached)",
  "claim_limits": "single training seed; comparison only vs the matched 50k control; the 0.270 baseline and all earlier results stay frozen; the fp150_rot results are not evidence for this test",
  "incidental_fix": "diffuser/scripts/train.py: window_repeats_path had also been forwarded to the MODEL config in 015a158 (swallowed by **kwargs; no effect); removed",
- "relpose_targets_sha256": "a8b6fb88d9a9be560504c4fd7e30f82e75b963d5ecfa543a4bf642de519f015c"
+ "relpose_targets_sha256": "a8b6fb88d9a9be560504c4fd7e30f82e75b963d5ecfa543a4bf642de519f015c",
+ "outcome": {
+  "result": "STOPPED at the registered offline gates: G0 PASSED; G1a, G1b, G2, G3 FAILED; no closed-loop evaluation; both arms' checkpoints preserved",
+  "G0": {
+   "value": 0.9505,
+   "gate": ">= 0.75",
+   "margin": 0.2005,
+   "control": 0.5083,
+   "passed": true,
+   "note": "separate MLP representation probe, final-layer row-0 action token, last ODE call; first call (flow time 0): 0.9713 treatment vs 0.4803 control"
+  },
+  "G1a": {
+   "treatment": 0.7367,
+   "control": 0.705,
+   "diff": 0.0317,
+   "gate": "+0.08",
+   "margin": -0.0483,
+   "passed": false
+  },
+  "G1b": {
+   "treatment": 0.6875,
+   "control": 0.642,
+   "diff": 0.0455,
+   "gate": "+0.05",
+   "margin": -0.0045,
+   "passed": false
+  },
+  "G2": {
+   "ratio": 1.1768,
+   "gate": "<= 1.05",
+   "margin": -0.1268,
+   "passed": false
+  },
+  "G3": {
+   "ratio": 1.191,
+   "gate": "<= 1.10",
+   "margin": -0.091,
+   "passed": false
+  },
+  "reported": {
+   "aux_head_own_rel_yaw_sign": 0.9605,
+   "aux_head_own_rel_yaw_median_rad": 0.0541,
+   "pred_rot_sign_correct": [
+    0.5638,
+    0.5636
+   ],
+   "cos_rot": [
+    0.289,
+    0.348
+   ],
+   "cos_move": [
+    0.546,
+    0.586
+   ],
+   "train_action_loss_45k_50k": [
+    0.1146,
+    0.0978
+   ],
+   "train_flow_loss_45k_50k": [
+    0.2324,
+    0.2305
+   ],
+   "attention_to_goal_particles_layer5": [
+    0.516,
+    0.285
+   ]
+  },
+  "interpretation": "relative yaw became decodable at the action read-out (0.95 vs 0.51) without goal-directed action change (flip +0.03, predicted-rotation sign 0.564 vs 0.564) and with worse ordinary moving / idle actions (+18% / +19% error)",
+  "tooling_incident": "first chain run stopped at 'STOP offline tool': offline_rot_check.py wrote to a relative --out after loader() changed into the repo root (FileNotFoundError after both arms were evaluated). Fixed by resolving --out to an absolute path; the offline stage was re-run unchanged via chain_fp150_relpose_resume_offline.sh (gate definitions, thresholds, data and checkpoints untouched)",
+  "gpu_h": "smoke 21:34:56-21:35:15; rpctl 21:39-22:23:40; rpaux 22:26-23:10:31; ledger 41.53 -> 43.00 (1.47 GPU-h)"
+ }
 }

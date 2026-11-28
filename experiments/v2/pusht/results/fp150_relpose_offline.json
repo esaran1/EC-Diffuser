@@ -1,0 +1,31 @@
+{
+ "note": "Offline validation of gates_fp150_rot.json (CPU). For each checkpoint: first-action prediction on HELD-OUT expert states",
+ "n_states": 19200,
+ "n_rot": 352,
+ "n_move": 4850,
+ "n_done": 10376,
+ "runs": {
+  "rpctl": {
+   "run": "pusht_fp150_rpctl/PushT_1C_dlp_adalnpint_H5_T4_seed42",
+   "epoch": "final",
+   "err_rot": 0.23804150521755219,
+   "err_move": 0.23527424037456512,
+   "err_done": 0.059359271079301834,
+   "cos_rot": 0.34819018840789795,
+   "cos_move": 0.5863932371139526,
+   "torque_sign_agree_rot": 0.6420454545454546,
+   "cmd_norm_done_mean": 0.05935986712574959
+  },
+  "rpaux": {
+   "run": "pusht_fp150_rpaux/PushT_1C_dlp_adalnpint_H5_T4_seed42",
+   "epoch": "final",
+   "err_rot": 0.24191461503505707,
+   "err_move": 0.2768682539463043,
+   "err_done": 0.07069597393274307,
+   "cos_rot": 0.28919944167137146,
+   "cos_move": 0.5463484525680542,
+   "torque_sign_agree_rot": 0.6875,
+   "cmd_norm_done_mean": 0.07069630920886993
+  }
+ }
+}

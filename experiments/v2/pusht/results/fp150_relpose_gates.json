@@ -1,0 +1,67 @@
+{
+ "G0": {
+  "value": 0.9505,
+  "control_value": 0.5083,
+  "gate": ">= 0.75",
+  "margin": 0.2005,
+  "passed": true
+ },
+ "G1a": {
+  "treatment": 0.7367,
+  "control": 0.705,
+  "gate": "treatment >= control + 0.08",
+  "margin": -0.04829999999999994,
+  "passed": false,
+  "also_reported": {
+   "pred_rot_sign_correct": [
+    0.5638,
+    0.5636
+   ],
+   "corr_pred_rot_need": [
+    0.1231,
+    0.1435
+   ]
+  }
+ },
+ "G1b": {
+  "treatment": 0.6875,
+  "control": 0.6420454545454546,
+  "gate": "treatment >= control + 0.05",
+  "margin": -0.004545454545454589,
+  "passed": false
+ },
+ "G2": {
+  "ratio": 1.1767894925747928,
+  "gate": "<= 1.05",
+  "margin": -0.12678949257479277,
+  "passed": false
+ },
+ "G3": {
+  "ratio": 1.190984536152673,
+  "gate": "<= 1.10",
+  "margin": -0.09098453615267288,
+  "passed": false
+ },
+ "aux_head_own_prediction_reported_not_gated": {
+  "rel_yaw_median_rad": 0.054089106673008924,
+  "rel_yaw_sign_acc_abs_gt_0p4": 0.9605168700646087,
+  "rel_xy_median_cm": 0.7934199147009241
+ },
+ "offline_other": {
+  "rpaux": {
+   "err_rot": 0.24191461503505707,
+   "err_move": 0.2768682539463043,
+   "err_done": 0.07069597393274307,
+   "cos_rot": 0.28919944167137146,
+   "cos_move": 0.5463484525680542
+  },
+  "rpctl": {
+   "err_rot": 0.23804150521755219,
+   "err_move": 0.23527424037456512,
+   "err_done": 0.059359271079301834,
+   "cos_rot": 0.34819018840789795,
+   "cos_move": 0.5863932371139526
+  }
+ },
+ "all_passed": false
+}

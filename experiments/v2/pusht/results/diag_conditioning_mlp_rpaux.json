@@ -1,0 +1,116 @@
+{
+ "call0_layer2": {
+  "rel_yaw": {
+   "median_rad": 0.7862,
+   "frac_lt_0p3": 0.224,
+   "sign_acc_abs_rel_gt_0p4": 0.5363
+  },
+  "goal_yaw": {
+   "median_rad": 0.4379,
+   "frac_lt_0p3": 0.3928
+  },
+  "cur_yaw": {
+   "median_rad": 0.2699,
+   "frac_lt_0p3": 0.5392
+  },
+  "rel_xy": {
+   "r2": 0.854,
+   "median_err_cm": 2.916
+  }
+ },
+ "call0_layer5": {
+  "rel_yaw": {
+   "median_rad": 0.068,
+   "frac_lt_0p3": 0.8754,
+   "sign_acc_abs_rel_gt_0p4": 0.9742
+  },
+  "goal_yaw": {
+   "median_rad": 0.2925,
+   "frac_lt_0p3": 0.5078
+  },
+  "cur_yaw": {
+   "median_rad": 0.321,
+   "frac_lt_0p3": 0.475
+  },
+  "rel_xy": {
+   "r2": 0.9895,
+   "median_err_cm": 0.962
+  }
+ },
+ "call0_layerfinal": {
+  "rel_yaw": {
+   "median_rad": 0.0729,
+   "frac_lt_0p3": 0.8968,
+   "sign_acc_abs_rel_gt_0p4": 0.9713
+  },
+  "goal_yaw": {
+   "median_rad": 0.7473,
+   "frac_lt_0p3": 0.2306
+  },
+  "cur_yaw": {
+   "median_rad": 0.635,
+   "frac_lt_0p3": 0.2539
+  },
+  "rel_xy": {
+   "r2": 0.9908,
+   "median_err_cm": 0.908
+  }
+ },
+ "call3_layer2": {
+  "rel_yaw": {
+   "median_rad": 0.8584,
+   "frac_lt_0p3": 0.2064,
+   "sign_acc_abs_rel_gt_0p4": 0.4587
+  },
+  "goal_yaw": {
+   "median_rad": 0.7486,
+   "frac_lt_0p3": 0.2202
+  },
+  "cur_yaw": {
+   "median_rad": 0.3777,
+   "frac_lt_0p3": 0.4337
+  },
+  "rel_xy": {
+   "r2": 0.8125,
+   "median_err_cm": 3.193
+  }
+ },
+ "call3_layer5": {
+  "rel_yaw": {
+   "median_rad": 0.087,
+   "frac_lt_0p3": 0.8873,
+   "sign_acc_abs_rel_gt_0p4": 0.9648
+  },
+  "goal_yaw": {
+   "median_rad": 0.3049,
+   "frac_lt_0p3": 0.4917
+  },
+  "cur_yaw": {
+   "median_rad": 0.3198,
+   "frac_lt_0p3": 0.4708
+  },
+  "rel_xy": {
+   "r2": 0.9873,
+   "median_err_cm": 1.073
+  }
+ },
+ "call3_layerfinal": {
+  "rel_yaw": {
+   "median_rad": 0.0773,
+   "frac_lt_0p3": 0.9044,
+   "sign_acc_abs_rel_gt_0p4": 0.9505
+  },
+  "goal_yaw": {
+   "median_rad": 0.788,
+   "frac_lt_0p3": 0.2301
+  },
+  "cur_yaw": {
+   "median_rad": 0.7105,
+   "frac_lt_0p3": 0.2306
+  },
+  "rel_xy": {
+   "r2": 0.9872,
+   "median_err_cm": 1.017
+  }
+ }
+}

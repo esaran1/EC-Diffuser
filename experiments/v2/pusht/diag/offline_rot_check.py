@@ -41,6 +41,7 @@ def loader():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--out", default=OUT, help="default = the fp150_rot record; other experiments MUST pass their own"); a = ap.parse_args()
+    a.out = os.path.abspath(a.out)   # resolved BEFORE loader() changes into the repository root (relative --out crashed, 2026-11-27)
     t0 = time.time(); load = loader()
     b = pickle.load(open(os.path.join(PT, "data/expert_r2_val128/panda_push_replay_buffer_dlp.pkl"), "rb"))
     d = np.load(os.path.join(PT, "data/expert_r2_val128/fullpose_sidecar.npz"))
