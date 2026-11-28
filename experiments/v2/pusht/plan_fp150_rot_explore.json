@@ -7,5 +7,20 @@
  "metrics": "final full-pose success at 150; ever-achieved full pose; achieved-then-lost; final position / yaw errors; fraction of rotation-producing steps rotating toward the goal; median goal-directed yaw reduction (ye_0 - ye_150); fraction of episodes reducing yaw error by > 50%; productive rotational contact (near-T commanded steps that rotate toward the goal) per episode; contact_stalled failures (registered rules); success on base-side goals and on the top required-yaw tertile; after first full pose: median command, T displacement and yaw drift; tilt events; translation (within 2 / 5 cm, final position error)",
  "decision_rule_for_balanced_arm": "the conditionally approved balanced-sampling experiment is justified ONLY if BOTH (R1) rotation toward the goal: treatment - control >= 0.10 (absolute, steps pooled per arm; episode-bootstrap 90% CI lower > 0) AND (R2) yaw progress: the fraction of episodes reducing yaw error by > 50% is higher by >= 0.05 with 90% Newcombe CI lower > 0. Action cosine is not evidence. If R1 or R2 fails -> close the oversampling hypothesis (no further sampling adjustment).",
  "reserved_confirmation_seed": "9965 (for the balanced arm and the re-evaluated control, if justified); 9985 stays reserved for the failed gates_fp150_rot.json and is not used",
- "compute": "~0.25 GPU-h; ledger 41.31 / 46.44 before the run"
+ "compute": "~0.25 GPU-h; ledger 41.31 / 46.44 before the run",
+ "outcome": {
+  "label": "EXPLORATORY",
+  "decision": "R1 FAIL (rotation toward goal 0.542 vs 0.560, diff -0.018, boot90 [-0.043, 0.006]); R2 FAIL (episodes halving yaw error 0.453 vs 0.396, diff +0.057, Newcombe90 [-0.001, 0.115], lower bound not > 0) -> balanced arm NOT justified; oversampling hypothesis CLOSED",
+  "final_success": {
+   "rot": "135/384 = 0.352",
+   "ctl": "125/384 = 0.326",
+   "diff": 0.026,
+   "newcombe90": [
+    -0.03,
+    0.082
+   ]
+  },
+  "results": "experiments/v2/pusht/results/fp150_rot_explore_9975.json",
+  "gpu_h": "leases 20:03-20:15; ledger 41.31 -> 41.53"
+ }
 }
