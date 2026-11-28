@@ -1,0 +1,39 @@
+{
+ "registered": "2026-11-27 ~21:45 EST (PI approval 2026-11-27), before either arm was trained. Run so far: CPU audit (results/fp150_relpose_audit.json, all passed), a 200-step GPU wiring smoke test of the treatment config (separate prefix, discarded), and the gate tools on the FROZEN baseline (results/diag_conditioning_base_valonly.json: final-token relative-yaw sign 0.515).",
+ "experiment": "fp150_relpose: training-time relative-pose representation supervision of the action read-out. Single bounded experiment; NOT an inference-time privileged-state policy.",
+ "hypothesis": "Supervising the final-layer row-0 action token (the token the action decoder reads) to encode the current-to-goal relative pose makes relative yaw available at the action read-out and thereby improves goal-dependent contact-side selection and goal-directed rotation, without degrading ordinary moving actions or post-success idling.",
+ "motivation": "results/diag_conditioning_mlp_base.json: the frozen policy's action token encodes relative goal position (MLP R2 0.85) but not relative yaw (sign 0.54) although goal yaw is decodable from the goal particles (0.03 rad); results/diag_rotation_supervision.json: policy rotations follow its contact geometry (81%) while its contact side matches the goal at chance. This is a limitation of the TRAINED representation, not a demonstrated architectural inability.",
+ "treatment": {
+  "config": "diffuser/config/pusht_fp150_rpaux_seed42.py",
+  "head": "diffuser/models/pint.py aux_relpose_dim=4: nn.Linear(256 -> 4) on particles_trans[:, 0, 0, :] (row-0 action token after the full transformer incl. its final AdaLN layer and projection), built last; forward() output unchanged",
+  "targets": "experiments/v2/pusht/relpose/build_relpose_targets.py -> data/fp150_r2_2000/relpose_targets.npz: [cos dyaw, sin dyaw, dx, dy] with dyaw = wrap(goal_yaw - current_yaw), (dx, dy) = goal - current T position in the WORLD frame (the action frame), current = sidecar pose at the window start s (row 0 = observations[p, s]), goal = captured goal pose (successful episodes) or sidecar pose at step 149 (hindsight episodes; GoalDataset's hindsight goal row = observations[p, 149]); each component standardised over all windows (raw std 0.333, 0.310, 0.0429 m, 0.0539 m -> 1.0)",
+  "loss": "total = flow loss (unchanged) + 0.1 * mean over batch and the 4 components of the squared error (each component 1/4 of the auxiliary term); weight fixed a priori, computed at the same random flow time as the flow loss (all noise levels)",
+  "file_sha256": "see relpose_targets_sha256"
+ },
+ "control": "diffuser/config/pusht_fp150_rpctl_seed42.py: identical model (same head), targets and code path; aux_relpose_weight 0.0 (audit A3: loss and every shared gradient bit-identical to no head; head gradient 0)",
+ "shared": "diffuser/config/pusht_fp150_relpose_base.py (on pusht_fp150_cont_base): warm start from the FROZEN baseline state_final (model + EMA; Adam restarted identically; head new), 50,000 steps, lr 8e-5 + 100-step warmup, step_start_ema 0, EMA 0.995, batch 32 x 2, uniform window sampling, unchanged dataset fp150_r2_2000, dataloader seed 20261129, training seed 42, same inference configuration (EMA, NFE 4 Euler)",
+ "audit": "results/fp150_relpose_audit.json (A1 inpainting train/inference, A2 labels incl. hindsight goals and a DLP-probe cross-check (median 0.028 rad), A3 no leakage / weight-0 equivalence, A4 warm start): all passed",
+ "offline_gates": {
+  "data": "held-out expert episodes seed 9870 only (never trained on); fixed noise per state shared by both arms",
+  "G0": "mechanism engaged: SEPARATELY trained 2-layer MLP representation probe (diag/mlp_probe.py; inputs = the treatment's final-layer row-0 action-token states at the last ODE call (call3_layerfinal) produced from DLP obs + DLP goal only; 5 folds by episode) relative-yaw sign accuracy (|rel| > 0.4) >= 0.75. The aux head's own prediction is reported, not gated.",
+  "G1a": "goal-directed rotation: within-state goal-yaw flip test (diag/conditioning_probe.py --sources val: real goal images within 2.5 cm with required rotation 0.4-2.6 rad; fraction of states whose predicted rotation for +rotation goals exceeds that for -rotation goals, i.e. moves in the goal-directed direction) treatment >= control + 0.08",
+  "G1b": "first-action torque-sign agreement with the expert on expert goal-directed rotation steps (diag/offline_rot_check.py) treatment >= control + 0.05",
+  "G2": "first-action error on other moving steps: treatment <= 1.05 x control",
+  "G3": "first-action error on post-success idle steps: treatment <= 1.10 x control",
+  "evaluator": "experiments/v2/pusht/relpose/relpose_gates.py -> results/fp150_relpose_gates.json",
+  "rule": "closed-loop evaluation only if G0, G1a, G1b, G2, G3 ALL pass; otherwise record and STOP. No tuning of weight, targets, head or thresholds after the result."
+ },
+ "closed_loop_if_gates_pass": {
+  "evaluator": "experiments/v2/pusht/eval_fp150_policy.py unchanged (pusht1T_fp150, captured goal, T 150, NFE 4, EMA, state_final of each arm)",
+  "scenarios": "registered fresh seed 9965, n = 384 per arm, same nominal scenario seed for both arms (outcomes not physically paired)",
+  "analysis": "experiments/v2/pusht/relpose/relpose_compare.py -> results/fp150_relpose_closedloop.json",
+  "primary": "final full-pose success at step 150, treatment - control, Newcombe 90% CI (independent samples); 'supported (single training seed)' only if diff >= 0.05 AND lower bound > 0",
+  "secondary": "ever-achieved, achieved-then-lost, median final position / yaw error, rotations toward the goal, productive rotational contact, contact-side selection, episodes halving yaw error, top required-yaw tertile, base-side goals, translation within 2 / 5 cm, stalled-contact failures, tilt, latency"
+ },
+ "compute": "2 x 50k x ~53 ms = ~1.5 GPU-h + lease overhead + 2 x 384-episode evaluations (~0.25) = ~1.85 GPU-h; cap 2.5 for the whole experiment (smoke test included); ledger 41.53 at registration; no GPU stage started if the ledger would exceed 45.4 (46.44 ceiling)",
+ "stop_conditions": "crash or guard failure in either arm -> STOP (no lone-arm evaluation); contention -> train_v2 exact resume; any offline gate fails -> STOP and record",
+ "runner": "experiments/v2/chain_fp150_relpose.sh (detached)",
+ "claim_limits": "single training seed; comparison only vs the matched 50k control; the 0.270 baseline and all earlier results stay frozen; the fp150_rot results are not evidence for this test",
+ "incidental_fix": "diffuser/scripts/train.py: window_repeats_path had also been forwarded to the MODEL config in 015a158 (swallowed by **kwargs; no effect); removed",
+ "relpose_targets_sha256": "a8b6fb88d9a9be560504c4fd7e30f82e75b963d5ecfa543a4bf642de519f015c"
+}

@@ -41,6 +41,7 @@ class ConditionalFlowMatching(nn.Module):
         mask_terminal_action=False,
         lambda_action=1.0,
         denominator_ignores_terminal_mask=False,
+        aux_relpose_weight=None,
     ):
         """Initialize a flow wrapper compatible with GaussianDiffusion configs.
 
@@ -73,6 +74,11 @@ class ConditionalFlowMatching(nn.Module):
             n_solver_steps, n_diffusion_steps, n_timesteps
         )
         self.model = model
+        # Opt-in auxiliary relative-pose supervision (gates_fp150_relpose.json). None (default, every existing
+        # config) -> loss() is unchanged. A float (0.0 = matched control) requires the model's aux head and an
+        # aux_target in every training batch; total = flow loss + weight * mean squared error of the standardised
+        # targets (mean over batch and the 4 components, so each component carries 1/4 of the auxiliary term).
+        self.aux_relpose_weight = None if aux_relpose_weight is None else float(aux_relpose_weight)
         self.prev_action_cond = bool(getattr(model, "prev_action_cond", False))
         self.horizon = horizon
         self.observation_dim = observation_dim
@@ -411,6 +417,28 @@ class ConditionalFlowMatching(nn.Module):
 
     def loss(self, x, cond, prev_action=None):
         """Return scalar conditional flow-matching loss and detached metrics."""
+        if self.aux_relpose_weight is not None:
+            # AuxBatch(trajectories, conditions, aux_target): the third field is the auxiliary TARGET (never a model
+            # input). prev-action conditioning is not combinable with this arm.
+            if self.prev_action_cond:
+                raise ValueError("aux_relpose_weight is not combinable with prev_action_cond")
+            if prev_action is None:
+                raise ValueError("aux_relpose_weight set but the batch carries no aux_target")
+            aux_target = prev_action
+            loss, info = self._compute_flow_loss(x, cond)
+            tok = getattr(self.model, "_aux_token", None)
+            if tok is None or not hasattr(self.model, "aux_relpose_head"):
+                raise ValueError("aux_relpose_weight requires a model built with aux_relpose_dim")
+            pred = self.model.aux_relpose_head(tok)
+            if pred.shape != aux_target.shape:
+                raise ValueError("aux prediction {} vs target {}".format(tuple(pred.shape), tuple(aux_target.shape)))
+            per = (pred - aux_target.to(pred.dtype)).square().mean(0)       # per component
+            aux = per.mean()
+            info["aux_relpose_loss"] = aux.detach()
+            for j in range(per.shape[0]):
+                info["aux_relpose_c{}".format(j)] = per[j].detach()
+            info["flow_loss_only"] = loss.detach()
+            return loss + self.aux_relpose_weight * aux, info
         if not self.prev_action_cond and prev_action is None:
             return self._compute_flow_loss(x, cond)
         with self._prev_action_scope(prev_action):

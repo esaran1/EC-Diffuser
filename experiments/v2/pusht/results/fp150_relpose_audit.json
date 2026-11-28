@@ -1,0 +1,62 @@
+{
+ "A2_labels": {
+  "n_windows": 600,
+  "batches_identical_to_plain_dataset_bad": 0,
+  "goal_row_is_assigned_goal_bad": 0,
+  "target_recompute_bad": 0,
+  "probe_vs_target_current_yaw_median_rad": 0.027567433369800387,
+  "probe_vs_target_goal_yaw_median_rad": 0.02848649024963379,
+  "probe_vs_target_goal_yaw_frac_lt_0p3": 0.9866666666666667,
+  "passed": true
+ },
+ "A4_warm_start": {
+  "missing": [
+   "aux_relpose_head.bias",
+   "aux_relpose_head.weight"
+  ],
+  "unexpected": [],
+  "declared_new": [
+   "aux_relpose_head.weight",
+   "aux_relpose_head.bias"
+  ],
+  "passed": true
+ },
+ "A1_inpainting": {
+  "train": {
+   "row0_particles_clean": true,
+   "goal_row_particles_clean": true,
+   "rows1to3_particles_noisy": true,
+   "actions_noisy": true
+  },
+  "inference": {
+   "row0_and_goal_rows_equal_conditions_every_step": true
+  },
+  "passed": true
+ },
+ "A3_leakage_equivalence": {
+  "forward_signature": [
+   "self",
+   "x",
+   "cond",
+   "time",
+   "return_attention",
+   "interval",
+   "prev_action"
+  ],
+  "forward_output_identical_with_head": true,
+  "weight0_loss_equal": true,
+  "weight0_shared_grads_identical": true,
+  "weight0_head_grad_zero": true,
+  "weight01_loss_minus_flow": 0.10905368626117706,
+  "weight01_aux_term": 0.10905368626117706,
+  "aux_components_at_init": [
+   0.9225215911865234,
+   1.177889347076416,
+   1.0371321439743042,
+   1.2246042490005493
+  ],
+  "aux_target_never_input": "aux_target enters only ConditionalFlowMatching.loss after the forward pass; the dataset's trajectories/conditions are identical to the plain dataset (A2)",
+  "passed": true
+ },
+ "all_passed": true
+}

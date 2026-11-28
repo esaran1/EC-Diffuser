@@ -115,11 +115,12 @@ class SequenceDataset(torch.utils.data.Dataset):
 
 
 PrevCondBatch = namedtuple('PrevCondBatch', 'trajectories conditions prev_action')
+AuxBatch = namedtuple('AuxBatch', 'trajectories conditions aux_target')   # gates_fp150_relpose.json (target only)
 
 
 class GoalDataset(SequenceDataset):
 
-    def __init__(self, *args, prev_action_cond=False, window_repeats_path=None, **kwargs):
+    def __init__(self, *args, prev_action_cond=False, window_repeats_path=None, aux_relpose_path=None, **kwargs):
         # Opt-in previous-action conditioning (experiments/v2/prevact). False (the
         # default, and every existing config) returns the unchanged Batch.
         self.prev_action_cond = bool(prev_action_cond)
@@ -134,6 +135,16 @@ class GoalDataset(SequenceDataset):
             assert r.min() >= 1 and len(r) == len(self.indices)
             self.indices = np.repeat(self.indices, r, axis=0)
             print(f'[ datasets/sequence ] window repeats {window_repeats_path}: {len(r)} -> {len(self.indices)} indices', flush=True)
+        # Opt-in auxiliary relative-pose TARGETS (gates_fp150_relpose.json): targets[p, s] (standardised) for window
+        # (episode p, start s), returned as AuxBatch.aux_target. Never part of trajectories / conditions. None -> unchanged.
+        self.aux_relpose_path = aux_relpose_path
+        self._aux_targets = None
+        if aux_relpose_path:
+            if prev_action_cond:
+                raise ValueError('aux_relpose_path is not combinable with prev_action_cond')
+            self._aux_targets = np.load(aux_relpose_path)['targets'].astype(np.float32)
+            assert self._aux_targets.shape[:2] == (self.n_episodes, self.max_path_length - 1), self._aux_targets.shape
+            print(f'[ datasets/sequence ] aux relpose targets {aux_relpose_path}: {self._aux_targets.shape}', flush=True)
 
     def prev_action_of(self, path_ind, start):
         """[normalized a_{start-1}, valid] for a window starting at `start`.
@@ -210,6 +221,8 @@ class GoalDataset(SequenceDataset):
         if self.prev_action_cond:
             return PrevCondBatch(trajectories, conditions,
                                  self.prev_action_of(path_ind, start).astype(trajectories.dtype))
+        if self._aux_targets is not None:
+            return AuxBatch(trajectories, conditions, self._aux_targets[path_ind, start])
         batch = Batch(trajectories, conditions)
         return batch
 

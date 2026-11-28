@@ -39,7 +39,8 @@ def loader():
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="+", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="+", required=True)
+    ap.add_argument("--out", default=OUT, help="default = the fp150_rot record; other experiments MUST pass their own"); a = ap.parse_args()
     t0 = time.time(); load = loader()
     b = pickle.load(open(os.path.join(PT, "data/expert_r2_val128/panda_push_replay_buffer_dlp.pkl"), "rb"))
     d = np.load(os.path.join(PT, "data/expert_r2_val128/fullpose_sidecar.npz"))
@@ -79,7 +80,7 @@ def main():
                              O3_done_err_ratio=r["err_done"] / c["err_done"], O3_pass=bool(r["err_done"] <= 1.10 * c["err_done"]))
         R["criteria"]["all_pass"] = bool(R["criteria"]["O1_pass"] and R["criteria"]["O2_pass"] and R["criteria"]["O3_pass"])
         print("CRITERIA", json.dumps(R["criteria"]))
-    json.dump(R, open(OUT, "w"), indent=1)
+    json.dump(R, open(a.out, "w"), indent=1)
 
 
 if __name__ == "__main__":

@@ -46,6 +46,7 @@ def r2(P, Y):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--stride", type=int, default=3)
+    ap.add_argument("--sources", default="val,eval", help="val = expert_r2_val128 (seed 9870) only for registered gates")
     a = ap.parse_args(); t0 = time.time()
     diff, nz = loader()(a.run, "final"); M = diff.model; H, ad, D = diff.horizon, diff.action_dim, diff.transition_dim
     blocks = list(M.particle_transformer.blocks); L = len(blocks)
@@ -72,6 +73,7 @@ def main():
         return hook
     for l, b in enumerate(blocks):
         b.register_forward_hook(mk_out_hook(l)); b.attn.register_forward_pre_hook(mk_attn_hook(l))
+    M.particle_transformer.register_forward_hook(mk_out_hook("final"))   # final-layer action token (what the action decoder / aux head read)
     _orig = M.forward
 
     def counted(*args, **kw):
@@ -94,7 +96,8 @@ def main():
 
     # ---------------- held-out states
     S = dict(o=[], g=[], pose=[], gpose=[], ep=[], near=[], src=[])
-    for si, (nm, Dd) in enumerate((("val_expert_9870", "data/expert_r2_val128"), ("eval_policy_9990", "data/fp150_eval_final_9990"))):
+    srcs = [x for x in (("val_expert_9870", "data/expert_r2_val128"), ("eval_policy_9990", "data/fp150_eval_final_9990")) if x[0].split("_")[0] in a.sources.split(",")]
+    for si, (nm, Dd) in enumerate(srcs):
         b = pickle.load(open(os.path.join(PT, Dd, "panda_push_replay_buffer_dlp.pkl"), "rb")); d = np.load(os.path.join(PT, Dd, "fullpose_sidecar.npz"))
         po, ee, gp, fs = d["poses"][:, :, 0], d["ee"], d["goal_pose"][:, 0], d["fp_success_t"].astype(bool)
         for i in range(len(gp)):
@@ -111,7 +114,15 @@ def main():
     print("forward done %.0fs" % (time.time() - t0), flush=True)
     R = dict(note=__doc__.split("\n")[0], run=a.run, n_states=int(n), attention={}, probes={})
     np.savez_compressed(os.path.join(HERE, f"conditioning_feats_{a.tag}.npz"), ep=S["ep"], pose=S["pose"], gpose=S["gpose"], near=S["near"],
-                        **{f"call{c}_layer{l}": np.concatenate(v).astype(np.float32) for (c, l), v in cap["h"].items() if l in (2, 5)})
+                        **{f"call{c}_layer{l}": np.concatenate(v).astype(np.float32) for (c, l), v in cap["h"].items() if l in (2, 5, "final")})
+    if hasattr(M, "aux_relpose_head"):   # the trained aux head's OWN prediction (reported; not G0)
+        st = np.load(os.path.join(PT, "data/fp150_r2_2000/relpose_targets.npz"))
+        with torch.no_grad():
+            hp = M.aux_relpose_head(torch.from_numpy(np.concatenate(cap["h"][(3, "final")]))).numpy() * st["std"] + st["mean"]
+        rel_ = wrap_angle(S["gpose"][:, 2] - S["pose"][:, 2]); bb = np.abs(rel_) > 0.4; ha = np.arctan2(hp[:, 1], hp[:, 0])
+        R["aux_head_own_prediction_call3"] = dict(rel_yaw_median_rad=float(np.median(np.abs(wrap_angle(ha - rel_)))),
+                                                  rel_yaw_sign_acc_abs_gt_0p4=float((np.sign(ha[bb]) == np.sign(rel_[bb])).mean()),
+                                                  rel_xy_median_cm=float(100 * np.median(np.linalg.norm(hp[:, 2:] - (S["gpose"][:, :2] - S["pose"][:, :2]), axis=1))))
     for l in range(L):
         A = {k_: np.concatenate([x[k_] for x in cap["att"][l]]) for k_ in cap["att"][l][0]}
         R["attention"][f"layer_{l}"] = {k_: dict(mean=round(float(v.mean()), 4), max_head_mean=round(float(v.mean(0).max()), 4)) for k_, v in A.items()}

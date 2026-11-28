@@ -47,6 +47,9 @@ dataset_config = utils.Config(
     # rotation-window resampling arm (experiments/v2/pusht/gates_fp150_rot.json): forwarded only when configured
     **({'window_repeats_path': args.window_repeats_path}
        if getattr(args, 'window_repeats_path', None) else {}),
+    # relative-pose auxiliary arm (gates_fp150_relpose.json): training targets, forwarded only when configured
+    **({'aux_relpose_path': args.aux_relpose_path}
+       if getattr(args, 'aux_relpose_path', None) else {}),
 )
 
 
@@ -90,9 +93,10 @@ model_config = utils.Config(
     # previous-action conditioning arm: forwarded only when ON (model_config.pkl of
     # every existing run is unchanged); the flow wrapper reads it off the model
     **({'prev_action_cond': True} if getattr(args, 'prev_action_cond', False) else {}),
-    # rotation-window resampling arm (experiments/v2/pusht/gates_fp150_rot.json): forwarded only when configured
-    **({'window_repeats_path': args.window_repeats_path}
-       if getattr(args, 'window_repeats_path', None) else {}),
+    # NOTE (2026-11-27): window_repeats_path was also forwarded here by mistake in 015a158 (dataset-only option;
+    # AdaLNPINTDenoiser swallowed it via **kwargs, no effect on weights). Removed.
+    # relative-pose auxiliary arm (gates_fp150_relpose.json): head built only when configured
+    **({'aux_relpose_dim': int(args.aux_relpose_dim)} if getattr(args, 'aux_relpose_dim', None) else {}),
 )
 
 diffusion_config = utils.Config(

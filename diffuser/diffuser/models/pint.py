@@ -61,7 +61,7 @@ class AdaLNPINTDenoiser(nn.Module):
                  n_head=8, n_layer=6, block_size=50, dropout=0.1,
                  predict_delta=False, positional_bias=True, max_particles=4,
                  learned_sinusoidal_cond=False, random_fourier_features=False,
-                 learned_sinusoidal_dim=16, multiview=False, prev_action_cond=False, **kwargs):
+                 learned_sinusoidal_dim=16, multiview=False, prev_action_cond=False, aux_relpose_dim=0, **kwargs):
         super(AdaLNPINTDenoiser, self).__init__()
 
         self.features_dim = features_dim
@@ -154,6 +154,17 @@ class AdaLNPINTDenoiser(nn.Module):
             self.warm_start_new_params = tuple(
                 "prev_action_mlp." + n for n, _ in self.prev_action_mlp.named_parameters())
 
+        # Opt-in TRAINING-ONLY auxiliary relative-pose head (experiments/v2/pusht/gates_fp150_relpose.json):
+        # Linear(projection_dim -> aux_relpose_dim) on the final-layer row-0 action token. It never feeds the
+        # velocity output (forward() is unchanged; the token is only cached for the wrapper's auxiliary loss).
+        # Built LAST, so the flag-off construction and its RNG stream are untouched. Default 0 = absent.
+        self.aux_relpose_dim = int(aux_relpose_dim)
+        self._aux_token = None
+        if self.aux_relpose_dim:
+            self.aux_relpose_head = nn.Linear(self.projection_dim, self.aux_relpose_dim)
+            self.warm_start_new_params = tuple(getattr(self, "warm_start_new_params", ())) + tuple(
+                "aux_relpose_head." + n for n, _ in self.aux_relpose_head.named_parameters())
+
     def _prev_action_embedding(self, prev_action, like):
         """[bs, action_dim+1] -> [bs, projection_dim]; strict about the flag."""
         if not self.prev_action_cond:
@@ -237,6 +248,8 @@ class AdaLNPINTDenoiser(nn.Module):
             particles_trans = self.particle_transformer(x_proj, action_particle, t_embed)
         # Permute back to [bs, T, n_tokens, projection_dim].
         particles_trans = particles_trans.permute(0, 2, 1, 3)
+        if self.aux_relpose_dim:
+            self._aux_token = particles_trans[:, 0, 0, :]   # row-0 action token, final layer (aux loss only)
 
         # ---------------------------------------------------------------------
         # Decode transformer output.
