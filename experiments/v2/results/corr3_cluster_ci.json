@@ -1,0 +1,123 @@
+{
+ "c3": {
+  "n_scenarios": 480,
+  "n_seeds": 3,
+  "n_reps": 2,
+  "n_pairs": 2880,
+  "success": {
+   "estimate_pp": 1.181,
+   "per_seed_pp": [
+    1.15,
+    1.04,
+    1.35
+   ],
+   "naive_episode_90": [
+    -0.03,
+    2.4
+   ],
+   "scenario_cluster_90": [
+    -0.14,
+    2.47
+   ],
+   "two_way_seed_x_scenario_90": [
+    -0.42,
+    2.81
+   ],
+   "scenario_cluster_frac_le_0": 0.0727,
+   "variance_share_between_scenarios": 0.186
+  },
+  "offtable": {
+   "estimate_pp": -3.507,
+   "per_seed_pp": [
+    -3.75,
+    -4.69,
+    -2.08
+   ],
+   "naive_episode_90": [
+    -4.48,
+    -2.53
+   ],
+   "scenario_cluster_90": [
+    -4.51,
+    -2.53
+   ],
+   "two_way_seed_x_scenario_90": [
+    -5.17,
+    -1.91
+   ],
+   "scenario_cluster_frac_le_0": 1.0,
+   "variance_share_between_scenarios": 0.174
+  },
+  "rates": {
+   "corr3": {
+    "success": 0.8955,
+    "offtable_episode": 0.0396
+   },
+   "ctl10k": {
+    "success": 0.8837,
+    "offtable_episode": 0.0747
+   }
+  }
+ },
+ "c4": {
+  "n_scenarios": 480,
+  "n_seeds": 3,
+  "n_reps": 1,
+  "n_pairs": 1440,
+  "success": {
+   "estimate_pp": 3.819,
+   "per_seed_pp": [
+    3.12,
+    0.83,
+    7.5
+   ],
+   "naive_episode_90": [
+    1.32,
+    6.32
+   ],
+   "scenario_cluster_90": [
+    1.25,
+    6.53
+   ],
+   "two_way_seed_x_scenario_90": [
+    -0.42,
+    8.12
+   ],
+   "scenario_cluster_frac_le_0": 0.007,
+   "variance_share_between_scenarios": 0.37
+  },
+  "offtable": {
+   "estimate_pp": -10.208,
+   "per_seed_pp": [
+    -11.46,
+    -9.58,
+    -9.58
+   ],
+   "naive_episode_90": [
+    -12.08,
+    -8.33
+   ],
+   "scenario_cluster_90": [
+    -12.22,
+    -8.19
+   ],
+   "two_way_seed_x_scenario_90": [
+    -12.71,
+    -7.71
+   ],
+   "scenario_cluster_frac_le_0": 1.0,
+   "variance_share_between_scenarios": 0.391
+  },
+  "rates": {
+   "corr3": {
+    "success": 0.7257,
+    "offtable_episode": 0.0618
+   },
+   "ctl10k": {
+    "success": 0.6875,
+    "offtable_episode": 0.1639
+   }
+  }
+ },
+ "note": "Uncertainty audit of the corr3 vs ctl10k closed-loop results (CPU; existing unit traces only, no rollouts)."
+}
