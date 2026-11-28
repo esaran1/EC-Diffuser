@@ -27,5 +27,10 @@
    "torque_sign_agree_rot": 0.6875,
    "cmd_norm_done_mean": 0.07069630920886993
   }
+ },
+ "metadata_correction_2026-11-28": {
+  "issue": "'note' is the reused offline_rot_check.py docstring line ('Offline validation of gates_fp150_rot.json'); this file is NOT a fp150_rot result",
+  "correct_description": "offline first-action checks of the fp150_relpose arms (runs rpaux = pusht_fp150_rpaux, rpctl = pusht_fp150_rpctl) on held-out expert episodes seed 9870, fixed noise; inputs to G1b/G2/G3 of experiments/v2/pusht/gates_fp150_relpose.json (via relpose/relpose_gates.py -> results/fp150_relpose_gates.json)",
+  "numbers_unchanged": true
  }
 }

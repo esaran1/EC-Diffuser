@@ -277,3 +277,12 @@ Caveats:
 6. **corr3 seed replication shares one buffer.** All three seeds use one corrective buffer collected on canonical s42 states. The pooled 3-seed CIs therefore do not include data-collection variance. The ctl10k_s43 control is shared with the QKNorm replication (A-11).
 7. **One control evaluation for many arms.** The ctl10k s42 evaluation is the comparator for at least 9 arms, and no correction for multiple comparisons is recorded anywhere.
 8. **No discrepancy found** between `closed_branches.json`, commit messages and result files for pacond, prevention, fp150_rot and fp150_relpose. The quoted values agree to the recorded precision. The corr4 offline-gate miss (0.3648 vs threshold 0.362) is stated consistently as "+0.023 > 0.02" and as "0.003 beyond the margin".
+
+---
+
+## Metadata corrections (2026-11-28)
+
+These are recorded in `results/metadata_corrections_2026-11-28.json`. No historical value or outcome changed.
+- **`results/ledger_v2.json`:** the 16.441 GPU-h it shows is the phase-1/2 ledger, frozen at the phase-3 floor (16.4414). The authoritative total is the spend log, currently 43.0028.
+- **`pusht/results/fp150_dataset_record.json`:** `expert_sha256` is the hash of the base module `fullpose_expert.py`. The generating expert is r2, recorded as `expert_r2_sha256`.
+- **`pusht/results/fp150_relpose_offline.json`:** its `note` field is the reused checker docstring. The file holds the fp150_relpose offline record, not an fp150_rot result.

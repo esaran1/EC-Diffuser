@@ -3418,5 +3418,14 @@
   },
   "decision": "G1 FAILED (64.3% < 70%; 71% of feasible) -> STOP before collection/training as instructed; G2-G4 passed (hybrid +7.8 pp is the privileged teacher rescuing, NOT a learned EC-Diffuser improvement)",
   "gpu_h": 0.1511
+ },
+ "metadata_correction_2026-11-28": {
+  "issue": "gpu_h_spent 16.441 / cap 20.0 is the closed stage-1/2 (looped + attention + failure-driven control) ledger, frozen after S7; it was never updated in the corrective phase and is not the program total",
+  "reconciliation": "16.441 == spend.py PHASE3_START (16.4414), the floor at which the 30 GPU-h corrective phase was authorised; authoritative cumulative spend from the lease logs (spend.py, 2026-11-28) = 43.0028 GPU-h of the 46.4414 ceiling; phase-3 spend = 26.5614",
+  "authoritative_source": "experiments/v2/spend.py over experiments/v2/logs lease pairs (SPEND_FLOOR.txt); per-branch split in experiments/v2/INVENTORY.md",
+  "historical_fields_unchanged": [
+   "gpu_h_spent",
+   "gpu_h_cap"
+  ]
  }
 }

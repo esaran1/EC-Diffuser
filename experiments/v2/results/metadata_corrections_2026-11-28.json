@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-28",
+ "rule": "metadata only: no historical value, outcome or threshold is changed; original fields are kept and a 'metadata_correction' block is added",
+ "corrections": [
+  {
+   "file": "results/ledger_v2.json",
+   "field": "gpu_h_spent",
+   "note": "16.441 == spend.py PHASE3_START (16.4414), the floor at which the 30 GPU-h corrective phase was authorised; authoritative cumulative spend from the lease logs (spend.py, 2026-11-28) = 43.0028 GPU-h of the 46.4414 ceiling; phase-3 spend = 26.5614"
+  },
+  {
+   "file": "pusht/results/fp150_dataset_record.json",
+   "field": "collection.expert_sha256",
+   "note": "labelled as base-module hash; generating expert = expert_r2_sha256"
+  },
+  {
+   "file": "pusht/results/fp150_relpose_offline.json",
+   "field": "note",
+   "note": "this is the fp150_relpose offline record (gates_fp150_relpose.json), not fp150_rot"
+  }
+ ]
+}
