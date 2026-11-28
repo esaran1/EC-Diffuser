@@ -1,0 +1,133 @@
+{
+ "note": "Competing explanations for wrong-direction rotation (PI 2026-11-27, CPU, logged states only; privileged geometry used",
+ "a_expert_rotation_sign": {
+  "n_steps": 5357,
+  "auroc_state_only": 0.9896526603539624,
+  "auroc_state_plus_goal": 0.9940919851200541,
+  "acc_state_only": 0.9598655964159044,
+  "acc_state_plus_goal": 0.9714392383796902,
+  "sign_need_alone_acc": 0.9660257606869517
+ },
+ "a_expert_contact_selection": {
+  "n_segments": 3926,
+  "auroc_state_only": 0.9354831983966578,
+  "auroc_state_plus_goal": 0.9838096839054622
+ },
+ "b_policy_rotation_steps": {
+  "n": 1788,
+  "agree_with_goal": 0.5357941834451901,
+  "agree_with_state_only_expert_habit": 0.8109619686800895,
+  "habit_agrees_with_goal": 0.5246085011185683,
+  "when_habit_and_goal_disagree": {
+   "n": 850,
+   "policy_follows_habit": 0.7894117647058824
+  }
+ },
+ "b_expert_val_reference": {
+  "n": 223,
+  "agree_with_goal": 0.9910313901345291,
+  "agree_with_state_only_habit": 0.9820627802690582,
+  "when_habit_and_goal_disagree": {
+   "n": 6,
+   "follows_habit": 0.3333333333333333
+  }
+ },
+ "c_coverage": {
+  "n": 1325,
+  "distance_quartiles": [
+   0.348,
+   0.578,
+   0.902
+  ],
+  "direction_acc_by_quartile": [
+   0.8671,
+   0.6073,
+   0.432,
+   0.2801
+  ],
+  "n_per_quartile": [
+   331,
+   331,
+   331,
+   332
+  ],
+  "caveat": "includes the EE position, so it partly measures whether the policy chose the expert's contact side (circular); see c2"
+ },
+ "d_policy_direction_strata": {
+  "all": {
+   "n": 1788,
+   "toward_goal": 0.5358
+  },
+  "need_0.4-1.0": {
+   "n": 415,
+   "toward_goal": 0.5277
+  },
+  "need_1.0-1.8": {
+   "n": 489,
+   "toward_goal": 0.501
+  },
+  "need_1.8-pi": {
+   "n": 884,
+   "toward_goal": 0.5588
+  },
+  "near_contact": {
+   "n": 1325,
+   "toward_goal": 0.5464
+  },
+  "not_near": {
+   "n": 463,
+   "toward_goal": 0.5054
+  },
+  "base_side_T": {
+   "n": 412,
+   "toward_goal": 0.5485
+  },
+  "not_base": {
+   "n": 1376,
+   "toward_goal": 0.532
+  },
+  "hgb_probe_ambiguous": {
+   "n": 923,
+   "toward_goal": 0.532
+  },
+  "hgb_probe_clear": {
+   "n": 865,
+   "toward_goal": 0.5399
+  }
+ },
+ "d_expert_val_direction_strata": {
+  "all": {
+   "n": 223,
+   "toward_goal": 0.991
+  },
+  "need_1.8-pi": {
+   "n": 58,
+   "toward_goal": 1.0
+  },
+  "near_contact": {
+   "n": 115,
+   "toward_goal": 0.9826
+  }
+ },
+ "c2_coverage_task_situation_no_hand": {
+  "note": "coverage of the policy's rotation situations by expert rotation examples in goal-agnostic-of-hand space (T pose, required rotation, goal offset; NO EE position); mean distance to 5 nearest expert rotation steps",
+  "n": 1788,
+  "distance_quartiles": [
+   0.847,
+   1.064,
+   1.291
+  ],
+  "direction_acc_by_quartile": [
+   0.5347,
+   0.5414,
+   0.5369,
+   0.5302
+  ],
+  "n_per_quartile": [
+   447,
+   447,
+   447,
+   447
+  ]
+ }
+}
